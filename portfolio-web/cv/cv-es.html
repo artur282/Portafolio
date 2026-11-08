@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Luis Arturo Cruz González — Currículum Vitae</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 16mm 13mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 10pt;
+      }
+
+      body {
+        margin: 0;
+        color: #1f2937;
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #15803d;
+        text-decoration: none;
+      }
+
+      .header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #15803d;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 23pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+      }
+
+      .role {
+        margin-top: 4px;
+        color: #15803d;
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+
+      .contact {
+        margin-top: 7px;
+        color: #4b5563;
+        font-size: 8.3pt;
+        line-height: 1.5;
+      }
+
+      .contact span {
+        white-space: nowrap;
+      }
+
+      .header-note {
+        max-width: 52mm;
+        color: #6b7280;
+        font-size: 8pt;
+        line-height: 1.5;
+        text-align: right;
+      }
+
+      .header-note strong {
+        color: #15803d;
+      }
+
+      .section {
+        margin-top: 13px;
+      }
+
+      .section h2 {
+        margin: 0 0 5px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d1d5db;
+        color: #15803d;
+        font-size: 8.2pt;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .entry {
+        margin-top: 8px;
+        page-break-inside: avoid;
+      }
+
+      .entry:first-of-type {
+        margin-top: 4px;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .entry-company {
+        color: #15803d;
+        font-weight: 600;
+      }
+
+      .entry-meta {
+        flex: none;
+        color: #6b7280;
+        font-size: 8.2pt;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding-left: 14px;
+      }
+
+      li {
+        margin-bottom: 1.5px;
+        font-size: 9.3pt;
+      }
+
+      .lead {
+        color: #374151;
+        font-size: 9.5pt;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .project {
+        margin-top: 7px;
+        page-break-inside: avoid;
+      }
+
+      .project-title {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .project-stack {
+        color: #15803d;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      .skill-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+        font-size: 9.2pt;
+      }
+
+      .skill-label {
+        flex: none;
+        width: 34mm;
+        color: #6b7280;
+        font-size: 8.5pt;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding-top: 6px;
+        border-top: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-size: 7.7pt;
+        line-height: 1.5;
+      }
+
+      .footer strong {
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1 class="name">Luis Arturo Cruz González</h1>
+        <p class="role">Ingeniero en Informática · Backend &amp; IA</p>
+        <p class="contact">
+          San Juan de los Morros, Guárico, Venezuela ·
+          <a href="mailto:luisarturocruz57@gmail.com">luisarturocruz57@gmail.com</a><br />
+          <a href="https://github.com/artur282">github.com/artur282</a> ·
+          <a href="https://www.linkedin.com/in/luis-c-47a498220">linkedin.com/in/luis-c</a>
+        </p>
+      </div>
+      <p class="header-note">
+        <strong>Backend · datos · IA</strong><br />
+        Python · FastAPI · PostgreSQL · Rust<br />
+        Disponible para roles en España desde feb 2027 y remoto en la UE.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2>Perfil</h2>
+      <p class="lead">
+        Ingeniero en Informática con experiencia en desarrollo backend, diseño de
+        APIs y gestión de bases de datos. Trabajo con Python (FastAPI,
+        SQLAlchemy), PostgreSQL y Docker; también con TypeScript, React Native y
+        Supabase. Me interesa la parte difícil: aislamiento de datos,
+        consistencia, rendimiento medido y código que otra persona pueda
+        mantener.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Experiencia profesional</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Analista</span> ·
+            <span class="entry-company">Sistemas Tecnológicos Alcaraván</span>
+          </p>
+          <p class="entry-meta">Sept 2025 — Presente · Venezuela</p>
+        </div>
+        <ul>
+          <li>
+            Colaboración directa en decisiones de arquitectura y definición de
+            requisitos de producto, asegurando la escalabilidad del software.
+          </li>
+          <li>
+            Ejecución de code reviews y mentoría técnica para garantizar código
+            limpio y mantenible.
+          </li>
+          <li>
+            Resolución de problemas complejos y cuellos de botella en flujos de
+            datos y lógica de negocio.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Desarrollador Backend / Arquitecto de desarrollo</span>
+            · <span class="entry-company">CEDTEC — UNERG</span>
+          </p>
+          <p class="entry-meta">Nov 2024 — Ago 2025 · San Juan de los Morros</p>
+        </div>
+        <ul>
+          <li>
+            Diseño y desarrollo de APIs REST con Python y FastAPI (SQLAlchemy
+            async) sobre PostgreSQL, integrando servicios externos y optimizando
+            tiempos de respuesta.
+          </li>
+          <li>
+            Modelado de datos y optimización de consultas: índices, planes de
+            ejecución y migraciones versionadas.
+          </li>
+          <li>
+            Contenerización de entornos y despliegue de servicios con Docker.
+          </li>
+          <li>
+            Integración de Odoo ERP: módulos personalizados y lógica de negocio
+            sobre estructuras de datos complejas (~360 commits en el repositorio
+            interno).
+          </li>
+          <li>
+            Automatizaciones con IA (RAG) y mantenimiento de los repositorios
+            internos del área.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Soporte Técnico</span> ·
+            <span class="entry-company">CANTV</span>
+          </p>
+          <p class="entry-meta">Mar 2024 — Jun 2024 · San Juan de los Morros</p>
+        </div>
+        <ul>
+          <li>
+            Atención y diagnóstico de incidencias de conectividad y servicios;
+            soporte a usuario final, configuración de equipos y documentación de
+            casos.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Técnico de Máster</span> ·
+            <span class="entry-company">Siembra TV</span>
+          </p>
+          <p class="entry-meta">2020 · Venezuela</p>
+        </div>
+        <ul>
+          <li>Operación del máster de emisión: control de continuidad y de la señal.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Formación académica</h2>
+        <article class="entry" style="margin-top: 4px">
+          <div class="entry-head">
+            <p>
+              <span class="entry-title">Ingeniero en Informática</span> ·
+              <span class="entry-company">UNERG</span>
+            </p>
+            <p class="entry-meta">2018 — 2025 · Graduado</p>
+          </div>
+          <p class="lead" style="font-size: 9.2pt">
+            Universidad Nacional Experimental Rómulo Gallegos · San Juan de los
+            Morros, Guárico.
+          </p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <p>
+              <span class="entry-title">Bachiller</span> ·
+              <span class="entry-company">U.E. Colegio Arquidiocesano Ángel de la Guarda</span>
+            </p>
+            <p class="entry-meta">2013 — 2018</p>
+          </div>
+        </article>
+      </section>
+
+    <div class="page-break">
+      <section class="section" style="margin-top: 0">
+        <h2>Proyectos</h2>
+
+        <article class="project">
+          <p>
+            <span class="project-title">aloja-T</span> — Plataforma de alquiler para estudiantes
+            <br />
+            <span class="project-stack">React Native · TypeScript · Supabase/PostgreSQL</span>
+          </p>
+          <ul>
+            <li>
+              Aplicación móvil cross-platform para conectar estudiantes con
+              residencias y gestionar el ciclo de vida del usuario.
+            </li>
+            <li>
+              Arquitectura de backend con Supabase: esquemas relacionales y
+              políticas RLS para proteger la información.
+            </li>
+            <li>Edge Functions para notificaciones automatizadas.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <p>
+            <span class="project-title">Motor de análisis de seguridad</span> —
+            Antivirus en Python
+          </p>
+          <ul>
+            <li>
+              Diseño de algoritmos de escaneo y detección de patrones para
+              identificar amenazas en tiempo real.
+            </li>
+            <li>
+              Optimización de operaciones de I/O para mantener bajo el consumo de
+              recursos en análisis masivos.
+            </li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <p>
+            <span class="project-title">Portfolio personal</span> — Terminal
+            interactiva trilingüe
+            <br />
+            <span class="project-stack">Next.js · TypeScript · Tailwind CSS · Motion</span>
+          </p>
+          <ul>
+            <li>
+              Rutas localizadas EN/ES/DE, comandos reales, navegación por teclado
+              y contenido verificado; sin métricas inventadas.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Habilidades técnicas</h2>
+        <div class="skill-row">
+          <span class="skill-label">Lenguajes</span>
+          <span>Python, Rust, TypeScript, JavaScript, SQL</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Frameworks</span>
+          <span>FastAPI, Django, React, React Native, Next.js, SQLAlchemy, Pydantic</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Bases de datos</span>
+          <span>PostgreSQL, pgvector, Redis, Elasticsearch, SQLite, Supabase</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Herramientas</span>
+          <span>Docker, Docker Compose, Git, Linux, Bash, OpenTelemetry, Postman, Odoo</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">IA</span>
+          <span>RAG, LangChain, RAGAS, MCP, integración de LLM</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Idiomas</h2>
+        <p class="lead">
+          Español nativo · Inglés intermedio · Alemán en progreso
+        </p>
+      </section>
+
+      <p class="footer">
+        <strong>Versión pública del CV.</strong> Soportes académicos disponibles
+        a solicitud. Actualizado: octubre 2026.
+      </p>
+    </div>
+  </body>
+</html>

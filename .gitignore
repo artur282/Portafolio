@@ -1,20 +1,41 @@
-# Material privado (no se publica)
+# ═══════════════════════════════════════════════════════════
+# Material privado — nunca se publica
+# ═══════════════════════════════════════════════════════════
 datos/
+perfil/
 
-# Entornos y dependencias
+# ═══════════════════════════════════════════════════════════
+# Material de apoyo para agentes — no es contenido del portafolio
+# ═══════════════════════════════════════════════════════════
+_skills-docs/
+.agents/
+.playwright-cli/
+portfolio-web/skills/
+
+# ═══════════════════════════════════════════════════════════
+# Proyectos superados (retirados en octubre 2026)
+# ═══════════════════════════════════════════════════════════
+nexusboard/
+cortex/
+
+# ═══════════════════════════════════════════════════════════
+# Basura estándar
+# ═══════════════════════════════════════════════════════════
+.env
+.env.*
 .venv/
 venv/
+__pycache__/
+*.py[cod]
 node_modules/
 target/
 dist/
 build/
 .next/
-
-# Basura
-__pycache__/
-*.py[cod]
 .DS_Store
 Thumbs.db
 *.log
-.env
-.env.*
+
+# Local agent state and internal planning notes
+.atl/
+odd/
