@@ -4,7 +4,7 @@
 
 ## 1. Contenido real, nunca inventado
 
-- Toda métrica sale de los README de Caliber y Continuum. Si un dato no existe: `TODO(metrics)` en el repo y **no se publica un número**.
+- Toda métrica sale de los README de los cuatro proyectos publicados (Fin, Aurea Studio, Áurea y OxideZap). Si un dato no existe: `TODO(metrics)` en el repo y **no se publica un número**.
 - Test de integridad: todos los enlaces del data layer responden (o están marcados como pendientes); ningún placeholder presentado como número.
 - Estado honesto de cada proyecto ("en construcción", "desplegado", …): nunca capturas de lo que no existe.
 
@@ -17,7 +17,7 @@
 ## 3. Evidencia en pantalla
 
 - Cada proyecto: pitch, 3–4 métricas reales, stack en chips, enlaces vivos (repo, demo, vídeo) y badge de estado.
-- La página enlaza a las demos de Caliber y Continuum cuando existan; hasta entonces lo dice con claridad.
+- La página enlaza al repositorio y a la última release de cada proyecto; cada métrica publicada se puede rastrear a su README.
 
 ## 4. Rendimiento y accesibilidad
 

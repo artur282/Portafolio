@@ -27,6 +27,12 @@ export const SECTIONS: readonly SectionDefinition[] = [
     title: "projects",
   },
   {
+    id: "demos",
+    command: "demos",
+    path: "/demos",
+    title: "demos",
+  },
+  {
     id: "skills",
     command: "skills",
     path: "/skills",

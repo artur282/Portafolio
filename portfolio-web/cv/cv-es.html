@@ -204,16 +204,16 @@
         <h1 class="name">Luis Arturo Cruz González</h1>
         <p class="role">Ingeniero en Informática · Backend &amp; IA</p>
         <p class="contact">
-          San Juan de los Morros, Guárico, Venezuela ·
+          Valencia, España · disponible desde febrero 2027 ·
           <a href="mailto:luisarturocruz57@gmail.com">luisarturocruz57@gmail.com</a><br />
           <a href="https://github.com/artur282">github.com/artur282</a> ·
           <a href="https://www.linkedin.com/in/luis-c-47a498220">linkedin.com/in/luis-c</a>
         </p>
       </div>
       <p class="header-note">
-        <strong>Backend · datos · IA</strong><br />
-        Python · FastAPI · PostgreSQL · Rust<br />
-        Disponible para roles en España desde feb 2027 y remoto en la UE.
+        <strong>Backend · IA · nativo</strong><br />
+        Python · FastAPI · PostgreSQL · Rust · Kotlin/Android<br />
+        Presencial en España o remoto en la UE.
       </p>
     </header>
 
@@ -222,10 +222,9 @@
       <p class="lead">
         Ingeniero en Informática con experiencia en desarrollo backend, diseño de
         APIs y gestión de bases de datos. Trabajo con Python (FastAPI,
-        SQLAlchemy), PostgreSQL y Docker; también con TypeScript, React Native y
-        Supabase. Me interesa la parte difícil: aislamiento de datos,
-        consistencia, rendimiento medido y código que otra persona pueda
-        mantener.
+        SQLAlchemy), PostgreSQL y Docker, y con Rust y Kotlin/Android para
+        aplicaciones nativas. Me interesa la parte difícil: consistencia de
+        datos, rendimiento medido y código que otra persona pueda mantener.
       </p>
     </section>
 
@@ -321,7 +320,85 @@
     </section>
 
     <section class="section">
-      <h2>Formación académica</h2>
+      <h2>Proyectos</h2>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Fin</span> — Ecosistema de finanzas personales
+          autoalojado
+          <br />
+          <span class="project-stack">Python · FastAPI · PostgreSQL · React · Tauri 2 · Kotlin/Compose · SQLCipher · Docker Compose</span>
+        </p>
+        <ul>
+          <li>
+            API, PWA web, escritorio Tauri, Android con SQLCipher, CLI y MCP;
+            sincronización autoritativa con outbox idempotente y conflictos
+            explícitos.
+          </li>
+          <li>
+            IA opcional con claves cifradas, presupuestos, suscripciones,
+            informes, pronóstico e importación CSV/PDF con OCR.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Aurea Studio</span> — Taller de audiolibros en
+          escritorio con Rust
+          <br />
+          <span class="project-stack">Rust · egui/eframe · Piper · FFmpeg · SQLite · MCP</span>
+        </p>
+        <ul>
+          <li>
+            Importa EPUB/PDF (con OCR opcional), sintetiza con voces locales
+            Piper y exporta Ogg/Opus, M4B, MP3 o bundle con marcas por frase.
+          </li>
+          <li>
+            CLI, UI y servidor MCP comparten el pipeline en Linux, macOS y
+            Windows; sin nube ni telemetría.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Áurea</span> — Audiolibros offline en Android
+          <br />
+          <span class="project-stack">Kotlin · Jetpack Compose · Room · Media3 · sherpa-onnx · Piper</span>
+        </p>
+        <ul>
+          <li>
+            Convierte EPUB/PDF en audiolibros 100 % offline con síntesis en el
+            dispositivo y read-along por frase; biblioteca Room y exportación
+            M4B.
+          </li>
+          <li>
+            Importa bundles de Aurea Studio, descarga voces verificadas por
+            checksum y reproduce sin red.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">OxideZap</span> — Cliente nativo de WhatsApp
+          Web para Linux
+          <br />
+          <span class="project-stack">Rust · GPUI · WebKitGTK · Flatpak · AppImage</span>
+        </p>
+        <ul>
+          <li>
+            Shell nativo en Rust + GPUI sin Electron ni Chromium embebido, con
+            cuentas aisladas, bandeja, notificaciones y bloqueo de aplicación.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <div>
+      <section class="section" style="margin-top: 0">
+        <h2>Formación académica</h2>
         <article class="entry" style="margin-top: 4px">
           <div class="entry-head">
             <p>
@@ -346,83 +423,31 @@
         </article>
       </section>
 
-    <div class="page-break">
-      <section class="section" style="margin-top: 0">
-        <h2>Proyectos</h2>
-
-        <article class="project">
-          <p>
-            <span class="project-title">aloja-T</span> — Plataforma de alquiler para estudiantes
-            <br />
-            <span class="project-stack">React Native · TypeScript · Supabase/PostgreSQL</span>
-          </p>
-          <ul>
-            <li>
-              Aplicación móvil cross-platform para conectar estudiantes con
-              residencias y gestionar el ciclo de vida del usuario.
-            </li>
-            <li>
-              Arquitectura de backend con Supabase: esquemas relacionales y
-              políticas RLS para proteger la información.
-            </li>
-            <li>Edge Functions para notificaciones automatizadas.</li>
-          </ul>
-        </article>
-
-        <article class="project">
-          <p>
-            <span class="project-title">Motor de análisis de seguridad</span> —
-            Antivirus en Python
-          </p>
-          <ul>
-            <li>
-              Diseño de algoritmos de escaneo y detección de patrones para
-              identificar amenazas en tiempo real.
-            </li>
-            <li>
-              Optimización de operaciones de I/O para mantener bajo el consumo de
-              recursos en análisis masivos.
-            </li>
-          </ul>
-        </article>
-
-        <article class="project">
-          <p>
-            <span class="project-title">Portfolio personal</span> — Terminal
-            interactiva trilingüe
-            <br />
-            <span class="project-stack">Next.js · TypeScript · Tailwind CSS · Motion</span>
-          </p>
-          <ul>
-            <li>
-              Rutas localizadas EN/ES/DE, comandos reales, navegación por teclado
-              y contenido verificado; sin métricas inventadas.
-            </li>
-          </ul>
-        </article>
-      </section>
-
       <section class="section">
         <h2>Habilidades técnicas</h2>
         <div class="skill-row">
           <span class="skill-label">Lenguajes</span>
-          <span>Python, Rust, TypeScript, JavaScript, SQL</span>
+          <span>Python, Rust, Kotlin, TypeScript, JavaScript, SQL</span>
         </div>
         <div class="skill-row">
-          <span class="skill-label">Frameworks</span>
-          <span>FastAPI, Django, React, React Native, Next.js, SQLAlchemy, Pydantic</span>
+          <span class="skill-label">Backend</span>
+          <span>FastAPI, Django, SQLAlchemy, Pydantic, Alembic, REST, WebSockets, MCP</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Nativo y frontend</span>
+          <span>Kotlin/Compose, GPUI, egui, Tauri 2, React, Next.js, Tailwind CSS, PWA</span>
         </div>
         <div class="skill-row">
           <span class="skill-label">Bases de datos</span>
-          <span>PostgreSQL, pgvector, Redis, Elasticsearch, SQLite, Supabase</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-label">Herramientas</span>
-          <span>Docker, Docker Compose, Git, Linux, Bash, OpenTelemetry, Postman, Odoo</span>
+          <span>PostgreSQL, SQLite, SQLCipher, pgvector, Redis, Elasticsearch, Supabase</span>
         </div>
         <div class="skill-row">
           <span class="skill-label">IA</span>
-          <span>RAG, LangChain, RAGAS, MCP, integración de LLM</span>
+          <span>RAG, LangChain, RAGAS, MCP, integración de LLM multi-proveedor</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Infra y calidad</span>
+          <span>Docker, Docker Compose, GitHub Actions, Linux, Bash, pytest, Vitest, OpenTelemetry, Odoo</span>
         </div>
       </section>
 
@@ -435,7 +460,7 @@
 
       <p class="footer">
         <strong>Versión pública del CV.</strong> Soportes académicos disponibles
-        a solicitud. Actualizado: octubre 2026.
+        a solicitud. Actualizado: diciembre 2026.
       </p>
     </div>
   </body>

@@ -54,9 +54,9 @@ export const esTerminal: TerminalCopy = {
     contactLocation: "ubicación",
     contactStatus: "estado",
     cvTitle: "# CV",
-    cvPending: "Versiones PDF: ES / EN / DE.",
+    cvPending: "Versiones PDF: ES (público) / EN / DE.",
     cvNote:
-      "Estado: pendiente — las genera el dueño y se publican solo cuando existen los archivos.",
+      "Estado: CV público en español disponible; las versiones en inglés y alemán están pendientes.",
     projectsTitle: "# Proyectos",
     projectsStatus: "estado",
   },

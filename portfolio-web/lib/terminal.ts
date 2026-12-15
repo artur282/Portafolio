@@ -181,7 +181,10 @@ function virtualFiles(
       line(copy.files.cvTitle, "accent"),
       line(""),
       ...profile.cv.map((file) =>
-        line(`${file.language}: ${copy.files.cvPending}`, "muted"),
+        line(
+          `${file.language}: ${file.href ? file.href : copy.files.cvPending}`,
+          "muted",
+        ),
       ),
       line(""),
       line(copy.files.cvNote, "muted"),

@@ -26,5 +26,5 @@ export default async function ProjectsPage({
     notFound();
   }
 
-  return <Projects site={getSiteContent(locale)} />;
+  return <Projects site={getSiteContent(locale)} locale={locale} />;
 }

@@ -2,7 +2,7 @@
 
 Personal site of **Luis Cruz**, built as a terminal you can actually use: real commands, real localized routes and rich sections rendered inside the terminal window.
 
-**Status:** second revision (Epics 0–3 of `docs/PLAN.md` plus the Motion/i18n pass). Content is verified; project metrics stay marked as pending until they are measured. Deploy is the next epic.
+**Status:** content revision 4 (2026-12-15). Four shipped projects — Fin v0.1.4, Aurea Studio v1.12.0, Áurea v1.5.5 and OxideZap v0.1.8 — with measured metrics, release links, concise project demos and an updated public CV. The static export deploys to GitHub Pages at **https://artur282.github.io/Portafolio/**.
 
 ## Stack
 
@@ -29,13 +29,13 @@ npm run dev          # http://localhost:3000 → redirects to /en
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest (82 assertions) |
+| `npm test` | Vitest (88 assertions) |
 
 ## Structure
 
 ```
 app/
-  [locale]/             localized routes: /en · /es · /de and their seven sections
+  [locale]/             localized routes: /en · /es · /de and their eight sections
   icon.svg              favicon
   sitemap.ts            every locale × section, with language alternates
 components/
@@ -51,7 +51,8 @@ content/
 lib/                    pure logic: i18n routing, metadata, section registry, parser, commands
 tests/                  parser, registry, commands, completion, i18n parity, content integrity
 docs/                   PLAN · STANDARDS · DESIGN · decisions/ · learning/ · odd/
-public/cv/              downloadable CVs (pending)
+public/cv/              downloadable public CV (ES)
+public/demos/           project screenshots, videos and logos used by /demos
 ```
 
 ## How it works
@@ -71,7 +72,7 @@ Commands: `help`, `ls`, `cd <section>`, `cat <file>`, `whoami`, `pwd`, `date`, `
 - **Spanish** and **German** are complete translations, not partial fallbacks: navigation, section copy, experience bullets, project descriptions, metadata, terminal help and errors.
 - Terminal **command names stay in English** (`cd`, `cat`, `neofetch`), as in a real shell; descriptions and output are translated.
 - The language switcher keeps the current section (`/en/projects` → `/de/projects`).
-- `sitemap.xml` lists all 21 localized URLs with `alternates.languages`.
+- `sitemap.xml` lists all 24 localized URLs with `alternates.languages`.
 
 ## Content rules
 
@@ -83,27 +84,40 @@ Commands: `help`, `ls`, `cd <section>`, `cat <file>`, `whoami`, `pwd`, `date`, `
 
 ## Verification
 
-Measured on **2026-10-21** against the production build (`npm run build && npm start`):
+Measured on **2026-12-15** against the content revision 4 build:
 
 | Check | Result |
 |---|---|
 | `npm run lint` | clean |
 | `npm run typecheck` | clean |
-| `npm test` | 82 assertions in 6 files, all passing |
-| `npm run build` | 21 localized routes + 404, all static (SSG) |
-| Lighthouse — `/en` | performance **97** · accessibility **100** · best practices **100** · SEO **100** |
-| Lighthouse — `/es/projects` | performance **98** · accessibility **100** · best practices **100** · SEO **100** |
-| Lighthouse — `/de` | performance **99** · accessibility **100** · best practices **100** · SEO **100** |
-| Routes | `/en`, `/es`, `/de` × 7 sections; each has its own localized title/description; `sitemap.xml` and `robots.txt` return 200 |
-| Browser (Playwright) | language switch keeps the section; terminal `cd` navigation, Spanish/German help, skill expand/collapse, clone/email copy and reduced-motion typewriter verified with no console errors |
+| `npm test` | 88 assertions in 6 files, all passing |
+| `npm run build` | 24 localized routes + 404, all static (SSG) |
+| Static export | `out/` contains the localized site, demos, CV and `.nojekyll`; `/Portafolio` base path prefixes assets, links, media and CV |
+| Built output | `/en/projects`, `/es/projects` and `/de/projects` render Fin, Aurea Studio, Áurea and OxideZap; `/en/demos`, `/es/demos` and `/de/demos` render the four demos; no Caliber/Continuum links remain |
+| Lighthouse (last measured 2026-10-21) | `/en` 97 · `/es/projects` 98 · `/de` 99 performance; accessibility, best practices and SEO 100 on all three |
 
-Lighthouse performance varies between runs on a shared machine; the lowest observed score is reported.
+Lighthouse was not re-run after the content-only revision; its historical measurement is kept above. Re-run it if the deployment target changes.
 
 ## Deployment
 
-1. Import the repository in Vercel with root directory `portfolio-web`.
-2. Set `NEXT_PUBLIC_SITE_URL` to the public URL (used by metadata, canonical URLs and `sitemap.xml`).
-3. The build is static; no environment secrets are required.
+The site is a static export deployed to **GitHub Pages** by `.github/workflows/portfolio-web-pages.yml`:
+
+- URL: **https://artur282.github.io/Portafolio/**
+- Repository settings → Pages → source: **GitHub Actions**.
+- The workflow runs `npm ci`, `lint`, `typecheck`, `test` and `build` with:
+  - `NEXT_PUBLIC_BASE_PATH=/Portafolio`
+  - `NEXT_PUBLIC_SITE_URL=https://artur282.github.io`
+- It adds `out/.nojekyll` and deploys `portfolio-web/out` with `actions/deploy-pages`.
+
+To build the Pages artifact locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/Portafolio \
+NEXT_PUBLIC_SITE_URL=https://artur282.github.io \
+npm run build
+```
+
+No environment secrets are required.
 
 ## Review path
 
@@ -115,12 +129,13 @@ Lighthouse performance varies between runs on a shared machine; the lowest obser
 
 ## Limitations
 
-- Caliber and Continuum are at the plan stage (2026); their repositories contain the plans. The site keeps their metrics marked as pending until the implementation is measured.
+- Fin is Phase 1 (v0.1.4), Aurea Studio is at M1–M8 (v1.12.0), Áurea is at v1.5.5 and OxideZap at v0.1.8; each project README documents its own limitations.
 - The blog has two planned posts for January 2027; there are no placeholder articles.
 - No English or German CV PDF yet; the Spanish public CV is available and the other two are marked pending.
-- Five projects are shown in full; there is no artificial pagination.
+- Four projects are shown in full; there is no artificial pagination.
+- The online demos are static showcase pages, not live deployments of the products: Fin, Aurea Studio and Áurea use shipped videos/screenshots, and OxideZap uses an honest interactive UI walkthrough because it is a desktop app.
 - The `ai` command is a stub because no AI backend or API key is part of this project.
-- The site is not deployed; `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` until it is.
+- `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` in local builds; the Pages workflow sets the production origin and `/Portafolio` base path.
 
 ## Docs
 

@@ -4,6 +4,7 @@ export type SectionId =
   | "welcome"
   | "about"
   | "projects"
+  | "demos"
   | "skills"
   | "experience"
   | "contact"
@@ -46,6 +47,39 @@ export interface Project {
   links: LinkRef[];
   period: string;
   cloneUrl?: string;
+}
+
+export interface DemoFeature {
+  title: string;
+  detail: string;
+}
+
+export interface DemoStackChoice {
+  name: string;
+  why: string;
+}
+
+export interface DemoMedia {
+  kind: "video" | "image";
+  src: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  alt: string;
+  caption: string;
+}
+
+export interface ProjectDemo {
+  id: string;
+  name: string;
+  statusLabel: string;
+  pitch: string;
+  problem: string;
+  features: DemoFeature[];
+  stack: DemoStackChoice[];
+  media: DemoMedia[];
+  repoHref: string;
+  releaseHref: string;
 }
 
 export interface SkillGroup {
@@ -139,6 +173,7 @@ export interface UiCopy {
     copied: string;
     repository: string;
     roadmap: string;
+    demo: string;
     email: string;
     location: string;
     availability: string;
@@ -169,6 +204,18 @@ export interface UiCopy {
     previousWork: string;
     metricsNote: string;
     clone: string;
+  };
+  demos: {
+    problem: string;
+    approach: string;
+    features: string;
+    stack: string;
+    why: string;
+    media: string;
+    walkthrough: string;
+    repository: string;
+    latestRelease: string;
+    note: string;
   };
   skills: {
     note: string;
@@ -206,6 +253,7 @@ export interface SiteContent {
   locale: Locale;
   profile: Profile;
   projects: Project[];
+  demos: ProjectDemo[];
   skillGroups: SkillGroup[];
   experience: ExperienceItem[];
   posts: BlogPost[];

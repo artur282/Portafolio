@@ -16,7 +16,7 @@ export const en: SiteContent = {
     handle: CONTACT.handle,
     role: "Backend & AI Engineer",
     headline:
-      "Python (FastAPI, PostgreSQL, Docker) + Rust · RAG and hybrid search",
+      "Python (FastAPI, PostgreSQL, Docker) + Rust · Kotlin/Android · MCP and optional AI",
     location: "Valencia, Spain · from February 2027",
     availability:
       "Open to backend / backend-AI roles in Spain from February 2027, and to remote roles across the EU.",
@@ -25,9 +25,9 @@ export const en: SiteContent = {
     quote:
       "I'd rather ship a measured, boring system than a brilliant demo that can't survive an audit.",
     summary: [
-      "I build backend APIs and data systems with Python (FastAPI, SQLAlchemy, PostgreSQL), and systems tools with Rust.",
-      "I care about the hard part: multi-tenant isolation, data consistency, measured performance, and code another person can read without asking me anything.",
-      "Design before coding: schema, contracts and trade-offs written down. CI from the first commit, integration tests against real services, and metrics before adjectives.",
+      "I build backend APIs and data systems with Python (FastAPI, SQLAlchemy, PostgreSQL), and native tools with Rust and Kotlin/Android.",
+      "Four shipped projects: Fin (multi-platform personal finance with its own sync), Aurea Studio (Rust desktop audiobook workshop), Áurea (100% offline Android audiobooks) and OxideZap (native WhatsApp Web client in Rust + GPUI).",
+      "I care about the hard part: data consistency, local-first behavior, measured performance and code another person can read without asking me anything. Design before coding; CI from the first commit; metrics before adjectives.",
     ],
     workingStyle: [
       "Schema, contracts and trade-offs written before the first line of code.",
@@ -48,76 +48,373 @@ export const en: SiteContent = {
   },
   projects: [
     {
-      ...fact("caliber"),
-      kind: "Search & RAG quality lab",
-      statusLabel: "Plan published · 2026",
+      ...fact("fin"),
+      kind: "Self-hosted personal finance ecosystem",
+      statusLabel: "Phase 1 · v0.1.4",
       pitch:
-        "A quality lab for search and RAG: load a corpus and golden questions, run comparable experiments and publish reproducible metrics.",
+        "Your personal finances on every device, with your own sync and a VPS you can start with one command.",
       description:
-        "The plan covers full-text, vector and hybrid retrieval behind a stable config hash, with recall@5, recall@10, MRR and nDCG@10 in a one-page evidence console. The 60-second demo will run three configurations and show the table.",
+        "FastAPI + PostgreSQL API, web PWA, Tauri 2 desktop, Kotlin/Compose Android with SQLCipher and a CLI + MCP proxy. Server-authoritative change-log sync with an idempotent outbox and explicit conflicts; optional AI with encrypted keys and Docker Compose for self-hosting.",
       metrics: [
-        { label: "recall@5", value: null },
-        { label: "recall@10", value: null },
-        { label: "MRR", value: null },
-        { label: "nDCG@10", value: null },
+        { label: "release", value: "v0.1.4" },
+        { label: "tests", value: "818" },
+        { label: "API paths", value: "42" },
       ],
       links: [
         {
           label: "repository",
-          href: `${CONTACT.github}/Caliber`,
+          href: `${CONTACT.github}/fin`,
           kind: "repository",
         },
         {
-          label: "wiki",
-          href: `${CONTACT.github}/Caliber/wiki`,
-          kind: "roadmap",
-        },
-      ],
-      period: "Plan · 2026",
-    },
-    {
-      ...fact("continuum"),
-      kind: "Durable execution engine",
-      statusLabel: "Plan published · 2026",
-      pitch:
-        "A durable execution engine in Rust: workflows that survive crashes.",
-      description:
-        "The plan covers an event-sourced journal, retries, durable timers, signals and exactly-once effects verified by crash-injection tests. The 60-second demo will kill a worker mid-checkout and show one charge in the ledger.",
-      metrics: [
-        { label: "p95 latency", value: null },
-        { label: "throughput", value: null },
-        { label: "recovery time", value: null },
-      ],
-      links: [
-        {
-          label: "repository",
-          href: `${CONTACT.github}/Continuum`,
-          kind: "repository",
-        },
-        {
-          label: "wiki",
-          href: `${CONTACT.github}/Continuum/wiki`,
-          kind: "roadmap",
-        },
-      ],
-      period: "Plan · 2026",
-    },
-    {
-      ...fact("portslayer"),
-      kind: "Rust desktop utility",
-      statusLabel: "supporting open source · published releases",
-      pitch: "Linux desktop utility that frees up ports.",
-      description:
-        "A port scanner with a system-tray interface, MIT licensed, with published releases.",
-      metrics: [],
-      links: [
-        {
-          label: "repository",
-          href: `${CONTACT.github}/PortSlayer`,
-          kind: "repository",
+          label: "releases",
+          href: `${CONTACT.github}/fin/releases/latest`,
+          kind: "download",
         },
       ],
       period: "2026",
+    },
+    {
+      ...fact("aurea-studio"),
+      kind: "Desktop audiobook workshop in Rust",
+      statusLabel: "M1–M8 · v1.12.0",
+      pitch:
+        "Prepares EPUB and PDF audiobooks on the desktop with local Piper voices, no cloud, and hands them to Áurea.",
+      description:
+        "Rust workspace with an egui/eframe shell, EPUB/PDF import including optional OCR with Poppler + Tesseract, local Piper voices, SQLite library, resumable queue, per-sentence marks and bundle, M4B, MP3 or Ogg/Opus export. CLI, UI and MCP server share the same pipeline on Linux, macOS and Windows.",
+      metrics: [
+        { label: "release", value: "v1.12.0" },
+        { label: "tests", value: "148" },
+        { label: "platforms", value: "3 OS" },
+      ],
+      links: [
+        {
+          label: "repository",
+          href: `${CONTACT.github}/aurea-studio`,
+          kind: "repository",
+        },
+        {
+          label: "releases",
+          href: `${CONTACT.github}/aurea-studio/releases/latest`,
+          kind: "download",
+        },
+      ],
+      period: "2026",
+    },
+    {
+      ...fact("aurea"),
+      kind: "Offline Android audiobook reader",
+      statusLabel: "v1.5.5",
+      pitch:
+        "Turns EPUB and PDF into 100% offline audiobooks on Android with per-sentence read-along.",
+      description:
+        "Native Kotlin + Jetpack Compose app: imports EPUB/PDF or Aurea Studio bundles, synthesizes on-device with Piper/sherpa-onnx Spanish voices and plays Ogg/Opus with per-sentence marks. Room library, checksum-verified voice downloads, M4B export and no network required for conversion or playback.",
+      metrics: [
+        { label: "release", value: "v1.5.5" },
+        { label: "tests", value: "947" },
+        { label: "output", value: "15.97 MB/h" },
+      ],
+      links: [
+        {
+          label: "repository",
+          href: `${CONTACT.github}/aurea`,
+          kind: "repository",
+        },
+        {
+          label: "releases",
+          href: `${CONTACT.github}/aurea/releases/latest`,
+          kind: "download",
+        },
+      ],
+      period: "2026",
+    },
+    {
+      ...fact("oxidezap"),
+      kind: "Native WhatsApp Web client for Linux",
+      statusLabel: "v0.1.8",
+      pitch:
+        "A lightweight Linux WhatsApp Web desktop client built with Rust and GPUI, without Electron.",
+      description:
+        "Native Rust + GPUI chrome around WebKitGTK: isolated multi-account windows, tray, notifications, app lock, global shortcut, proxy and signed updates. No bundled Chromium or Node.js runtime; Linux X11/XWayland with Flatpak and AppImage releases.",
+      metrics: [
+        { label: "release", value: "v0.1.8" },
+        { label: "runtime", value: "Rust + GPUI" },
+        { label: "engine", value: "WebKitGTK" },
+      ],
+      links: [
+        {
+          label: "repository",
+          href: `${CONTACT.github}/oxidezap`,
+          kind: "repository",
+        },
+        {
+          label: "releases",
+          href: `${CONTACT.github}/oxidezap/releases/latest`,
+          kind: "download",
+        },
+      ],
+      period: "2026",
+    },
+  ],
+  demos: [
+    {
+      id: "fin",
+      name: "Fin",
+      statusLabel: "Phase 1 · v0.1.4",
+      pitch:
+        "Self-hosted personal finance with its own sync and a VPS you can start with one command.",
+      problem:
+        "Accounts, subscriptions, budgets and multi-currency balances live in different apps and spreadsheets; bank aggregators demand credentials and cloud trust.",
+      features: [
+        {
+          title: "Unified ledger",
+          detail:
+            "Accounts, transactions, categories, subscriptions, budgets, goals, reports and cashflow forecast in one workspace.",
+        },
+        {
+          title: "Offline-first sync",
+          detail:
+            "Server-authoritative change log with outbox, idempotent push, monotonic pull cursor and explicit conflict resolution.",
+        },
+        {
+          title: "Optional AI and imports",
+          detail:
+            "CSV/PDF import with OCR, receipt capture and an optional AI gateway with encrypted keys and cost caps.",
+        },
+      ],
+      stack: [
+        {
+          name: "FastAPI + PostgreSQL",
+          why: "Typed async API, migrations and transactional integrity for money stored as integer minor units.",
+        },
+        {
+          name: "React PWA + Tauri 2",
+          why: "One TypeScript UI ships to browser and desktop; Tauri adds a small native Rust shell, SQLite mirror and OS keyring.",
+        },
+        {
+          name: "Kotlin / Jetpack Compose",
+          why: "Native Android client with Room, WorkManager and SQLCipher so local data stays encrypted on device.",
+        },
+        {
+          name: "Docker Compose + Caddy",
+          why: "One command brings up API, web, PostgreSQL, TLS and scheduled backups on a self-hosted VPS.",
+        },
+      ],
+      media: [
+        {
+          kind: "video",
+          src: "/demos/fin-demo.mp4",
+          poster: "/demos/fin-dashboard.jpg",
+          alt: "Fin seeded demo walkthrough",
+          caption: "59-second walkthrough of the shipped Phase 1 build (v0.1.4).",
+        },
+        {
+          kind: "image",
+          src: "/demos/fin-dashboard.jpg",
+          width: 900,
+          height: 858,
+          alt: "Fin dashboard with seeded accounts and cashflow",
+          caption: "Dashboard with seeded accounts, balances and monthly cashflow.",
+        },
+        {
+          kind: "image",
+          src: "/demos/fin-mobile.jpg",
+          width: 390,
+          height: 844,
+          alt: "Fin mobile dashboard",
+          caption: "The same ledger on the Android client.",
+        },
+      ],
+      repoHref: "https://github.com/artur282/fin",
+      releaseHref: "https://github.com/artur282/fin/releases/latest",
+    },
+    {
+      id: "aurea-studio",
+      name: "Aurea Studio",
+      statusLabel: "M1–M8 · v1.12.0",
+      pitch:
+        "Desktop audiobook workshop in Rust: local Piper voices, sentence marks and export to Áurea.",
+      problem:
+        "Preparing EPUB/PDF audiobooks on a phone is slow, drains the battery and makes voice preview and chapter edits awkward.",
+      features: [
+        {
+          title: "Import and repair",
+          detail:
+            "EPUB and text-PDF import, optional OCR for scans, chapter/sentence editing and a pronunciation dictionary.",
+        },
+        {
+          title: "Local TTS pipeline",
+          detail:
+            "Piper voices, resumable and batch conversion, FFmpeg Ogg/Opus, waveform preview and background audio.",
+        },
+        {
+          title: "Export for Áurea",
+          detail:
+            "Bundle with per-sentence marks, M4B or MP3, and Android sidecars; CLI, desktop UI and MCP share the pipeline.",
+        },
+      ],
+      stack: [
+        {
+          name: "Rust workspace",
+          why: "One shared core for CLI, UI and MCP with deterministic parsing, safe concurrency and native binaries on three OSes.",
+        },
+        {
+          name: "egui / eframe",
+          why: "Thin immediate-mode desktop shell chosen after the GPUI probe (ADR 0004) for stable cross-platform builds and visual snapshot tests.",
+        },
+        {
+          name: "Piper + FFmpeg",
+          why: "Offline neural TTS and proven Ogg/Opus/M4B encoding; conversion never needs a cloud account or network.",
+        },
+        {
+          name: "SQLite + rmcp",
+          why: "Local library and job state without a daemon, plus an MCP server that reuses the same service layer.",
+        },
+      ],
+      media: [
+        {
+          kind: "video",
+          src: "/demos/aurea-studio-demo.mp4",
+          poster: "/demos/aurea-studio-library.png",
+          alt: "Aurea Studio desktop demo",
+          caption: "60-second demo of the shipped v1.12.0 desktop build.",
+        },
+        {
+          kind: "image",
+          src: "/demos/aurea-studio-library.png",
+          width: 1000,
+          height: 660,
+          alt: "Aurea Studio library screen",
+          caption: "Library with books, chapters, voices and conversion state.",
+        },
+        {
+          kind: "image",
+          src: "/demos/aurea-studio-settings.png",
+          width: 1000,
+          height: 660,
+          alt: "Aurea Studio settings screen",
+          caption: "Settings for folders, defaults, themes, background audio and UI scale.",
+        },
+      ],
+      repoHref: "https://github.com/artur282/aurea-studio",
+      releaseHref: "https://github.com/artur282/aurea-studio/releases/latest",
+    },
+    {
+      id: "aurea",
+      name: "Áurea",
+      statusLabel: "v1.5.5",
+      pitch: "Offline Android audiobooks with per-sentence read-along.",
+      problem:
+        "Reading while commuting or doing chores is hard; cloud TTS needs network and accounts, and a phone is slow for long batch conversions.",
+      features: [
+        {
+          title: "Import anything local",
+          detail:
+            "EPUB/PDF via SAF or an Aurea Studio bundle, with PDF cleanup and optional OCR for scanned pages.",
+        },
+        {
+          title: "On-device TTS",
+          detail:
+            "Piper/sherpa-onnx Spanish voices downloaded with SHA-256 verification; conversion is 100% offline.",
+        },
+        {
+          title: "Read-along player",
+          detail:
+            "Per-sentence highlight, sleep timer to sentence end, speed control, markers, M4B export and a Room library.",
+        },
+      ],
+      stack: [
+        {
+          name: "Kotlin + Jetpack Compose",
+          why: "Native Android UI with Material 3 and direct access to SAF, Media3 and background services.",
+        },
+        {
+          name: "Room + WorkManager",
+          why: "Persistent library and resumable background conversion that survives process death.",
+        },
+        {
+          name: "sherpa-onnx + Piper",
+          why: "In-process VITS/Piper int8 voices keep synthesis private and independent from any server.",
+        },
+        {
+          name: "Media3 + Ogg/Opus",
+          why: "Low-bitrate chapter audio at 15.97 MB/h measured, with per-sentence marks and background playback.",
+        },
+      ],
+      media: [
+        {
+          kind: "image",
+          src: "/demos/aurea-library.jpg",
+          width: 480,
+          height: 1256,
+          alt: "Áurea library screen",
+          caption: "Library with covers, progress, collections and continue listening.",
+        },
+        {
+          kind: "image",
+          src: "/demos/aurea-readalong.jpg",
+          width: 386,
+          height: 1600,
+          alt: "Áurea read-along player",
+          caption: "Read-along player highlighting the current sentence while audio plays.",
+        },
+        {
+          kind: "image",
+          src: "/demos/aurea-import.jpg",
+          width: 412,
+          height: 1600,
+          alt: "Áurea import and OCR screen",
+          caption: "Import review with PDF cleanup and OCR options.",
+        },
+      ],
+      repoHref: "https://github.com/artur282/aurea",
+      releaseHref: "https://github.com/artur282/aurea/releases/latest",
+    },
+    {
+      id: "oxidezap",
+      name: "OxideZap",
+      statusLabel: "v0.1.8",
+      pitch: "Native WhatsApp Web for Linux in Rust + GPUI, without Electron.",
+      problem:
+        "WhatsApp Web in a browser tab lacks a native tray, notifications, isolated accounts and app lock; Electron wrappers ship a second browser and Node runtime.",
+      features: [
+        {
+          title: "Isolated accounts",
+          detail:
+            "One GPUI window and one WebKit data store per account, with unread counts and per-account theme or zoom.",
+        },
+        {
+          title: "Native desktop shell",
+          detail:
+            "Tray, notifications, app lock, global shortcut, command palette, proxy support and low-memory or battery modes.",
+        },
+        {
+          title: "Packaging and updates",
+          detail:
+            "Flatpak, AppImage and SHA-256-verified updates, plus a smoke test for the X11/WebKit overlay.",
+        },
+      ],
+      stack: [
+        {
+          name: "Rust + GPUI",
+          why: "Native GPU-rendered chrome in one Rust codebase; no Electron, Node or bundled Chromium.",
+        },
+        {
+          name: "WebKitGTK",
+          why: "Reuses the system web engine already installed on Linux and isolates WhatsApp Web from the native shell.",
+        },
+        {
+          name: "X11 / XWayland",
+          why: "Explicit Linux-first target for window management, tray, notifications and the overlay smoke test.",
+        },
+        {
+          name: "Flatpak + AppImage",
+          why: "User-installable Linux packages with reproducible release assets and checksum verification.",
+        },
+      ],
+      media: [],
+      repoHref: "https://github.com/artur282/oxidezap",
+      releaseHref: "https://github.com/artur282/oxidezap/releases/latest",
     },
   ],
   skillGroups: [
@@ -132,6 +429,12 @@ export const en: SiteContent = {
       category: "Backend",
       command: SKILL_COMMANDS.backend,
       items: SKILL_ITEMS.backend,
+    },
+    {
+      id: "native",
+      category: "Native desktop & mobile",
+      command: SKILL_COMMANDS.native,
+      items: SKILL_ITEMS.native,
     },
     {
       id: "frontend",
@@ -218,22 +521,22 @@ export const en: SiteContent = {
   ],
   posts: [
     {
-      id: "caliber-lab",
-      title: "Building a reproducible RAG evaluation lab",
+      id: "fin-sync",
+      title: "Server-authoritative sync: outbox, idempotency and conflicts",
       summary:
-        "Why same config must mean same numbers, and how Caliber turns retrieval experiments into evidence instead of demos.",
+        "How Fin keeps offline clients honest with a change log, mutation_id idempotency and explicit conflict resolution instead of CRDTs.",
       status: "planned",
       date: "January 2027",
-      tags: ["RAG", "evaluation", "reproducibility"],
+      tags: ["FastAPI", "sync", "PostgreSQL"],
     },
     {
-      id: "continuum-journal",
-      title: "Durable execution: an event-sourced journal in Rust",
+      id: "aurea-audiobooks",
+      title: "Offline audiobooks end to end: Áurea + Aurea Studio",
       summary:
-        "Crash recovery as a design property, exactly-once effects, and what crash-injection tests can prove.",
+        "How Áurea synthesizes audiobooks on Android with Piper and how Aurea Studio prepares the same bundle on the desktop, with sentence marks and no cloud.",
       status: "planned",
       date: "January 2027",
-      tags: ["Rust", "durability", "systems"],
+      tags: ["Rust", "Android", "TTS"],
     },
   ],
   sections: {
@@ -243,11 +546,15 @@ export const en: SiteContent = {
     },
     about: {
       description:
-        "Backend engineer working in Python and Rust. I write the design down before the code.",
+        "Backend engineer in Python and Rust, with native Android and desktop apps. I write the design down before the code.",
     },
     projects: {
       description:
-        "Two planned systems and three earlier repositories. Every link points at something that exists.",
+        "Four shipped projects with tagged releases and verified READMEs. Every link points at something that exists.",
+    },
+    demos: {
+      description:
+        "Four concise demos: the problem each project solves, what it does, and why its stack was chosen. No live app is deployed here.",
     },
     skills: {
       description:
@@ -261,29 +568,34 @@ export const en: SiteContent = {
     },
     blog: {
       description:
-        "Two technical posts, written after the systems they describe are measured.",
+        "Two technical posts planned from the shipped projects: Fin's sync protocol and the offline audiobook pipeline.",
     },
   },
   meta: {
     welcome: {
       title: "Luis Cruz — Backend & AI Engineer",
       description:
-        "Interactive terminal portfolio: backend and AI engineering in Python and Rust, with the real state of every project.",
+        "Interactive terminal portfolio: backend, AI, Rust and Android engineering, with the real state of every project.",
     },
     about: {
       title: "About",
       description:
-        "Backend engineer working in Python and Rust: multi-tenant isolation, data consistency and measured performance.",
+        "Backend engineer in Python and Rust with native desktop and Android apps: data consistency, local-first behavior and measured performance.",
     },
     projects: {
       title: "Projects",
       description:
-        "Caliber and Continuum plans published, plus earlier open-source work with verified capabilities and no invented metrics.",
+        "Fin, Aurea Studio, Áurea and OxideZap: shipped projects with tagged releases, verified capabilities and no invented metrics.",
+    },
+    demos: {
+      title: "Demos",
+      description:
+        "Concise walkthroughs of Fin, Aurea Studio, Áurea and OxideZap: problem, functionality, media and the reason behind each technology choice.",
     },
     skills: {
       title: "Skills",
       description:
-        "The backend, data, AI and infrastructure tools used to build the projects on this site.",
+        "The backend, native, data, AI and infrastructure tools used to build the projects on this site.",
     },
     experience: {
       title: "Experience",
@@ -298,7 +610,7 @@ export const en: SiteContent = {
     blog: {
       title: "Blog",
       description:
-        "Two technical posts on reproducible RAG evaluation and durable execution in Rust, scheduled for January 2027.",
+        "Two technical posts on Fin's sync protocol and the offline audiobook pipeline, planned for January 2027.",
     },
   },
   ui: {
@@ -332,6 +644,7 @@ export const en: SiteContent = {
       copied: "copied",
       repository: "repository",
       roadmap: "roadmap",
+      demo: "demo",
       email: "email",
       location: "location",
       availability: "availability",
@@ -340,10 +653,10 @@ export const en: SiteContent = {
     },
     welcome: {
       now: "now",
-      building: "Planning Caliber + Continuum",
+      building: "Shipped: Fin · Aurea Studio · Áurea · OxideZap",
       basedIn: "based in",
       focus: "focus",
-      focusValue: "Backend · data · RAG · Rust",
+      focusValue: "Backend · Rust · Android · MCP",
       measured: "Measured, not claimed",
       moving: "Moving to Spain · Feb 2027",
       suggestedPath: "suggested path",
@@ -355,7 +668,7 @@ export const en: SiteContent = {
       languages: "Languages",
       rightNow: "Right now",
       rightNowBody:
-        "Publishing two plans: a search and RAG quality lab, and a durable execution engine in Rust. The code will follow in small, verifiable phases.",
+        "Maintaining four shipped repositories with tagged releases: Fin, Aurea Studio, Áurea and OxideZap. Each one documents its real state, tests and limitations.",
       focus: "Current focus",
       focusBody:
         "Open-source work with measured outcomes. Every project closes with a README, ADRs and numbers a reviewer can reproduce.",
@@ -363,8 +676,20 @@ export const en: SiteContent = {
     projects: {
       previousWork: "previous work",
       metricsNote:
-        "Numbers are published only when the project README has them. Caliber and Continuum are at the plan stage, so their metrics stay marked as pending — never estimated.",
+        "Numbers come from each project's README. Every card links to the repository and latest release; an unmeasured metric stays pending and is never estimated.",
       clone: "git clone",
+    },
+    demos: {
+      problem: "Problem",
+      approach: "What it does",
+      features: "Key features",
+      stack: "Stack and why",
+      why: "Why this choice",
+      media: "Demo",
+      walkthrough: "Interactive walkthrough",
+      repository: "Repository",
+      latestRelease: "Latest release",
+      note: "No live application is deployed on this site. Each demo summarizes the shipped release with real screenshots or video and the reasoning behind its stack.",
     },
     skills: {
       note: "A skill is a tool I have used to build something, not a number. If a technology is not here, I am not claiming it.",
@@ -385,11 +710,11 @@ export const en: SiteContent = {
       cvAvailable: "available",
       download: "download",
       cvNote:
-        "Spanish PDF available (public version without ID, address, phone or annexes). English and German versions are pending.",
+        "Public Spanish PDF available (public version without ID, address, phone or annexes). English and German versions are pending.",
       copyEmail: "Copy email",
     },
     blog: {
-      note: "No placeholder posts: a title appears here when the article is written, and the link appears when it is published. Both are scheduled for January 2027.",
+      note: "No placeholder posts: a title appears here when the article is written, and the link appears when it is published. Both are planned for January 2027.",
       planned: "planned",
     },
     notFound: {

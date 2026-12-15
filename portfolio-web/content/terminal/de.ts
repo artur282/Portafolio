@@ -54,9 +54,9 @@ export const deTerminal: TerminalCopy = {
     contactLocation: "Standort",
     contactStatus: "Status",
     cvTitle: "# CV",
-    cvPending: "PDF-Versionen: ES / EN / DE.",
+    cvPending: "PDF-Versionen: ES (öffentlich) / EN / DE.",
     cvNote:
-      "Status: ausstehend — wird vom Inhaber erstellt und erst veröffentlicht, wenn die Dateien existieren.",
+      "Status: öffentlicher spanischer Lebenslauf verfügbar; englische und deutsche Versionen sind ausstehend.",
     projectsTitle: "# Projekte",
     projectsStatus: "Status",
   },

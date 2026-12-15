@@ -4,6 +4,7 @@ import { getSiteContent } from "@/content";
 import type { SectionId } from "@/content/types";
 import { LOCALES, OG_LOCALES, localizePath, type Locale } from "@/lib/i18n";
 import { SECTIONS } from "@/lib/sections";
+import { publicPath } from "@/lib/paths";
 
 export function buildMetadata(
   locale: Locale,
@@ -17,7 +18,7 @@ export function buildMetadata(
   }
 
   const copy = site.meta[sectionId];
-  const path = localizePath(locale, section.path);
+  const path = publicPath(localizePath(locale, section.path));
 
   return {
     title: sectionId === "welcome" ? { absolute: copy.title } : copy.title,
@@ -25,7 +26,10 @@ export function buildMetadata(
     alternates: {
       canonical: path,
       languages: Object.fromEntries(
-        LOCALES.map((item) => [item, localizePath(item, section.path)]),
+        LOCALES.map((item) => [
+          item,
+          publicPath(localizePath(item, section.path)),
+        ]),
       ),
     },
     openGraph: {

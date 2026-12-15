@@ -4,11 +4,11 @@
 
 ## Qué es
 
-Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust) construida como una **terminal interactiva**: se navega con comandos reales (`help`, `ls`, `cd about`, `cd projects`…) y cada sección se renderiza como componentes ricos, no texto plano. Presenta los proyectos **Caliber** y **Continuum** con sus métricas reales y demos, la trayectoria, el CV descargable (ES/EN/DE) y el blog.
+Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust) construida como una **terminal interactiva**: se navega con comandos reales (`help`, `ls`, `cd about`, `cd projects`, `cd demos`…) y cada sección se renderiza como componentes ricos, no texto plano. Presenta los cuatro proyectos publicados (**Fin**, **Aurea Studio**, **Áurea** y **OxideZap**) con sus métricas reales y enlaces a sus releases, una sección **demos** concisa con problema, funcionalidad, media y justificación del stack, la trayectoria, el CV descargable y el blog. Se despliega como export estático en **GitHub Pages** en `https://artur282.github.io/Portafolio/`.
 
 Concepto propio inspirado en anuppradhan.in; identidad, código y contenido propios. Capturas de referencia en `docs/design-references/anuppradhan/`.
 
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Motion for React · Vercel (free).
+**Stack:** Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind v4 · Motion for React · GitHub Pages.
 
 **Presupuesto: 0,00 €.**
 
@@ -28,7 +28,7 @@ Concepto propio inspirado en anuppradhan.in; identidad, código y contenido prop
 
 ## Reglas de oro
 
-1. **Contenido real, nunca inventado.** Las métricas salen de los README de Caliber y Continuum; si un dato no existe todavía, se marca `TODO(metrics)` y no se publica un número.
+1. **Contenido real, nunca inventado.** Las métricas salen de los README de Fin, Aurea Studio, Áurea y OxideZap; si un dato no existe todavía, se marca `TODO(metrics)` y no se publica un número.
 2. **La terminal es real**: comandos que funcionan, historial y teclado. No es una imagen de una terminal.
 3. **Evidencia primero**: cada proyecto muestra sus números y enlaces vivos (repo, demo, vídeo) con estado honesto.
 4. **Simple y rápido gana**: Lighthouse ≥95 en las cuatro categorías. Una web lenta o con enlaces rotos perjudica más que no tenerla.

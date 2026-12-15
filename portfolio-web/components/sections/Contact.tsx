@@ -1,6 +1,7 @@
 import { SectionShell } from "@/components/sections/SectionShell";
 import { CopyButton } from "@/components/ui/CopyButton";
 import type { SiteContent } from "@/content/types";
+import { publicPath } from "@/lib/paths";
 
 function displayHref(href: string): string {
   return href.replace(/^https?:\/\/(www\.)?/, "");
@@ -115,7 +116,7 @@ export function Contact({ site }: { site: SiteContent }) {
             file.href ? (
               <li key={file.language}>
                 <a
-                  href={file.href}
+                  href={publicPath(file.href)}
                   download
                   className="chip chip--link"
                 >

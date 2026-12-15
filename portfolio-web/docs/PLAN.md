@@ -3,6 +3,8 @@
 > Ejecutar **tarea por tarea**, en orden. Una tarea = un commit. Ninguna épica se cierra sin su documento de aprendizaje (`docs/learning/`).
 >
 > **Actualización 21 oct 2026 (revisión 2):** la web es trilingüe EN/ES/DE con rutas reales, usa **Motion for React** (sucesor de Framer Motion) y adopta paridad funcional con `anuppradhan.in` (cards de proyectos con clone/copy, skills expandibles, set ampliado de comandos, copy de email). El `ai` queda como stub honesto: no hay backend de IA. Ver `docs/odd/personal-site.md` y `docs/learning/02-motion-i18n-y-paridad.md`.
+>
+> **Actualización 15 dic 2026 (revisión 3):** contenido actualizado a los cuatro proyectos publicados — Fin (v0.1.4), Aurea Studio (v1.12.0), Áurea (v1.5.5) y OxideZap (v0.1.8) — con métricas medidas, enlaces a releases, sección nativa (Kotlin/Rust/GPUI/egui/Tauri), CV público 2027 y posts planificados sobre los proyectos reales.
 
 **Objetivo:** una terminal interactiva que presenta a Luis Cruz, sus proyectos con métricas reales y demos, la trayectoria, el CV descargable (ES/EN/DE) y el blog. Un revisor entiende todo en **60 segundos, sin instrucciones**.
 
@@ -67,7 +69,7 @@ portfolio-web/
 - **Test:** tipos estrictos; sin strings de contenido fuera del data layer.
 
 ### T2.2 Proyectos
-- **Caliber** y **Continuum** (planes publicados, enlaces a sus repositorios) + **PortSlayer** como open source de soporte. Cada uno: pitch, stack en chips, métricas (`TODO(metrics)` hasta que se midan), estado honesto, enlaces.
+- **Fin**, **Aurea Studio**, **Áurea** y **OxideZap** (repositorios y releases publicados). Cada uno: pitch, stack en chips, métricas medidas en su README, estado honesto y enlaces al repositorio y última release.
 - **Regla:** ninguna métrica inventada; placeholder marcado y no publicado como número.
 
 ### T2.3 Trayectoria y contacto
@@ -95,7 +97,7 @@ portfolio-web/
 - Cards de email/ubicación/CV + enlaces sociales.
 
 ### T3.6 blog
-- Índice con los dos posts técnicos (Caliber y Continuum) cuando existan; hasta entonces, sección honesta "próximamente" con fecha.
+- Índice con dos posts técnicos planificados sobre Fin (sync) y Áurea/Aurea Studio (audiolibros offline); hasta entonces, sección honesta con fecha.
 
 ## Épica 4 — Identidad visual
 

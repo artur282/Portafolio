@@ -94,7 +94,8 @@ describe("terminal commands", () => {
     expect(outputOf("cat about.md")).toContain(site.profile.name);
     expect(outputOf("cat stack.txt")).toContain("PostgreSQL");
     expect(outputOf("cat contact.txt")).toContain(site.profile.email);
-    expect(outputOf("cat projects.md")).toContain("Caliber");
+    expect(outputOf("cat projects.md")).toContain("Fin");
+    expect(outputOf("cat projects.md")).toContain("Aurea Studio");
   });
 
   it("cat reports an unknown file and lists the available ones", () => {

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
 import { CopyButton } from "@/components/ui/CopyButton";
-import type { Project, UiCopy } from "@/content/types";
+import type { Locale, Project, UiCopy } from "@/content/types";
+import { localizePath } from "@/lib/i18n";
 
 function StatusBadge({ project }: { project: Project }) {
   const variant =
@@ -32,9 +34,11 @@ function ProjectLink({ href, label }: { href: string; label: string }) {
 export function ProjectCard({
   project,
   ui,
+  locale,
 }: {
   project: Project;
   ui: UiCopy;
+  locale: Locale;
 }) {
   const reduce = useReducedMotion();
   const clone = project.cloneUrl
@@ -121,7 +125,13 @@ export function ProjectCard({
           </div>
         ) : null}
 
-        <div className="mt-4 flex flex-wrap gap-4 border-t border-[rgba(34,197,94,0.14)] pt-3">
+        <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[rgba(34,197,94,0.14)] pt-3">
+          <Link
+            href={`${localizePath(locale, "/demos")}#demo-${project.id}`}
+            className="link-underline text-xs text-accent"
+          >
+            {ui.common.demo} →
+          </Link>
           {project.links.map((link) => (
             <ProjectLink key={link.href} href={link.href} label={link.label} />
           ))}

@@ -51,12 +51,50 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
       (project) => project.status === "in-construction",
     );
 
-    expect(inConstruction.length).toBeGreaterThan(0);
     for (const project of inConstruction) {
       expect(
         project.metrics.every((metric) => metric.value === null),
         project.id,
       ).toBe(true);
+    }
+  });
+
+  it("publishes measured metrics for shipped projects", () => {
+    const published = site.projects.filter(
+      (project) => project.status === "published",
+    );
+
+    expect(published.length).toBe(4);
+    for (const project of published) {
+      expect(project.metrics.length, project.id).toBeGreaterThan(0);
+      expect(
+        project.metrics.every((metric) => metric.value !== null),
+        project.id,
+      ).toBe(true);
+      expect(
+        project.links.every((link) => !/\/(Caliber|Continuum)(\/|$)/.test(link.href)),
+        project.id,
+      ).toBe(true);
+    }
+  });
+
+  it("has a demo per project with existing media", () => {
+    expect(site.demos.map((demo) => demo.id)).toEqual(
+      site.projects.map((project) => project.id),
+    );
+
+    for (const demo of site.demos) {
+      expect(demo.features.length, demo.id).toBeGreaterThanOrEqual(3);
+      expect(demo.stack.length, demo.id).toBeGreaterThanOrEqual(3);
+      for (const media of demo.media) {
+        expect(existsSync(join(publicRoot, media.src)), media.src).toBe(true);
+        if (media.poster) {
+          expect(
+            existsSync(join(publicRoot, media.poster)),
+            media.poster,
+          ).toBe(true);
+        }
+      }
     }
   });
 

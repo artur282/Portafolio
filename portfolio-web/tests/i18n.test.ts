@@ -80,6 +80,15 @@ describe("locale parity", () => {
       expect(site.projects.map((project) => project.status)).toEqual(
         reference.projects.map((project) => project.status),
       );
+      expect(site.demos.map((demo) => demo.id)).toEqual(
+        reference.demos.map((demo) => demo.id),
+      );
+      expect(site.demos.map((demo) => demo.media.map((media) => media.src))).toEqual(
+        reference.demos.map((demo) => demo.media.map((media) => media.src)),
+      );
+      expect(
+        site.demos.map((demo) => [demo.repoHref, demo.releaseHref]),
+      ).toEqual(reference.demos.map((demo) => [demo.repoHref, demo.releaseHref]));
       expect(site.experience.map((item) => item.id)).toEqual(
         reference.experience.map((item) => item.id),
       );

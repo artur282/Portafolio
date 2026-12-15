@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import type { Profile, SiteContent } from "@/content/types";
+import { publicPath } from "@/lib/paths";
 
 function Portrait({
   profile,
@@ -18,7 +19,7 @@ function Portrait({
         className="size-10 flex-none overflow-hidden rounded border border-accent-soft bg-card"
       >
         <Image
-          src={profile.photo}
+          src={publicPath(profile.photo)}
           alt=""
           width={720}
           height={960}
@@ -40,7 +41,7 @@ function Portrait({
       </div>
       <div className="relative aspect-[3/4] overflow-hidden">
         <Image
-          src={profile.photo}
+          src={publicPath(profile.photo)}
           alt=""
           width={720}
           height={960}
