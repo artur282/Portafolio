@@ -554,7 +554,7 @@ export const es: SiteContent = {
     },
     demos: {
       description:
-        "Cuatro demos concisos: el problema que resuelve cada proyecto, qué hace y por qué se eligió su stack. Aquí no se despliega ninguna app en vivo.",
+        "Cuatro demos interactivas: recorridos guiados paso a paso por el problema, el flujo, las funciones y el stack de cada aplicación, simuladas en el navegador sin apps en vivo.",
     },
     skills: {
       description:
@@ -591,7 +591,7 @@ export const es: SiteContent = {
     demos: {
       title: "Demos",
       description:
-        "Recorridos concisos de Fin, Aurea Studio, Áurea y OxideZap: problema, funcionalidad, media y el motivo de cada elección tecnológica.",
+        "Cuatro demos interactivas con recorridos guiados paso a paso por el problema, el flujo, las funciones y el stack de cada aplicación, simuladas en el navegador sin apps en vivo.",
     },
     skills: {
       title: "Habilidades",
@@ -690,7 +690,7 @@ export const es: SiteContent = {
       walkthrough: "Recorrido interactivo",
       repository: "Repositorio",
       latestRelease: "Última release",
-      note: "En este sitio no se despliega ninguna aplicación en vivo. Cada demo resume la release publicada con capturas o video reales y el razonamiento detrás de su stack.",
+      note: "En este sitio no se despliega ninguna aplicación ni cuenta real. Cada demo interactiva simula la release publicada con datos de ejemplo y un recorrido guiado con Driver.js; también incluye capturas reales y enlaces al repositorio.",
     },
     skills: {
       note: "Una habilidad es una herramienta con la que he construido algo, no un número. Si una tecnología no está aquí, no la estoy reclamando.",

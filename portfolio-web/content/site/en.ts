@@ -554,7 +554,7 @@ export const en: SiteContent = {
     },
     demos: {
       description:
-        "Four concise demos: the problem each project solves, what it does, and why its stack was chosen. No live app is deployed here.",
+        "Four interactive demos: guided, step-by-step tours of each application's problem, workflow, features and stack choices, simulated in the browser with no live app deployed.",
     },
     skills: {
       description:
@@ -590,7 +590,7 @@ export const en: SiteContent = {
     demos: {
       title: "Demos",
       description:
-        "Concise walkthroughs of Fin, Aurea Studio, Áurea and OxideZap: problem, functionality, media and the reason behind each technology choice.",
+        "Four interactive demos of Fin, Aurea Studio, Áurea and OxideZap: guided step-by-step tours of each problem, workflow, features and stack choices, simulated in the browser.",
     },
     skills: {
       title: "Skills",
@@ -689,7 +689,7 @@ export const en: SiteContent = {
       walkthrough: "Interactive walkthrough",
       repository: "Repository",
       latestRelease: "Latest release",
-      note: "No live application is deployed on this site. Each demo summarizes the shipped release with real screenshots or video and the reasoning behind its stack.",
+      note: "No live application or account is deployed on this site. Each interactive demo simulates the shipped release with sample data and a Driver.js guided tour; real reference captures and repository links are included too.",
     },
     skills: {
       note: "A skill is a tool I have used to build something, not a number. If a technology is not here, I am not claiming it.",

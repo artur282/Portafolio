@@ -289,7 +289,9 @@ export function TerminalWindow({
         </motion.div>
         {SECTIONS.map((section) => {
           const href = localizePath(locale, section.path);
-          const active = pathname === href;
+          const active =
+            pathname === href ||
+            (section.path !== "/" && pathname.startsWith(`${href}/`));
 
           return (
             <motion.div

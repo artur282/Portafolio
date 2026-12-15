@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { getSiteContent, getTerminalCopy } from "@/content";
+import { getDemoExperience, getSiteContent, getTerminalCopy } from "@/content";
 import { COMMANDS } from "@/lib/terminal";
 import { LOCALES } from "@/lib/i18n";
 
@@ -93,6 +93,32 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
             existsSync(join(publicRoot, media.poster)),
             media.poster,
           ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("ships a multi-step guided tour for every interactive demo", () => {
+    const experience = getDemoExperience(locale);
+    const demoIds = site.demos.map((demo) => demo.id);
+
+    expect(Object.keys(experience.tours)).toEqual(demoIds);
+
+    for (const demoId of demoIds) {
+      const steps = experience.tours[demoId];
+      expect(steps.length, demoId).toBeGreaterThanOrEqual(7);
+
+      const selectors = steps.map((step) => step.element);
+      expect(selectors, demoId).toContain('[data-tour="demo-intro"]');
+      expect(selectors, demoId).toContain('[data-tour="demo-stack"]');
+      expect(selectors, demoId).toContain('[data-tour="demo-links"]');
+
+      for (const step of steps) {
+        expect(step.element).toMatch(/^\[data-tour="[a-z-]+"\]$/);
+        expect(step.title.trim().length).toBeGreaterThan(0);
+        expect(step.description.trim().length).toBeGreaterThan(0);
+        if (step.action) {
+          expect(step.action).toMatch(/^[a-z-]+$/);
         }
       }
     }

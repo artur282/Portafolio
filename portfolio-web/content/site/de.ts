@@ -554,7 +554,7 @@ export const de: SiteContent = {
     },
     demos: {
       description:
-        "Vier prägnante Demos: das Problem jedes Projekts, was es tut und warum sein Stack gewählt wurde. Hier wird keine Live-App deployt.",
+        "Vier interaktive Demos mit geführten Schritt-für-Schritt-Touren durch Problem, Ablauf, Funktionen und Stack-Entscheidungen jeder Anwendung – im Browser simuliert, ohne Live-App.",
     },
     skills: {
       description:
@@ -592,7 +592,7 @@ export const de: SiteContent = {
     demos: {
       title: "Demos",
       description:
-        "Prägnante Rundgänge durch Fin, Aurea Studio, Áurea und OxideZap: Problem, Funktionalität, Medien und der Grund hinter jeder Technologiewahl.",
+        "Vier interaktive Demos zu Fin, Aurea Studio, Áurea und OxideZap: geführte Schritt-für-Schritt-Touren durch Problem, Ablauf, Funktionen und Stack-Entscheidungen, im Browser simuliert.",
     },
     skills: {
       title: "Fähigkeiten",
@@ -691,7 +691,7 @@ export const de: SiteContent = {
       walkthrough: "Interaktiver Rundgang",
       repository: "Repository",
       latestRelease: "Letztes Release",
-      note: "Auf dieser Seite wird keine Live-Anwendung deployt. Jede Demo fasst das veröffentlichte Release mit echten Screenshots oder Video und der Begründung des Stacks zusammen.",
+      note: "Auf dieser Seite wird keine Live-Anwendung und kein echtes Konto deployt. Jede interaktive Demo simuliert das veröffentlichte Release mit Beispieldaten und einer geführten Driver.js-Tour; echte Referenzaufnahmen und Repository-Links sind ebenfalls enthalten.",
     },
     skills: {
       note: "Eine Fähigkeit ist ein Werkzeug, mit dem ich etwas gebaut habe, keine Zahl. Wenn eine Technologie hier fehlt, beanspruche ich sie nicht.",

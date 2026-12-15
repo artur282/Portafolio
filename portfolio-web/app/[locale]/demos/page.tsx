@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getSiteContent } from "@/content";
+import { getDemoExperience, getSiteContent } from "@/content";
 import { Demos } from "@/components/sections/Demos";
 import { isLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
@@ -26,5 +26,11 @@ export default async function DemosPage({
     notFound();
   }
 
-  return <Demos site={getSiteContent(locale)} />;
+  return (
+    <Demos
+      site={getSiteContent(locale)}
+      locale={locale}
+      experience={getDemoExperience(locale)}
+    />
+  );
 }

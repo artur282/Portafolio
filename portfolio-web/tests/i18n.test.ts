@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { getSiteContent } from "@/content";
-import type { SiteContent } from "@/content/types";
+import { getDemoExperience, getSiteContent } from "@/content";
+import type { DemoExperienceCopy, SiteContent } from "@/content/types";
 import {
   LOCALES,
   isLocale,
@@ -103,6 +103,40 @@ describe("locale parity", () => {
       );
       expect(Object.keys(site.sections)).toEqual(Object.keys(reference.sections));
       expect(Object.keys(site.meta)).toEqual(Object.keys(reference.meta));
+    }
+  });
+
+  it("keeps demo experience structure and tour targets aligned across locales", () => {
+    const referenceDemo = getDemoExperience("en");
+
+    for (const locale of LOCALES) {
+      const experience: DemoExperienceCopy = getDemoExperience(locale);
+
+      expect(Object.keys(experience).sort()).toEqual(
+        Object.keys(referenceDemo).sort(),
+      );
+      expect(Object.keys(experience.tours)).toEqual(
+        Object.keys(referenceDemo.tours),
+      );
+
+      for (const demo of reference.demos) {
+        const referenceSteps = referenceDemo.tours[demo.id];
+        const localizedSteps = experience.tours[demo.id];
+
+        expect(localizedSteps.map((step) => step.element), locale).toEqual(
+          referenceSteps.map((step) => step.element),
+        );
+        expect(localizedSteps.map((step) => step.action), locale).toEqual(
+          referenceSteps.map((step) => step.action),
+        );
+        expect(localizedSteps.map((step) => step.side), locale).toEqual(
+          referenceSteps.map((step) => step.side),
+        );
+      }
+
+      for (const leaf of stringLeaves(experience)) {
+        expect(leaf.value.trim().length, `${locale}: ${leaf.path}`).toBeGreaterThan(0);
+      }
     }
   });
 

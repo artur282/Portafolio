@@ -7,6 +7,7 @@
 - Toda métrica sale de los README de los cuatro proyectos publicados (Fin, Aurea Studio, Áurea y OxideZap). Si un dato no existe: `TODO(metrics)` en el repo y **no se publica un número**.
 - Test de integridad: todos los enlaces del data layer responden (o están marcados como pendientes); ningún placeholder presentado como número.
 - Estado honesto de cada proyecto ("en construcción", "desplegado", …): nunca capturas de lo que no existe.
+- Las demos interactivas son simulaciones en el navegador etiquetadas como tales (solo datos de ejemplo, sin backend ni cuentas reales), con recorrido guiado trilingüe y referencia al repositorio/release publicado.
 
 ## 2. La terminal es real
 

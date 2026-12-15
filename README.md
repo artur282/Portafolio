@@ -9,7 +9,7 @@ This repository is the hub: market evidence, shared engineering rules, product p
 > [**Áurea**](https://github.com/artur282/aurea) **v1.5.5** ·
 > [**OxideZap**](https://github.com/artur282/oxidezap) **v0.1.8**.
 > Every number in this hub comes from a project README or measured evidence file.
-> **Online portfolio:** [artur282.github.io/Portafolio](https://artur282.github.io/Portafolio/) — terminal site with concise demos of the four projects.
+> **Online portfolio:** [artur282.github.io/Portafolio](https://artur282.github.io/Portafolio/) — terminal site with interactive, step-by-step demos of the four projects and a Driver.js guided tour in EN/ES/DE.
 
 ---
 
@@ -65,7 +65,7 @@ The portfolio was shaped by **300 live postings** (LinkedIn 100, InfoJobs 100, I
 | Aurea Studio | Shipped, M1–M8 · **v1.12.0** | [`artur282/aurea-studio`](https://github.com/artur282/aurea-studio) — 148 tests, 3 OS |
 | Áurea | Shipped · **v1.5.5** | [`artur282/aurea`](https://github.com/artur282/aurea) — 947 tests, 15.97 MB/h |
 | OxideZap | Shipped · **v0.1.8** | [`artur282/oxidezap`](https://github.com/artur282/oxidezap) — Flatpak/AppImage |
-| Terminal site | Live on GitHub Pages | [`artur282.github.io/Portafolio`](https://artur282.github.io/Portafolio/) · [`portfolio-web/`](./portfolio-web) · Next.js 16 · EN/ES/DE · `/demos` |
+| Terminal site | Live on GitHub Pages | [`artur282.github.io/Portafolio`](https://artur282.github.io/Portafolio/) · [`portfolio-web/`](./portfolio-web) · Next.js 16 · EN/ES/DE · interactive `/demos` with Driver.js tours |
 | Public CV | Updated for 2027 | [`portfolio-web/public/cv/Luis_Cruz_CV_ES.pdf`](./portfolio-web/public/cv/Luis_Cruz_CV_ES.pdf) |
 | This hub | Updated | README, PLAN, plans and evidence |
 
@@ -74,7 +74,7 @@ The portfolio was shaped by **300 live postings** (LinkedIn 100, InfoJobs 100, I
 1. Read [`PLAN.md`](./PLAN.md) — the four projects, their architecture and current state.
 2. Open one product README and its latest release: Fin (sync and local-first), Aurea Studio (Rust desktop pipeline), Áurea (offline Android TTS) or OxideZap (GPUI + WebKitGTK).
 3. Check the status table above. A plan is not a product; the status says exactly what exists.
-4. Open the [online portfolio](https://artur282.github.io/Portafolio/) and its [demos page](https://artur282.github.io/Portafolio/en/demos/) for concise problem, functionality, media and stack-justification walkthroughs; the source is in [`portfolio-web/`](./portfolio-web).
+4. Open the [online portfolio](https://artur282.github.io/Portafolio/) and its [interactive demos](https://artur282.github.io/Portafolio/en/demos/) for step-by-step browser simulations with a Driver.js guided tour covering problem, workflow, features, stack justification and reference captures; the source is in [`portfolio-web/`](./portfolio-web).
 
 ## Limitations
 

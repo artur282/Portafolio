@@ -4,7 +4,7 @@
 
 ## Qué es
 
-Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust) construida como una **terminal interactiva**: se navega con comandos reales (`help`, `ls`, `cd about`, `cd projects`, `cd demos`…) y cada sección se renderiza como componentes ricos, no texto plano. Presenta los cuatro proyectos publicados (**Fin**, **Aurea Studio**, **Áurea** y **OxideZap**) con sus métricas reales y enlaces a sus releases, una sección **demos** concisa con problema, funcionalidad, media y justificación del stack, la trayectoria, el CV descargable y el blog. Se despliega como export estático en **GitHub Pages** en `https://artur282.github.io/Portafolio/`.
+Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust) construida como una **terminal interactiva**: se navega con comandos reales (`help`, `ls`, `cd about`, `cd projects`, `cd demos`…) y cada sección se renderiza como componentes ricos, no texto plano. Presenta los cuatro proyectos publicados (**Fin**, **Aurea Studio**, **Áurea** y **OxideZap**) con sus métricas reales y enlaces a sus releases, una sección **demos** con cuatro sitios interactivos por proyecto (`/<locale>/demos/<project>`) simulados en el navegador con datos de ejemplo y un recorrido guiado paso a paso con **Driver.js** que cubre problema, flujo, funcionalidad, justificación del stack y capturas de referencia, la trayectoria, el CV descargable y el blog. Se despliega como export estático en **GitHub Pages** en `https://artur282.github.io/Portafolio/`.
 
 Concepto propio inspirado en anuppradhan.in; identidad, código y contenido propios. Capturas de referencia en `docs/design-references/anuppradhan/`.
 

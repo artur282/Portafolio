@@ -127,7 +127,7 @@ export function ProjectCard({
 
         <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[rgba(34,197,94,0.14)] pt-3">
           <Link
-            href={`${localizePath(locale, "/demos")}#demo-${project.id}`}
+            href={localizePath(locale, `/demos/${project.id}`)}
             className="link-underline text-xs text-accent"
           >
             {ui.common.demo} →

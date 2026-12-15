@@ -69,6 +69,122 @@ export interface DemoMedia {
   caption: string;
 }
 
+export interface DemoTourStep {
+  element: string;
+  title: string;
+  description: string;
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+  action?: string;
+}
+
+export interface DemoExperienceCopy {
+  backToDemos: string;
+  openInteractive: string;
+  interactiveDemo: string;
+  simulatedNote: string;
+  startTour: string;
+  restartTour: string;
+  resetDemo: string;
+  referenceCaptures: string;
+  tour: {
+    next: string;
+    previous: string;
+    done: string;
+    close: string;
+    progressText: string;
+  };
+  fin: {
+    accounts: string;
+    netWorth: string;
+    subscriptions: string;
+    transactions: string;
+    date: string;
+    merchant: string;
+    amount: string;
+    filterAll: string;
+    filterSubs: string;
+    filterIncome: string;
+    syncTitle: string;
+    syncNow: string;
+    resolveConflict: string;
+    syncIdle: string;
+    syncConflict: string;
+    syncResolved: string;
+    changeLog: string;
+    conflictLine: string;
+    importTitle: string;
+    importCsv: string;
+    confirmImport: string;
+    importPreview: string;
+    importDone: string;
+    duplicateSkipped: string;
+    askTitle: string;
+    askButton: string;
+    askQuestion: string;
+    askAnswer: string;
+    citations: string;
+  };
+  studio: {
+    library: string;
+    importBook: string;
+    importHint: string;
+    editor: string;
+    chapterTitle: string;
+    pronunciationAdd: string;
+    pronunciationRule: string;
+    voices: string;
+    voiceLabel: string;
+    previewVoice: string;
+    previewPlaying: string;
+    convert: string;
+    converting: string;
+    done: string;
+    exportTitle: string;
+    exportButton: string;
+    exported: string;
+  };
+  aurea: {
+    library: string;
+    offline: string;
+    player: string;
+    play: string;
+    pause: string;
+    speed: string;
+    sleep: string;
+    sleepOff: string;
+    sleepTen: string;
+    sleepSentence: string;
+    importTitle: string;
+    importBook: string;
+    importOcr: string;
+    importDone: string;
+    voices: string;
+    installed: string;
+    download: string;
+  };
+  oxidezap: {
+    accounts: string;
+    accountPersonal: string;
+    accountWork: string;
+    shell: string;
+    tray: string;
+    notifications: string;
+    lock: string;
+    unlock: string;
+    locked: string;
+    palette: string;
+    security: string;
+    proxy: string;
+    performance: string;
+    batterySaver: string;
+    lowMemory: string;
+    on: string;
+    off: string;
+  };
+  tours: Record<string, DemoTourStep[]>;
+}
+
 export interface ProjectDemo {
   id: string;
   name: string;

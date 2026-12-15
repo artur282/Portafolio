@@ -5,6 +5,8 @@
 > **Actualización 21 oct 2026 (revisión 2):** la web es trilingüe EN/ES/DE con rutas reales, usa **Motion for React** (sucesor de Framer Motion) y adopta paridad funcional con `anuppradhan.in` (cards de proyectos con clone/copy, skills expandibles, set ampliado de comandos, copy de email). El `ai` queda como stub honesto: no hay backend de IA. Ver `docs/odd/personal-site.md` y `docs/learning/02-motion-i18n-y-paridad.md`.
 >
 > **Actualización 15 dic 2026 (revisión 3):** contenido actualizado a los cuatro proyectos publicados — Fin (v0.1.4), Aurea Studio (v1.12.0), Áurea (v1.5.5) y OxideZap (v0.1.8) — con métricas medidas, enlaces a releases, sección nativa (Kotlin/Rust/GPUI/egui/Tauri), CV público 2027 y posts planificados sobre los proyectos reales.
+>
+> **Actualización 15 dic 2026 (revisión 4):** demos convertidas en sitios interactivos por proyecto (`/<locale>/demos/<project>`) con simulaciones en el navegador y recorrido guiado con **Driver.js** (EN/ES/DE), más export estático a GitHub Pages con `basePath=/Portafolio`.
 
 **Objetivo:** una terminal interactiva que presenta a Luis Cruz, sus proyectos con métricas reales y demos, la trayectoria, el CV descargable (ES/EN/DE) y el blog. Un revisor entiende todo en **60 segundos, sin instrucciones**.
 
