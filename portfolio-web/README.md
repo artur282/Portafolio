@@ -28,17 +28,17 @@ npm run dev          # http://localhost:3000/
 | `npm run build` | Production static export |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest (44 tests in 2 files) |
+| `npm test` | Vitest (48 tests in 2 files) |
 
 ## What is on the page
 
 - **Hero / system map:** editorial introduction with a guided Driver.js tour, CV downloads in ES/EN/DE and an interactive system map whose connections draw and pulse; clicking a module scrolls to its section.
 - **Profile:** working principles, focus, an evidence-oriented quote and a professional sheet with status, email, languages, links and all three CV PDFs.
-- **Projects:** four case studies (Fin, Aurea Studio, Áurea and OxideZap) with release media in consistent 16:10 expandable frames, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer with standardized dimensions (470px desktop / 640px mobile) and three guided steps per project.
+- **Projects:** a complete flagship Fin case study (problem, constraints, alternatives, decision, outcome, what I would change, reproducible proof with documented commands and public links) followed by four case studies (Fin, Aurea Studio, Áurea and OxideZap) with release media in consistent 16:10 expandable frames, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer with standardized dimensions (470px desktop / 640px mobile) and three guided steps per project.
 - **Media lightbox:** every project and demo image opens in an accessible native dialog with caption, Escape/backdrop close and scroll lock.
 - **Demos:** keyboard-accessible tabbed gallery with release captures/video and product decisions for each project; no separate demo routes or mocks are shipped.
 - **Stack:** interactive lab with a dedicated animated scene for every technology (47 unique technologies across 8 categories), centered on official logo artwork from SVG Logos, Devicon, Simple Icons and source repositories, with per-technology accent colors, motion and contextual motifs; selecting a chip swaps to its logo scene and restarts the animation.
-- **Experience / Notes / Contact:** editorial timeline (Siembra TV removed), three interactive MDX technical notes (sync, hybrid retrieval and offline audiobook pipeline) and a dark contact panel.
+- **Experience / Notes / Contact:** editorial timeline with per-role impact/stack and a verifiable-evidence strip sourced from public READMEs/releases; a browsable notes library with tag filters, dates, direct #note-* links, link-copy, RSS and a Cmd/Ctrl+K command palette; and a dark contact panel.
 - **Languages:** the page contains its own ES/EN/DE copy switcher; it does not generate localized routes.
 
 ## Structure
@@ -46,17 +46,20 @@ npm run dev          # http://localhost:3000/
 ```
 app/
   fonts/                self-hosted Fraunces, Space Grotesk and IBM Plex Mono (next/font/local)
+  rss.xml/route.ts      static RSS feed for the interactive notes
   page.tsx              single-page technical dossier at /
   layout.tsx            metadata + global and dossier styles
   globals.css           minimal base styles
   prototipo-v2.css      scoped .p2-* dossier design system
   not-found.tsx         404 pointing back to /
   robots.ts · sitemap.ts
-components/prototipo-v2/ Motion shell, system map, React Flow explorer, Driver.js tour,
-                         ImageLightbox, StackLab + TechScenes (logo-based scene per technology) + techLogosData, Rive panel, MDX reader, sync/search/pipeline labs,
+components/prototipo-v2/ Motion shell, system map, flagship case, React Flow explorer, Driver.js tour,
+                         ImageLightbox, StackLab + TechScenes (logo-based scene per technology) + techLogosData,
+                         CommandPalette (Cmd/Ctrl+K), Rive panel, MDX reader with filters/deep links, sync/search/pipeline labs,
                          demo bench, sections, icons
 content/
-  site/{es,en,de}.ts     localized profile, projects, media, skills, experience, published notes
+  flagship.ts            localized flagship Fin case study (problem, options, outcome, proof)
+  site/{es,en,de}.ts     localized profile, projects, media, skills, experience, evidence, notes
   shared.ts              shared facts (links, stacks, CV ES/EN/DE, skill items)
   prototipo-v2/{fin-sync,fin-hybrid-search,aurea-audiobooks}-{es,en,de}.mdx
   types.ts               typed content contract
@@ -92,10 +95,10 @@ Measured on **2026-12-16**:
 |---|---|
 | `npm run lint` | clean |
 | `npm run typecheck` | clean |
-| `npm test` | 44 tests in 2 files, all passing |
+| `npm test` | 48 tests in 2 files, all passing |
 | `NEXT_PUBLIC_BASE_PATH=/Portafolio NEXT_PUBLIC_SITE_URL=https://artur282.github.io npm run build` | static export succeeds |
 | Static export | only root `/` plus `404`, `icon.svg`, `robots.txt` and `sitemap.xml`; legacy localized/demo/prototype routes are absent |
-| Browser check | desktop and mobile: scroll, system map, standardized React Flow dimensions, all Stack category scenes/tech chips, Driver.js tour, image lightbox, three MDX note dialogs with search/pipeline labs, Rive scenario switch, demo tabs, ES/EN/DE language switch, CV PDFs and reduced-motion fallback |
+| Browser check | desktop and mobile: scroll, flagship case and note deep links, evidence strip, note tag filters, Cmd/Ctrl+K palette (search, launch note/project), standardized React Flow dimensions, logo Stack scenes, Driver.js tour, image lightbox, MDX labs, RSS and CV PDFs; zero console errors and no horizontal overflow |
 
 ## Deployment
 

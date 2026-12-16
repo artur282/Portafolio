@@ -90,6 +90,11 @@ export interface PrototypeV2Copy {
     kicker: string;
     title: string;
     current: string;
+    impactLabel: string;
+    evidenceKicker: string;
+    evidenceTitle: string;
+    evidenceNote: string;
+    sourceLabel: string;
     note: string;
   };
   blog: {
@@ -99,6 +104,15 @@ export interface PrototypeV2Copy {
     planned: string;
     note: string;
     read: string;
+    filterLabel: string;
+    allFilter: string;
+    archiveHint: string;
+    resultsLabel: string;
+    rssLabel: string;
+    copyLink: string;
+    linkCopied: string;
+    copyFailed: string;
+    shareLabel: string;
   };
   contact: {
     kicker: string;
@@ -118,6 +132,16 @@ export interface PrototypeV2Copy {
     role: string;
     note: string;
     backTop: string;
+  };
+  search: {
+    open: string;
+    placeholder: string;
+    empty: string;
+    hint: string;
+    close: string;
+    sectionsLabel: string;
+    projectsLabel: string;
+    notesLabel: string;
   };
 }
 
@@ -214,6 +238,12 @@ const es: PrototypeV2Copy = {
     kicker: "05 / Trayectoria",
     title: "Dónde trabajé y qué tuve a mi cargo.",
     current: "Actual",
+    impactLabel: "Impacto",
+    evidenceKicker: "Evidencia verificable",
+    evidenceTitle: "Números públicos, no promesas.",
+    evidenceNote:
+      "Datos tomados de los README y releases de los repositorios; cada tarjeta enlaza a su fuente.",
+    sourceLabel: "Abrir fuente",
     note: "Solo incluyo responsabilidades que puedo explicar en una entrevista.",
   },
   blog: {
@@ -224,6 +254,15 @@ const es: PrototypeV2Copy = {
     planned: "En preparación",
     note: "Cada nota abre un recorrido con simulaciones acotadas; no hay artículos de relleno.",
     read: "Leer nota",
+    filterLabel: "Filtrar por tecnología",
+    allFilter: "Todas",
+    archiveHint: "Elegí una etiqueta o abrí una nota; cada una tiene enlace directo.",
+    resultsLabel: "notas",
+    rssLabel: "RSS",
+    copyLink: "Copiar enlace",
+    linkCopied: "Enlace copiado",
+    copyFailed: "No se pudo copiar",
+    shareLabel: "Enlace de la nota",
   },
   contact: {
     kicker: "07 / Contacto",
@@ -243,6 +282,16 @@ const es: PrototypeV2Copy = {
     role: "Backend, datos y apps nativas.",
     note: "Dossier técnico · Portafolio interactivo",
     backTop: "Volver arriba",
+  },
+  search: {
+    open: "Buscar",
+    placeholder: "Buscar secciones, proyectos o notas…",
+    empty: "Sin resultados.",
+    hint: "↑↓ para moverte · Enter para abrir · Esc para cerrar",
+    close: "Cerrar buscador",
+    sectionsLabel: "Secciones",
+    projectsLabel: "Proyectos",
+    notesLabel: "Notas",
   },
 };
 
@@ -333,6 +382,12 @@ const en: PrototypeV2Copy = {
     kicker: "05 / Experience",
     title: "Where I worked and what I owned.",
     current: "Current",
+    impactLabel: "Impact",
+    evidenceKicker: "Verifiable evidence",
+    evidenceTitle: "Public numbers, not promises.",
+    evidenceNote:
+      "Figures come from the repository READMEs and releases; every card links to its source.",
+    sourceLabel: "Open source",
     note: "I only list responsibilities I can explain in an interview.",
   },
   blog: {
@@ -343,6 +398,15 @@ const en: PrototypeV2Copy = {
     planned: "In progress",
     note: "Each note opens an interactive walkthrough with bounded simulations; no filler articles.",
     read: "Read note",
+    filterLabel: "Filter by technology",
+    allFilter: "All",
+    archiveHint: "Pick a tag or open a note; each one has a direct link.",
+    resultsLabel: "notes",
+    rssLabel: "RSS",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
+    copyFailed: "Could not copy",
+    shareLabel: "Note link",
   },
   contact: {
     kicker: "07 / Contact",
@@ -362,6 +426,16 @@ const en: PrototypeV2Copy = {
     role: "Backend, data and native apps.",
     note: "Technical dossier · Interactive portfolio",
     backTop: "Back to top",
+  },
+  search: {
+    open: "Search",
+    placeholder: "Search sections, projects or notes…",
+    empty: "No results.",
+    hint: "↑↓ to move · Enter to open · Esc to close",
+    close: "Close search",
+    sectionsLabel: "Sections",
+    projectsLabel: "Projects",
+    notesLabel: "Notes",
   },
 };
 
@@ -453,6 +527,12 @@ const de: PrototypeV2Copy = {
     kicker: "05 / Werdegang",
     title: "Wo ich gearbeitet und was ich verantwortet habe.",
     current: "Aktuell",
+    impactLabel: "Wirkung",
+    evidenceKicker: "Nachprüfbare Evidenz",
+    evidenceTitle: "Öffentliche Zahlen statt Versprechen.",
+    evidenceNote:
+      "Zahlen aus den READMEs und Releases der Repositories; jede Karte verlinkt ihre Quelle.",
+    sourceLabel: "Quelle öffnen",
     note: "Ich nenne nur Aufgaben, die ich in einem Interview erklären kann.",
   },
   blog: {
@@ -463,6 +543,15 @@ const de: PrototypeV2Copy = {
     planned: "In Vorbereitung",
     note: "Jede Notiz öffnet einen Rundgang mit klar begrenzten Simulationen; keine Füllartikel.",
     read: "Notiz lesen",
+    filterLabel: "Nach Technologie filtern",
+    allFilter: "Alle",
+    archiveHint: "Wähle ein Tag oder öffne eine Notiz; jede hat einen direkten Link.",
+    resultsLabel: "Notizen",
+    rssLabel: "RSS",
+    copyLink: "Link kopieren",
+    linkCopied: "Link kopiert",
+    copyFailed: "Kopieren fehlgeschlagen",
+    shareLabel: "Notiz-Link",
   },
   contact: {
     kicker: "07 / Kontakt",
@@ -482,6 +571,16 @@ const de: PrototypeV2Copy = {
     role: "Backend, Daten und native Apps.",
     note: "Technisches Dossier · Interaktives Portfolio",
     backTop: "Nach oben",
+  },
+  search: {
+    open: "Suchen",
+    placeholder: "Abschnitte, Projekte oder Notizen suchen…",
+    empty: "Keine Ergebnisse.",
+    hint: "↑↓ bewegen · Enter öffnen · Esc schließen",
+    close: "Suche schließen",
+    sectionsLabel: "Abschnitte",
+    projectsLabel: "Projekte",
+    notesLabel: "Notizen",
   },
 };
 

@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { Locale, SiteContent } from "@/content/types";
+import type { Locale, NoteId, SiteContent } from "@/content/types";
 import {
   PROTOTYPE_V2_COPY,
   PROTOTYPE_V2_SECTIONS,
   type PrototypeV2SectionKey,
 } from "@/lib/prototipo-v2-copy";
 import { BrandMark } from "./BrandMark";
+import { CommandPalette } from "./CommandPalette";
 import { DossierIcon } from "./DossierIcon";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 import {
@@ -36,6 +37,7 @@ export function PrototypeV2App({
 }) {
   const [locale, setLocale] = useState<Locale>("es");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<PrototypeV2SectionKey | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useV2ReducedMotion();
@@ -47,6 +49,17 @@ export function PrototypeV2App({
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
@@ -137,7 +150,7 @@ export function PrototypeV2App({
   const scrollToTop = useCallback(() => {
     setMobileOpen(false);
     setActiveSection(null);
-    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
   }, [reducedMotion]);
 
@@ -149,7 +162,7 @@ export function PrototypeV2App({
       if (!target) return;
       const distance = Math.abs(target.getBoundingClientRect().top);
       target.scrollIntoView({
-        behavior: reducedMotion || distance > 3200 ? "auto" : "smooth",
+        behavior: reducedMotion || distance > 3200 ? "instant" : "smooth",
         block: "start",
       });
       if (window.location.hash !== `#p2-${section}`) {
@@ -166,6 +179,43 @@ export function PrototypeV2App({
     event.preventDefault();
     navigateTo(section);
   };
+
+  const openProject = useCallback(
+    (projectId: string) => {
+      setMobileOpen(false);
+      setActiveSection("projects");
+      const target = document.getElementById(`p2-project-${projectId}`);
+      if (!target) return;
+      const distance = Math.abs(target.getBoundingClientRect().top);
+      target.scrollIntoView({
+        behavior: reducedMotion || distance > 3200 ? "instant" : "smooth",
+        block: "start",
+      });
+      window.history.replaceState(null, "", `#p2-project-${projectId}`);
+    },
+    [reducedMotion],
+  );
+
+  const openNote = useCallback(
+    (noteId: NoteId) => {
+      setMobileOpen(false);
+      setActiveSection("blog");
+      const target = document.getElementById(`note-${noteId}`);
+      if (target) {
+        const distance = Math.abs(target.getBoundingClientRect().top);
+        target.scrollIntoView({
+          behavior: reducedMotion || distance > 3200 ? "instant" : "smooth",
+          block: "center",
+        });
+      }
+      const hash = `#note-${noteId}`;
+      if (window.location.hash !== hash) {
+        window.history.replaceState(null, "", hash);
+      }
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    },
+    [reducedMotion],
+  );
 
   return (
     <div className="p2-root" ref={rootRef}>
@@ -209,6 +259,16 @@ export function PrototypeV2App({
           </nav>
 
           <div className="p2-header-tools">
+            <button
+              type="button"
+              className="p2-search-trigger"
+              aria-label={copy.search.open}
+              onClick={() => setPaletteOpen(true)}
+            >
+              <DossierIcon name="search" size={16} />
+              <span className="p2-search-trigger-label p2-mono">{copy.search.open}</span>
+              <kbd className="p2-search-kbd p2-mono">⌘K</kbd>
+            </button>
             <div className="p2-lang" role="group" aria-label={copy.nav.language}>
               {LANGUAGES.map((language) => (
                 <button
@@ -249,6 +309,20 @@ export function PrototypeV2App({
           <span />
         </div>
       </header>
+
+      {paletteOpen ? (
+        <CommandPalette
+          open
+          onClose={() => setPaletteOpen(false)}
+          site={site}
+          copy={copy}
+          sections={sections}
+          locale={locale}
+          onNavigate={navigateTo}
+          onOpenProject={openProject}
+          onOpenNote={openNote}
+        />
+      ) : null}
 
       {mobileOpen ? (
         <div className="p2-mobile-menu" id="p2-mobile-menu">

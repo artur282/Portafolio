@@ -474,6 +474,9 @@ export const es: SiteContent = {
       period: "sept 2025 — actualidad",
       location: "Venezuela",
       current: true,
+      impact:
+        "Decisiones de arquitectura y requisitos de producto, con code reviews y mentoría técnica en un equipo activo.",
+      stack: ["Arquitectura", "Requisitos", "Code review", "Mentoría", "Datos"],
       bullets: [
         "Colaboración directa en decisiones de arquitectura y definición de requisitos de producto, asegurando la escalabilidad del software.",
         "Ejecución de code reviews y mentoría técnica para garantizar código limpio y mantenible.",
@@ -487,6 +490,9 @@ export const es: SiteContent = {
       period: "nov 2024 — ago 2025",
       location: "San Juan de los Morros, Venezuela",
       current: false,
+      impact:
+        "APIs REST y modelado de datos en PostgreSQL; integración Odoo y automatizaciones RAG (~360 commits internos).",
+      stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker", "Odoo", "RAG"],
       bullets: [
         "Diseñé y construí APIs REST con Python y FastAPI, usando SQLAlchemy async sobre PostgreSQL.",
         "Responsable del modelado de datos y la optimización de consultas: índices, planes de ejecución y migraciones versionadas.",
@@ -502,9 +508,38 @@ export const es: SiteContent = {
       period: "mar 2024 — jun 2024",
       location: "San Juan de los Morros, Venezuela",
       current: false,
+      impact:
+        "Diagnóstico de conectividad, soporte a usuarios y documentación de casos para un servicio de telecomunicaciones.",
+      stack: ["Redes", "Diagnóstico", "Soporte", "Documentación"],
       bullets: [
         "Diagnostiqué incidencias de conectividad y servicio; di soporte a usuarios finales, configuré equipos y documenté casos.",
       ],
+    },
+  ],
+  evidence: [
+    {
+      value: "818",
+      label: "tests automatizados en Fin",
+      detail: "API, CLI, web, Android JVM y escritorio; suite documentada en el repositorio.",
+      href: "https://github.com/artur282/fin",
+    },
+    {
+      value: "42",
+      label: "rutas OpenAPI en Fin",
+      detail: "Contrato versionado y probado contra PostgreSQL real.",
+      href: "https://github.com/artur282/fin",
+    },
+    {
+      value: "148 / 947",
+      label: "tests en Aurea Studio y Áurea",
+      detail: "Rust/egui y Kotlin/Compose; pipeline de audiolibros offline.",
+      href: "https://github.com/artur282/aurea-studio",
+    },
+    {
+      value: "4",
+      label: "releases públicas verificables",
+      detail: "Fin v0.1.4 · Aurea Studio v1.12.0 · Áurea v1.5.5 · OxideZap v0.1.8.",
+      href: "https://github.com/artur282",
     },
   ],
   posts: [

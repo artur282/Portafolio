@@ -212,7 +212,16 @@ export interface ExperienceItem {
   period: string;
   location: string;
   current: boolean;
+  impact: string;
+  stack: string[];
   bullets: string[];
+}
+
+export interface EvidenceItem {
+  value: string;
+  label: string;
+  detail: string;
+  href: string;
 }
 
 export type BlogStatus = "planned" | "published";
@@ -374,6 +383,7 @@ export interface SiteContent {
   demos: ProjectDemo[];
   skillGroups: SkillGroup[];
   experience: ExperienceItem[];
+  evidence: EvidenceItem[];
   posts: BlogPost[];
   sections: Record<SectionId, SectionCopy>;
   meta: Record<SectionId, SectionMeta>;

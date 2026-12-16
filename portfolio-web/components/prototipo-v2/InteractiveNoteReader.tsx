@@ -14,6 +14,8 @@ import FinSyncEn from "@/content/prototipo-v2/fin-sync-en.mdx";
 import FinSyncEs from "@/content/prototipo-v2/fin-sync-es.mdx";
 import type { Locale, NoteId } from "@/content/types";
 import { V2_INTERACTION_COPY } from "@/lib/prototipo-v2-interactions";
+import { PROTOTYPE_V2_COPY } from "@/lib/prototipo-v2-copy";
+import { CopyButton } from "./CopyButton";
 import { DossierIcon } from "./DossierIcon";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 
@@ -50,20 +52,54 @@ export function InteractiveNoteReader({
   noteId,
   title,
   summary,
+  date,
   stackLabel,
 }: {
   locale: Locale;
   noteId: NoteId;
   title: string;
   summary: string;
+  date: string;
   stackLabel: string;
 }) {
   const interaction = V2_INTERACTION_COPY[locale];
   const noteCopy = interaction.note;
+  const blogCopy = PROTOTYPE_V2_COPY[locale].blog;
   const reducedMotion = useV2ReducedMotion();
   const [open, setOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const noteHash = `#note-${noteId}`;
   const titleId = `p2-note-dialog-title-${noteId}`;
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const shareUrl =
+    typeof window === "undefined"
+      ? ""
+      : `${window.location.origin}${window.location.pathname}${window.location.search}${noteHash}`;
+
+  const openNote = () => {
+    setOpen(true);
+    if (window.location.hash !== noteHash) {
+      window.history.replaceState(null, "", noteHash);
+    }
+  };
+
+  const closeNote = () => {
+    setOpen(false);
+    if (window.location.hash === noteHash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  };
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      if (window.location.hash === noteHash) setOpen(true);
+    };
+    const timer = window.setTimeout(syncFromHash, 0);
+    window.addEventListener("hashchange", syncFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", syncFromHash);
+    };
+  }, [noteHash]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -101,11 +137,11 @@ export function InteractiveNoteReader({
 
   return (
     <>
-      <article className="p2-note-card" data-p2-tour="note">
+      <article className="p2-note-card" id={`note-${noteId}`} data-p2-tour="note">
         <div className="p2-note-card-copy">
           <div className="p2-note-card-eyebrow">
             <span className="p2-note-card-badge p2-mono">{noteCopy.badge}</span>
-            <span className="p2-note-card-time p2-mono">{noteCopy.readingTime}</span>
+            <span className="p2-note-card-time p2-mono">{date} · {noteCopy.readingTime}</span>
           </div>
           <h3 className="p2-note-card-title">{title}</h3>
           <p className="p2-note-card-summary">{summary}</p>
@@ -115,7 +151,7 @@ export function InteractiveNoteReader({
           <button
             type="button"
             className="p2-btn p2-btn--primary"
-            onClick={() => setOpen(true)}
+            onClick={openNote}
           >
             {noteCopy.open} <DossierIcon name="arrowRight" size={15} />
           </button>
@@ -128,10 +164,10 @@ export function InteractiveNoteReader({
         aria-labelledby={titleId}
         onCancel={(event) => {
           event.preventDefault();
-          setOpen(false);
+          closeNote();
         }}
         onClick={(event) => {
-          if (event.target === dialogRef.current) setOpen(false);
+          if (event.target === dialogRef.current) closeNote();
         }}
       >
         {open ? (
@@ -157,7 +193,7 @@ export function InteractiveNoteReader({
                 type="button"
                 className="p2-note-close"
                 aria-label={noteCopy.close}
-                onClick={() => setOpen(false)}
+                onClick={closeNote}
                 autoFocus
               >
                 <DossierIcon name="close" size={18} />
@@ -169,6 +205,13 @@ export function InteractiveNoteReader({
             <footer className="p2-note-dialog-foot">
               <p>{noteCopy.simulationNote}</p>
               <div className="p2-note-dialog-links">
+                <CopyButton
+                  value={shareUrl}
+                  idleLabel={blogCopy.copyLink}
+                  copiedLabel={blogCopy.linkCopied}
+                  failedLabel={blogCopy.copyFailed}
+                  className="p2-copy-btn"
+                />
                 <a
                   className="p2-text-link"
                   href={SOURCE_HREFS[noteId]}

@@ -17,6 +17,16 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
     expect(site.profile.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
   });
 
+  it("publishes evidence cards with public sources", () => {
+    expect(site.evidence.length).toBeGreaterThanOrEqual(4);
+    for (const item of site.evidence) {
+      expect(item.value.trim().length, item.label).toBeGreaterThan(0);
+      expect(item.label.trim().length, item.value).toBeGreaterThan(0);
+      expect(item.detail.trim().length, item.label).toBeGreaterThan(0);
+      expect(item.href.startsWith("https://"), item.href).toBe(true);
+    }
+  });
+
   it("never ships a broken or invented link", () => {
     const links = [
       ...site.profile.links,

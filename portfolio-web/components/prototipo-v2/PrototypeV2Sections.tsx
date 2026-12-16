@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
+import { useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 
 import type { Locale, SiteContent } from "@/content/types";
 import { publicPath } from "@/lib/paths";
@@ -12,6 +12,7 @@ import { CopyButton } from "./CopyButton";
 import { DossierIcon } from "./DossierIcon";
 import type { PrototypeV2ProjectId } from "@/lib/prototipo-v2-interactions";
 import { DemoBench } from "./DemoBench";
+import { FlagshipCase } from "./FlagshipCase";
 import { ExpandableImage } from "./ImageLightbox";
 import { InteractiveNoteReader } from "./InteractiveNoteReader";
 import { StackLab } from "./StackLab";
@@ -362,6 +363,8 @@ export function ProjectsSection({
           />
         </div>
 
+        <FlagshipCase locale={locale} />
+
         <div className="p2-cases">
           {site.projects.map((project, index) => {
             const media = getProjectMedia(project.id, site.demos);
@@ -609,14 +612,44 @@ export function ExperienceSection({
                   {job.role} <span aria-hidden="true">·</span>{" "}
                   <span className="p2-job-loc">{job.location}</span>
                 </p>
+                <div className="p2-job-impact">
+                  <span className="p2-job-impact-label p2-mono">{copy.experience.impactLabel}</span>
+                  <p>{job.impact}</p>
+                </div>
                 <ul className="p2-job-bullets">
                   {job.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
+                <ul className="p2-tag-list p2-job-stack">
+                  {job.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
               </div>
             </V2Reveal>
           ))}
+        </div>
+        <div className="p2-evidence">
+          <header className="p2-evidence-head">
+            <div>
+              <p className="p2-kicker">{copy.experience.evidenceKicker}</p>
+              <h3>{copy.experience.evidenceTitle}</h3>
+            </div>
+            <p>{copy.experience.evidenceNote}</p>
+          </header>
+          <div className="p2-evidence-grid">
+            {site.evidence.map((item, index) => (
+              <V2Reveal as="article" className="p2-evidence-card" key={item.label} delay={index * 50}>
+                <strong>{item.value}</strong>
+                <span className="p2-evidence-label">{item.label}</span>
+                <p>{item.detail}</p>
+                <a className="p2-text-link" href={item.href} target="_blank" rel="noreferrer">
+                  {copy.experience.sourceLabel} <DossierIcon name="external" size={12} />
+                </a>
+              </V2Reveal>
+            ))}
+          </div>
         </div>
         <p className="p2-section-note">{copy.experience.note}</p>
       </div>
@@ -635,6 +668,11 @@ export function BlogSection({
 }) {
   const notePosts = site.posts.filter((post) => post.noteId !== undefined);
   const plannedPosts = site.posts.filter((post) => post.noteId === undefined);
+  const allTags = Array.from(new Set(notePosts.flatMap((post) => post.tags)));
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const visiblePosts = activeTag
+    ? notePosts.filter((post) => post.tags.includes(activeTag))
+    : notePosts;
 
   return (
     <section
@@ -651,8 +689,47 @@ export function BlogSection({
             description={copy.blog.description}
           />
         </div>
+        <div className="p2-note-archive">
+          <div className="p2-note-archive-bar">
+            <div className="p2-note-filters" role="group" aria-label={copy.blog.filterLabel}>
+              <button
+                type="button"
+                className={`p2-note-filter${activeTag === null ? " is-active" : ""}`}
+                aria-pressed={activeTag === null}
+                onClick={() => setActiveTag(null)}
+              >
+                {copy.blog.allFilter}
+              </button>
+              {allTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`p2-note-filter${activeTag === tag ? " is-active" : ""}`}
+                  aria-pressed={activeTag === tag}
+                  onClick={() => setActiveTag(tag)}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <div className="p2-note-archive-meta">
+              <span className="p2-mono">
+                {visiblePosts.length} / {notePosts.length} {copy.blog.resultsLabel}
+              </span>
+              <a
+                className="p2-text-link"
+                href={publicPath("/rss.xml")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {copy.blog.rssLabel} <DossierIcon name="external" size={12} />
+              </a>
+            </div>
+          </div>
+          <p className="p2-note-archive-hint">{copy.blog.archiveHint}</p>
+        </div>
         <div className="p2-notes-grid">
-          {notePosts.map((post) =>
+          {visiblePosts.map((post) =>
             post.noteId ? (
               <InteractiveNoteReader
                 key={post.id}
@@ -660,44 +737,47 @@ export function BlogSection({
                 noteId={post.noteId}
                 title={post.title}
                 summary={post.summary}
+                date={post.date}
                 stackLabel={`MDX · ${post.tags.join(" · ")}`}
               />
             ) : null,
           )}
         </div>
-        <div className="p2-posts">
-          {plannedPosts.map((post, plannedIndex) => (
-            <V2Reveal as="article" className="p2-post" key={post.id} delay={plannedIndex * 80}>
-              <span className="p2-post-index p2-mono">
-                {String(site.posts.findIndex((item) => item.id === post.id) + 1).padStart(2, "0")}
-              </span>
-              <div className="p2-post-main">
-                <div className="p2-post-meta">
-                  <span className="p2-badge p2-badge--planned">
-                    {post.status === "planned" ? copy.blog.planned : site.ui.blog.planned}
-                  </span>
-                  <span className="p2-mono">{post.date}</span>
+        {plannedPosts.length > 0 ? (
+          <div className="p2-posts">
+            {plannedPosts.map((post, plannedIndex) => (
+              <V2Reveal as="article" className="p2-post" key={post.id} delay={plannedIndex * 80}>
+                <span className="p2-post-index p2-mono">
+                  {String(site.posts.findIndex((item) => item.id === post.id) + 1).padStart(2, "0")}
+                </span>
+                <div className="p2-post-main">
+                  <div className="p2-post-meta">
+                    <span className="p2-badge p2-badge--planned">
+                      {post.status === "planned" ? copy.blog.planned : site.ui.blog.planned}
+                    </span>
+                    <span className="p2-mono">{post.date}</span>
+                  </div>
+                  <h3 className="p2-post-title">{post.title}</h3>
+                  <p className="p2-post-summary">{post.summary}</p>
+                  <ul className="p2-post-tags">
+                    {post.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="p2-post-title">{post.title}</h3>
-                <p className="p2-post-summary">{post.summary}</p>
-                <ul className="p2-post-tags">
-                  {post.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="p2-post-side">
-                {post.href ? (
-                  <a className="p2-text-link" href={post.href} target="_blank" rel="noreferrer">
-                    {copy.blog.read} <DossierIcon name="external" size={13} />
-                  </a>
-                ) : (
-                  <DossierIcon name="blog" size={24} />
-                )}
-              </div>
-            </V2Reveal>
-          ))}
-        </div>
+                <div className="p2-post-side">
+                  {post.href ? (
+                    <a className="p2-text-link" href={post.href} target="_blank" rel="noreferrer">
+                      {copy.blog.read} <DossierIcon name="external" size={13} />
+                    </a>
+                  ) : (
+                    <DossierIcon name="blog" size={24} />
+                  )}
+                </div>
+              </V2Reveal>
+            ))}
+          </div>
+        ) : null}
         <p className="p2-section-note">{copy.blog.note}</p>
       </div>
     </section>

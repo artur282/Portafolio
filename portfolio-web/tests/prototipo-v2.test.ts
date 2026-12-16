@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { TECH_SCENE_NAMES } from "@/components/prototipo-v2/TechScenes";
 import { TECH_LOGOS } from "@/components/prototipo-v2/techLogosData";
+import { FLAGSHIP_CASE } from "@/content/flagship";
 import { SKILL_ITEMS } from "@/content/shared";
 import {
   PROTOTYPE_V2_COPY,
@@ -89,6 +90,31 @@ describe("v2 Stack scenes", () => {
     expect(TECH_SCENE_NAMES.sort()).toEqual([...technologies].sort());
     expect(Object.keys(TECH_LOGOS).sort()).toEqual([...technologies].sort());
     expect(Object.values(TECH_LOGOS).every((logo) => logo.kind === "img" || logo.kind === "multi" || logo.body.length > 100)).toBe(true);
+  });
+});
+
+describe("flagship Fin case", () => {
+  it("keeps trilingual parity and reproducible proof metadata", () => {
+    const reference = leaves(FLAGSHIP_CASE.es).map(([path]) => path);
+    for (const locale of ["en", "de"] as const) {
+      expect(leaves(FLAGSHIP_CASE[locale]).map(([path]) => path)).toEqual(reference);
+    }
+    for (const locale of ["es", "en", "de"] as const) {
+      const copy = FLAGSHIP_CASE[locale];
+      for (const [path, value] of leaves(copy)) {
+        expect(value.trim(), `${locale}:${path}`).not.toBe("");
+        expect(personalDataPattern.test(value), `${locale}:${path}`).toBe(false);
+      }
+      expect(copy.proof.commands).toEqual([
+        "make db-up",
+        "make install",
+        "make web-install",
+        "make check",
+      ]);
+      expect(copy.proof.items).toHaveLength(4);
+      expect(copy.proof.items.every((item) => item.href.startsWith("https://"))).toBe(true);
+      expect(copy.options.items.filter((item) => item.chosen)).toHaveLength(1);
+    }
   });
 });
 

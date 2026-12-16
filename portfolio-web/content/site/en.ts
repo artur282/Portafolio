@@ -474,6 +474,9 @@ export const en: SiteContent = {
       period: "Sept 2025 — present",
       location: "Venezuela",
       current: true,
+      impact:
+        "Architecture decisions and product requirements, with code reviews and technical mentoring in an active team.",
+      stack: ["Architecture", "Requirements", "Code review", "Mentoring", "Data"],
       bullets: [
         "Worked directly on architecture decisions and product requirements, keeping the software scalable.",
         "Ran code reviews and mentored engineers to keep the code clean and maintainable.",
@@ -487,6 +490,9 @@ export const en: SiteContent = {
       period: "Nov 2024 — Aug 2025",
       location: "San Juan de los Morros, Venezuela",
       current: false,
+      impact:
+        "REST APIs and data modelling on PostgreSQL; Odoo integration and RAG automations (~360 commits in the internal repository).",
+      stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker", "Odoo", "RAG"],
       bullets: [
         "Designed and built REST APIs with Python and FastAPI, using async SQLAlchemy over PostgreSQL.",
         "Owned data modelling and query optimisation: indexes, execution plans and versioned migrations.",
@@ -502,9 +508,38 @@ export const en: SiteContent = {
       period: "Mar 2024 — Jun 2024",
       location: "San Juan de los Morros, Venezuela",
       current: false,
+      impact:
+        "Connectivity diagnostics, end-user support and case documentation for a telecommunications service.",
+      stack: ["Networks", "Diagnostics", "Support", "Documentation"],
       bullets: [
         "Diagnosed connectivity and service incidents; supported end users, configured equipment and documented cases.",
       ],
+    },
+  ],
+  evidence: [
+    {
+      value: "818",
+      label: "automated tests in Fin",
+      detail: "API, CLI, web, Android JVM and desktop; suite documented in the repository.",
+      href: "https://github.com/artur282/fin",
+    },
+    {
+      value: "42",
+      label: "OpenAPI paths in Fin",
+      detail: "Versioned contract tested against a real PostgreSQL database.",
+      href: "https://github.com/artur282/fin",
+    },
+    {
+      value: "148 / 947",
+      label: "tests in Aurea Studio and Áurea",
+      detail: "Rust/egui and Kotlin/Compose; offline audiobook pipeline.",
+      href: "https://github.com/artur282/aurea-studio",
+    },
+    {
+      value: "4",
+      label: "verifiable public releases",
+      detail: "Fin v0.1.4 · Aurea Studio v1.12.0 · Áurea v1.5.5 · OxideZap v0.1.8.",
+      href: "https://github.com/artur282",
     },
   ],
   posts: [
