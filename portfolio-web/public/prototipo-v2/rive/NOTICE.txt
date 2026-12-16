@@ -1,0 +1,10 @@
+Rive assets for the local /prototipo-v2 interactive explainer
+
+- stocks.riv: examples/public/stocks.riv from rive-app/rive-react
+  https://github.com/rive-app/rive-react
+  MIT License, Copyright (c) 2021 Rive. Full text in LICENSE-rive-react.txt.
+- rive.wasm: Rive Canvas runtime from @rive-app/canvas 2.60.0
+  (MIT).
+
+Both files are served locally; the panel loads them only after the user
+activates the Rive visualization.
