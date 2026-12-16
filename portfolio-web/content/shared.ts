@@ -11,8 +11,8 @@ export const CONTACT = {
 
 export const CV_FILES: CvFile[] = [
   { language: "ES", href: "/cv/Luis_Cruz_CV_ES.pdf" },
-  { language: "EN", href: null },
-  { language: "DE", href: null },
+  { language: "EN", href: "/cv/Luis_Cruz_CV_EN.pdf" },
+  { language: "DE", href: "/cv/Luis_Cruz_CV_DE.pdf" },
 ];
 
 export interface ProjectFact {

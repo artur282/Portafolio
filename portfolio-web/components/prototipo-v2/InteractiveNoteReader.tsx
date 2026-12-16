@@ -3,28 +3,67 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import NoteDe from "@/content/prototipo-v2/note-de.mdx";
-import NoteEn from "@/content/prototipo-v2/note-en.mdx";
-import NoteEs from "@/content/prototipo-v2/note-es.mdx";
-import type { Locale } from "@/content/types";
+import AriaAudiobooksDe from "@/content/prototipo-v2/aurea-audiobooks-de.mdx";
+import AriaAudiobooksEn from "@/content/prototipo-v2/aurea-audiobooks-en.mdx";
+import AriaAudiobooksEs from "@/content/prototipo-v2/aurea-audiobooks-es.mdx";
+import FinHybridSearchDe from "@/content/prototipo-v2/fin-hybrid-search-de.mdx";
+import FinHybridSearchEn from "@/content/prototipo-v2/fin-hybrid-search-en.mdx";
+import FinHybridSearchEs from "@/content/prototipo-v2/fin-hybrid-search-es.mdx";
+import FinSyncDe from "@/content/prototipo-v2/fin-sync-de.mdx";
+import FinSyncEn from "@/content/prototipo-v2/fin-sync-en.mdx";
+import FinSyncEs from "@/content/prototipo-v2/fin-sync-es.mdx";
+import type { Locale, NoteId } from "@/content/types";
 import { V2_INTERACTION_COPY } from "@/lib/prototipo-v2-interactions";
 import { DossierIcon } from "./DossierIcon";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 
+const SOURCE_HREFS: Record<NoteId, string> = {
+  "fin-sync": "https://github.com/artur282/fin",
+  "fin-hybrid-search": "https://github.com/artur282/fin",
+  "aurea-audiobooks": "https://github.com/artur282/aurea-studio",
+};
+
+function renderNote(noteId: NoteId, locale: Locale) {
+  if (noteId === "fin-sync") {
+    return locale === "es" ? <FinSyncEs /> : locale === "en" ? <FinSyncEn /> : <FinSyncDe />;
+  }
+  if (noteId === "fin-hybrid-search") {
+    return locale === "es" ? (
+      <FinHybridSearchEs />
+    ) : locale === "en" ? (
+      <FinHybridSearchEn />
+    ) : (
+      <FinHybridSearchDe />
+    );
+  }
+  return locale === "es" ? (
+    <AriaAudiobooksEs />
+  ) : locale === "en" ? (
+    <AriaAudiobooksEn />
+  ) : (
+    <AriaAudiobooksDe />
+  );
+}
+
 export function InteractiveNoteReader({
   locale,
+  noteId,
   title,
   summary,
+  stackLabel,
 }: {
   locale: Locale;
+  noteId: NoteId;
   title: string;
   summary: string;
+  stackLabel: string;
 }) {
   const interaction = V2_INTERACTION_COPY[locale];
   const noteCopy = interaction.note;
   const reducedMotion = useV2ReducedMotion();
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const titleId = `p2-note-dialog-title-${noteId}`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -58,8 +97,7 @@ export function InteractiveNoteReader({
     };
   }, [open]);
 
-  const noteBody =
-    locale === "es" ? <NoteEs /> : locale === "en" ? <NoteEn /> : <NoteDe />;
+  const noteBody = renderNote(noteId, locale);
 
   return (
     <>
@@ -71,7 +109,7 @@ export function InteractiveNoteReader({
           </div>
           <h3 className="p2-note-card-title">{title}</h3>
           <p className="p2-note-card-summary">{summary}</p>
-          <span className="p2-note-card-stack p2-mono">MDX · Motion · Rive</span>
+          <span className="p2-note-card-stack p2-mono">{stackLabel}</span>
         </div>
         <div className="p2-note-card-action">
           <button
@@ -87,7 +125,7 @@ export function InteractiveNoteReader({
       <dialog
         ref={dialogRef}
         className="p2-note-dialog"
-        aria-labelledby="p2-note-dialog-title"
+        aria-labelledby={titleId}
         onCancel={(event) => {
           event.preventDefault();
           setOpen(false);
@@ -112,7 +150,7 @@ export function InteractiveNoteReader({
                 <p className="p2-kicker">
                   {noteCopy.badge} · {noteCopy.readingTime}
                 </p>
-                <h2 id="p2-note-dialog-title">{title}</h2>
+                <h2 id={titleId}>{title}</h2>
                 <p className="p2-note-dialog-summary">{summary}</p>
               </div>
               <button
@@ -133,7 +171,7 @@ export function InteractiveNoteReader({
               <div className="p2-note-dialog-links">
                 <a
                   className="p2-text-link"
-                  href="https://github.com/artur282/fin"
+                  href={SOURCE_HREFS[noteId]}
                   target="_blank"
                   rel="noreferrer"
                 >

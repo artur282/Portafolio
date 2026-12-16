@@ -1,0 +1,19 @@
+import { BundlePipelineLab } from "@/components/prototipo-v2/BundlePipelineLab";
+
+## El problema
+
+Convertir un libro en audiolibro suele depender de servicios en la nube: subir el EPUB, esperar, descargar un MP3 sin estructura y perder la relación entre cada frase y su audio. En un dispositivo sin red eso deja de servir.
+
+## La decisión
+
+El pipeline se divide en dos piezas que comparten un formato portable. Aurea Studio prepara el contenido en escritorio: importa EPUB o PDF, aplica OCR solo si hace falta, sintetiza con Piper y exporta audio, capítulos y marcas por frase. Áurea recibe ese bundle en Android, lo guarda en Room y reproduce sin red.
+
+<BundlePipelineLab locale="es" />
+
+## Por qué este corte
+
+El formato compartido permite que la conversión sea costosa una sola vez y que la reproducción sea barata en el teléfono. Las marcas por frase también sirven para resaltar el texto durante el read-along sin volver a analizar el audio.
+
+## Límite honesto
+
+Esta nota describe la arquitectura y simula las etapas. El tiempo de conversión depende del libro y del equipo; las pruebas y el código están en los repositorios de Aurea Studio y Áurea.

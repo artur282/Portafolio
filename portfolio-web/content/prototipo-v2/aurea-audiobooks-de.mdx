@@ -1,0 +1,19 @@
+import { BundlePipelineLab } from "@/components/prototipo-v2/BundlePipelineLab";
+
+## Das Problem
+
+Ein Buch in ein Hörbuch zu verwandeln hängt oft an Cloud-Diensten: EPUB hochladen, warten, eine flache MP3 herunterladen und den Bezug zwischen Satz und Audio verlieren. Offline-Geräte können sich darauf nicht verlassen.
+
+## Die Entscheidung
+
+Die Pipeline teilt sich in zwei Teile mit einem portablen Format. Aurea Studio bereitet Inhalte am Desktop vor: importiert EPUB oder PDF, führt OCR nur bei Bedarf aus, synthetisiert mit Piper und exportiert Audio, Kapitel und Satzmarken. Áurea übernimmt das Bundle auf Android, speichert es in Room und spielt ohne Netz ab.
+
+<BundlePipelineLab locale="de" />
+
+## Warum diese Grenze
+
+Das gemeinsame Format macht die Konvertierung nur einmal teuer und die Wiedergabe auf dem Telefon günstig. Satzmarken heben außerdem den Text beim Read-Along hervor, ohne das Audio erneut zu analysieren.
+
+## Ehrliche Grenze
+
+Diese Notiz beschreibt die Architektur und simuliert die Schritte. Die Konvertierungszeit hängt vom Buch und Gerät ab; Tests und Code liegen in den Repositories Aurea Studio und Áurea.

@@ -9,7 +9,7 @@ This repository is the hub: market evidence, shared engineering rules, product p
 > [**Áurea**](https://github.com/artur282/aurea) **v1.5.5** ·
 > [**OxideZap**](https://github.com/artur282/oxidezap) **v0.1.8**.
 > Every number in this hub comes from a project README or measured evidence file.
-> **Online portfolio:** [artur282.github.io/Portafolio](https://artur282.github.io/Portafolio/) — single-page technical dossier with a Driver.js guided tour, React Flow architecture explorers, release media and an interactive Rive/MDX note in ES/EN/DE.
+> **Online portfolio:** [artur282.github.io/Portafolio](https://artur282.github.io/Portafolio/) — single-page technical dossier with a Driver.js guided tour, React Flow architecture explorers, expandable release media, an interactive Stack lab and three interactive MDX notes in ES/EN/DE.
 
 ---
 
@@ -66,7 +66,7 @@ The portfolio was shaped by **300 live postings** (LinkedIn 100, InfoJobs 100, I
 | Áurea | Shipped · **v1.5.5** | [`artur282/aurea`](https://github.com/artur282/aurea) — 947 tests, 15.97 MB/h |
 | OxideZap | Shipped · **v0.1.8** | [`artur282/oxidezap`](https://github.com/artur282/oxidezap) — Flatpak/AppImage |
 | Technical dossier site | Live on GitHub Pages | [`artur282.github.io/Portafolio`](https://artur282.github.io/Portafolio/) · [`portfolio-web/`](./portfolio-web) · Next.js 16 · ES/EN/DE · Driver.js tour, React Flow architecture, Rive + MDX |
-| Public CV | Updated for 2027 | [`portfolio-web/public/cv/Luis_Cruz_CV_ES.pdf`](./portfolio-web/public/cv/Luis_Cruz_CV_ES.pdf) |
+| Public CVs | ES · EN · DE | [`portfolio-web/public/cv/`](./portfolio-web/public/cv/) |
 | This hub | Updated | README, PLAN, plans and evidence |
 
 ## How to review (5 minutes)
@@ -74,7 +74,7 @@ The portfolio was shaped by **300 live postings** (LinkedIn 100, InfoJobs 100, I
 1. Read [`PLAN.md`](./PLAN.md) — the four projects, their architecture and current state.
 2. Open one product README and its latest release: Fin (sync and local-first), Aurea Studio (Rust desktop pipeline), Áurea (offline Android TTS) or OxideZap (GPUI + WebKitGTK).
 3. Check the status table above. A plan is not a product; the status says exactly what exists.
-4. Open the [online portfolio](https://artur282.github.io/Portafolio/) for a single-page interactive dossier with a Driver.js guided tour, React Flow architecture explorers per project, release media and an interactive Rive/MDX note; the source is in [`portfolio-web/`](./portfolio-web).
+4. Open the [online portfolio](https://artur282.github.io/Portafolio/) for a single-page interactive dossier with a Driver.js guided tour, React Flow architecture explorers per project, expandable release media, an interactive Stack lab and three interactive MDX notes; the source is in [`portfolio-web/`](./portfolio-web).
 
 ## Limitations
 

@@ -1,0 +1,19 @@
+import { HybridSearchLab } from "@/components/prototipo-v2/HybridSearchLab";
+
+## The problem
+
+Pure lexical search finds exact words but misses paraphrases. Pure vector search understands intent, yet it can surface similar documents and miss the exact term the user needs.
+
+## The decision
+
+Fin combines lexical and vector signals before calling the model. The retriever applies domain filters — account, date, transaction type — and only then hands over a bounded set of passages. The model does not search; it explains and answers over retrieved evidence.
+
+<HybridSearchLab locale="en" />
+
+## How it is evaluated
+
+Evaluation does not trust a plausible-sounding answer. Queries are prepared with the correct passage identified, retrievers are compared, and we measure whether the needed evidence appears before generation. When ranking changes, the same set is run again.
+
+## Honest limit
+
+This note explains the design criterion and shows a ranking simulation. It publishes no invented scores and does not run the model; the code and tests live in the Fin repository.

@@ -22,7 +22,7 @@ export const de: SiteContent = {
       "Offen für Backend-/Backend-KI-Rollen in Spanien ab Februar 2027 und für Remote-Rollen in der EU.",
     email: CONTACT.email,
     quote:
-      "Lieber ein gemessenes, langweiliges System als eine glänzende Demo, die kein Audit übersteht.",
+      "Wenn ich einen Fehler nicht reproduzieren kann, kann ich nicht behaupten, dass er behoben ist.",
     summary: [
       "Ich baue Backend-APIs und Datensysteme mit Python (FastAPI, SQLAlchemy, PostgreSQL) und native Werkzeuge mit Rust und Kotlin/Android.",
       "Vier veröffentlichte Projekte: Fin (Plattformübergreifende Finanzverwaltung mit eigener Synchronisierung), Aurea Studio (Rust-Desktop-Werkstatt für Hörbücher), Áurea (100 % Offline-Hörbücher für Android) und OxideZap (nativer WhatsApp-Web-Client in Rust + GPUI).",
@@ -506,17 +506,6 @@ export const de: SiteContent = {
         "Konnektivitäts- und Service-Störungen diagnostiziert; Endnutzer unterstützt, Geräte konfiguriert und Fälle dokumentiert.",
       ],
     },
-    {
-      id: "siembra",
-      company: "Siembra TV",
-      role: "Master-Control-Techniker",
-      period: "2020",
-      location: "Venezuela",
-      current: false,
-      bullets: [
-        "Master Control im Sendebetrieb bedient: Kontinuität und Signalsteuerung.",
-      ],
-    },
   ],
   posts: [
     {
@@ -524,17 +513,29 @@ export const de: SiteContent = {
       title: "Serverseitig autoritative Synchronisierung: Outbox, Idempotenz und Konflikte",
       summary:
         "Wie Fin Offline-Clients mit Change-Log, Idempotenz über mutation_id und expliziter Konfliktlösung statt CRDT ehrlich hält.",
-      status: "planned",
-      date: "Januar 2027",
+      status: "published",
+      noteId: "fin-sync",
+      date: "Dezember 2026",
       tags: ["FastAPI", "sync", "PostgreSQL"],
+    },
+    {
+      id: "fin-hybrid-search",
+      title: "Hybrides Retrieval für RAG: erst abrufen, dann generieren",
+      summary:
+        "Warum Fin lexikalisches Matching, Vektoren und Filter vor dem Modellaufruf kombiniert und wie es den Abruf mit reproduzierbaren Fällen bewertet.",
+      status: "published",
+      noteId: "fin-hybrid-search",
+      date: "Dezember 2026",
+      tags: ["RAG", "pgvector", "PostgreSQL"],
     },
     {
       id: "aurea-audiobooks",
       title: "Offline-Hörbücher von Ende zu Ende: Áurea + Aurea Studio",
       summary:
         "Wie Áurea Hörbücher auf Android mit Piper synthetisiert und wie Aurea Studio dasselbe Bundle auf dem Desktop vorbereitet — mit Satzmarken und ohne Cloud.",
-      status: "planned",
-      date: "Januar 2027",
+      status: "published",
+      noteId: "aurea-audiobooks",
+      date: "Dezember 2026",
       tags: ["Rust", "Android", "TTS"],
     },
   ],
@@ -569,7 +570,7 @@ export const de: SiteContent = {
     },
     blog: {
       description:
-        "Zwei technische Posts aus den veröffentlichten Projekten: Fins Synchronisierung und die Offline-Hörbuch-Pipeline.",
+        "Drei interaktive technische Notizen zu Synchronisierung, hybridem Retrieval und der Offline-Hörbuch-Pipeline.",
     },
   },
   meta: {
@@ -601,7 +602,7 @@ export const de: SiteContent = {
     experience: {
       title: "Erfahrung",
       description:
-        "Backend-Arbeit bei CEDTEC, technischer Support bei CANTV und Master Control bei Siembra TV.",
+        "Backend-Arbeit bei CEDTEC und technischer Support bei CANTV mit Fokus auf APIs, Daten und zuverlässige Systeme.",
     },
     contact: {
       title: "Kontakt",
@@ -611,7 +612,7 @@ export const de: SiteContent = {
     blog: {
       title: "Blog",
       description:
-        "Zwei technische Posts über Fins Synchronisierung und die Offline-Hörbuch-Pipeline, geplant für Januar 2027.",
+        "Drei interaktive technische Notizen zu Synchronisierung, hybridem Retrieval und der Offline-Hörbuch-Pipeline.",
     },
   },
   ui: {
@@ -711,11 +712,11 @@ export const de: SiteContent = {
       cvAvailable: "verfügbar",
       download: "herunterladen",
       cvNote:
-        "Öffentliches spanisches PDF verfügbar (öffentliche Version ohne Ausweis, Adresse, Telefon oder Anhänge). Englische und deutsche Versionen sind ausstehend.",
+        "Öffentliche PDFs auf Spanisch, Englisch und Deutsch (öffentliche Version ohne Ausweis, Adresse, Telefon oder Anhänge).",
       copyEmail: "E-Mail kopieren",
     },
     blog: {
-      note: "Keine Platzhalter-Posts: Ein Titel erscheint, wenn der Artikel geschrieben ist, und der Link, wenn er veröffentlicht wird. Beides ist für Januar 2027 geplant.",
+      note: "Keine Füllbeiträge: Jede Notiz erscheint, sobald Artikel und interaktiver Rundgang fertig sind.",
       planned: "geplant",
     },
     notFound: {

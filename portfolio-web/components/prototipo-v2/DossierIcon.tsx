@@ -17,7 +17,8 @@ export type DossierIconName =
   | "play"
   | "check"
   | "close"
-  | "repo";
+  | "repo"
+  | "expand";
 
 export function DossierIcon({
   name,
@@ -129,6 +130,12 @@ const paths: Record<DossierIconName, ReactNode> = {
       <circle cx="6" cy="19" r="2" />
       <circle cx="18" cy="8" r="2" />
       <path d="M6 7v10M8 8c4 0 8-1 8-2M18 10c0 4-5 4-10 4" />
+    </>
+  ),
+  expand: (
+    <>
+      <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+      <path d="M9 9l-5-5M15 9l5-5M9 15l-5 5M15 15l5 5" />
     </>
   ),
 };

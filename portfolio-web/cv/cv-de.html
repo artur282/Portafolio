@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Luis Arturo Cruz González — Lebenslauf</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 16mm 13mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 10pt;
+      }
+
+      body {
+        margin: 0;
+        color: #1f2937;
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #15803d;
+        text-decoration: none;
+      }
+
+      .header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #15803d;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 23pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+      }
+
+      .role {
+        margin-top: 4px;
+        color: #15803d;
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+
+      .contact {
+        margin-top: 7px;
+        color: #4b5563;
+        font-size: 8.3pt;
+        line-height: 1.5;
+      }
+
+      .contact span {
+        white-space: nowrap;
+      }
+
+      .header-note {
+        max-width: 52mm;
+        color: #6b7280;
+        font-size: 8pt;
+        line-height: 1.5;
+        text-align: right;
+      }
+
+      .header-note strong {
+        color: #15803d;
+      }
+
+      .section {
+        margin-top: 13px;
+      }
+
+      .section h2 {
+        margin: 0 0 5px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d1d5db;
+        color: #15803d;
+        font-size: 8.2pt;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .entry {
+        margin-top: 8px;
+        page-break-inside: avoid;
+      }
+
+      .entry:first-of-type {
+        margin-top: 4px;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .entry-company {
+        color: #15803d;
+        font-weight: 600;
+      }
+
+      .entry-meta {
+        flex: none;
+        color: #6b7280;
+        font-size: 8.2pt;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding-left: 14px;
+      }
+
+      li {
+        margin-bottom: 1.5px;
+        font-size: 9.3pt;
+      }
+
+      .lead {
+        color: #374151;
+        font-size: 9.5pt;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .project {
+        margin-top: 7px;
+        page-break-inside: avoid;
+      }
+
+      .project-title {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .project-stack {
+        color: #15803d;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      .skill-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+        font-size: 9.2pt;
+      }
+
+      .skill-label {
+        flex: none;
+        width: 34mm;
+        color: #6b7280;
+        font-size: 8.5pt;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding-top: 6px;
+        border-top: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-size: 7.7pt;
+        line-height: 1.5;
+      }
+
+      .footer strong {
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1 class="name">Luis Arturo Cruz González</h1>
+        <p class="role">Informatikingenieur · Backend &amp; KI</p>
+        <p class="contact">
+          Valencia, Spanien · verfügbar ab Februar 2027 ·
+          <a href="mailto:luisarturocruz57@gmail.com">luisarturocruz57@gmail.com</a><br />
+          <a href="https://github.com/artur282">github.com/artur282</a> ·
+          <a href="https://www.linkedin.com/in/luis-c-47a498220">linkedin.com/in/luis-c</a>
+        </p>
+      </div>
+      <p class="header-note">
+        <strong>Backend · KI · native Apps</strong><br />
+        Python · FastAPI · PostgreSQL · Rust · Kotlin/Android<br />
+        Vor Ort in Spanien oder remote in der EU.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2>Profil</h2>
+      <p class="lead">
+        Informatikingenieur mit Erfahrung in Backend-Entwicklung, API-Design und
+        Datenbankverwaltung. Ich arbeite mit Python (FastAPI, SQLAlchemy),
+        PostgreSQL und Docker sowie mit Rust und Kotlin/Android für native
+        Anwendungen. Mich interessiert der schwierige Teil: Datenkonsistenz,
+        gemessene Performance und Code, den eine andere Person warten kann.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Berufserfahrung</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Analyst</span> ·
+            <span class="entry-company">Sistemas Tecnológicos Alcaraván</span>
+          </p>
+          <p class="entry-meta">Sept. 2025 — heute · Venezuela</p>
+        </div>
+        <ul>
+          <li>
+            Direkte Mitarbeit an Architekturentscheidungen und
+            Produktanforderungen zur Skalierbarkeit der Software.
+          </li>
+          <li>
+            Code Reviews und technisches Mentoring für sauberen, wartbaren Code.
+          </li>
+          <li>
+            Lösung komplexer Probleme und Engpässe in Datenflüssen und
+            Geschäftslogik.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Backend-Entwickler / Entwicklungsarchitekt</span>
+            · <span class="entry-company">CEDTEC — UNERG</span>
+          </p>
+          <p class="entry-meta">Nov. 2024 — Aug. 2025 · San Juan de los Morros</p>
+        </div>
+        <ul>
+          <li>
+            REST-APIs mit Python und FastAPI (async SQLAlchemy) über PostgreSQL
+            entwickelt, externe Dienste integriert und Antwortzeiten optimiert.
+          </li>
+          <li>
+            Datenmodellierung und Query-Optimierung: Indizes, Ausführungspläne
+            und versionierte Migrationen.
+          </li>
+          <li>
+            Umgebungen containerisiert und Dienste mit Docker bereitgestellt.
+          </li>
+          <li>
+            Odoo-ERP-Integration: eigene Module und Geschäftslogik auf komplexen
+            Datenstrukturen (~360 Commits im internen Repository).
+          </li>
+          <li>
+            KI-Automatisierungen mit RAG und Pflege der internen Repositories
+            des Bereichs.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <p>
+            <span class="entry-title">Technischer Support</span> ·
+            <span class="entry-company">CANTV</span>
+          </p>
+          <p class="entry-meta">März 2024 — Juni 2024 · San Juan de los Morros</p>
+        </div>
+        <ul>
+          <li>
+            Konnektivitäts- und Service-Störungen diagnostiziert; Endnutzer
+            unterstützt, Geräte konfiguriert und Fälle dokumentiert.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Projekte</h2>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Fin</span> — Selbst gehostetes
+          Finanz-Ökosystem
+          <br />
+          <span class="project-stack">Python · FastAPI · PostgreSQL · React · Tauri 2 · Kotlin/Compose · SQLCipher · Docker Compose</span>
+        </p>
+        <ul>
+          <li>
+            API, Web-PWA, Tauri-Desktop, Android mit SQLCipher, CLI und MCP;
+            autoritative Synchronisierung mit idempotenter Outbox und expliziten
+            Konflikten.
+          </li>
+          <li>
+            Optionale KI mit verschlüsselten Schlüsseln, Budgets, Abos, Berichte,
+            Prognose und CSV/PDF-Import mit OCR.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Aurea Studio</span> — Desktop-Werkstatt für
+          Hörbücher in Rust
+          <br />
+          <span class="project-stack">Rust · egui/eframe · Piper · FFmpeg · SQLite · MCP</span>
+        </p>
+        <ul>
+          <li>
+            Importiert EPUB/PDF (mit optionalem OCR), synthetisiert mit lokalen
+            Piper-Stimmen und exportiert Ogg/Opus, M4B, MP3 oder ein Bundle mit
+            Satzmarken.
+          </li>
+          <li>
+            CLI, UI und MCP-Server teilen die Pipeline unter Linux, macOS und
+            Windows; ohne Cloud und ohne Telemetrie.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">Áurea</span> — Offline-Hörbücher auf Android
+          <br />
+          <span class="project-stack">Kotlin · Jetpack Compose · Room · Media3 · sherpa-onnx · Piper</span>
+        </p>
+        <ul>
+          <li>
+            Wandelt EPUB/PDF in 100 % Offline-Hörbücher mit Synthese auf dem
+            Gerät und Read-Along pro Satz um; Room-Bibliothek und M4B-Export.
+          </li>
+          <li>
+            Importiert Aurea-Studio-Bundles, lädt per Checksumme geprüfte
+            Stimmen herunter und spielt ohne Netz.
+          </li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p>
+          <span class="project-title">OxideZap</span> — Nativer WhatsApp-Web-Client
+          für Linux
+          <br />
+          <span class="project-stack">Rust · GPUI · WebKitGTK · Flatpak · AppImage</span>
+        </p>
+        <ul>
+          <li>
+            Native Rust + GPUI-Shell ohne Electron oder eingebettetes Chromium,
+            mit isolierten Konten, Tray, Benachrichtigungen und App-Sperre.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <div>
+      <section class="section" style="margin-top: 0">
+        <h2>Ausbildung</h2>
+        <article class="entry" style="margin-top: 4px">
+          <div class="entry-head">
+            <p>
+              <span class="entry-title">Informatikingenieur</span> ·
+              <span class="entry-company">UNERG</span>
+            </p>
+            <p class="entry-meta">2018 — 2025 · Abschluss</p>
+          </div>
+          <p class="lead" style="font-size: 9.2pt">
+            Universidad Nacional Experimental Rómulo Gallegos · San Juan de los
+            Morros, Guárico.
+          </p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <p>
+              <span class="entry-title">Hochschulreife</span> ·
+              <span class="entry-company">U.E. Colegio Arquidiocesano Ángel de la Guarda</span>
+            </p>
+            <p class="entry-meta">2013 — 2018</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Technische Fähigkeiten</h2>
+        <div class="skill-row">
+          <span class="skill-label">Sprachen</span>
+          <span>Python, Rust, Kotlin, TypeScript, JavaScript, SQL</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Backend</span>
+          <span>FastAPI, Django, SQLAlchemy, Pydantic, Alembic, REST, WebSockets, MCP</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Native &amp; Frontend</span>
+          <span>Kotlin/Compose, GPUI, egui, Tauri 2, React, Next.js, Tailwind CSS, PWA</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Datenbanken</span>
+          <span>PostgreSQL, SQLite, SQLCipher, pgvector, Redis, Elasticsearch, Supabase</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">KI</span>
+          <span>RAG, LangChain, RAGAS, MCP, Multi-Provider-LLM-Integration</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Infra &amp; Qualität</span>
+          <span>Docker, Docker Compose, GitHub Actions, Linux, Bash, pytest, Vitest, OpenTelemetry, Odoo</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Sprachen</h2>
+        <p class="lead">
+          Spanisch muttersprachlich · Englisch mittelstufig · Deutsch in Arbeit
+        </p>
+      </section>
+
+      <p class="footer">
+        <strong>Öffentliche CV-Version.</strong> Akademische Nachweise auf
+        Anfrage. Aktualisiert: Dezember 2026.
+      </p>
+    </div>
+  </body>
+</html>

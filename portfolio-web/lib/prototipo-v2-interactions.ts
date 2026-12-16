@@ -101,6 +101,38 @@ export interface V2RiveCopy {
   sampleNote: string;
 }
 
+
+export interface V2SearchLabCopy {
+  kicker: string;
+  title: string;
+  description: string;
+  queryLabel: string;
+  queries: string[];
+  strategyLabel: string;
+  strategies: {
+    lexical: string;
+    semantic: string;
+    hybrid: string;
+  };
+  results: Array<{
+    lexical: string;
+    semantic: string;
+    hybrid: string;
+  }>;
+  note: string;
+}
+
+export interface V2PipelineLabCopy {
+  kicker: string;
+  title: string;
+  description: string;
+  stageLabel: string;
+  stages: Array<{ name: string; detail: string }>;
+  previous: string;
+  next: string;
+  note: string;
+}
+
 export interface V2InteractionCopy {
   explorer: V2ExplorerCopy;
   projects: Record<PrototypeV2ProjectId, V2ArchitectureProjectCopy>;
@@ -108,6 +140,8 @@ export interface V2InteractionCopy {
   note: V2NoteCopy;
   syncLab: V2SyncLabCopy;
   rive: V2RiveCopy;
+  searchLab: V2SearchLabCopy;
+  pipelineLab: V2PipelineLabCopy;
 }
 
 const es: V2InteractionCopy = {
@@ -317,12 +351,12 @@ const es: V2InteractionCopy = {
       demos: {
         title: "Demos",
         description:
-          "Compará problema, funciones y decisiones de stack; abrí la demo simulada cuando quieras probar la aplicación.",
+          "Compará problema, funciones, decisiones de stack y capturas de cada release; ya no hay una página de demo aparte.",
       },
       note: {
-        title: "Nota interactiva en MDX",
+        title: "Notas interactivas en MDX",
         description:
-          "La primera nota técnica combina texto MDX, un laboratorio de sincronización con Motion y una visualización Rive.",
+          "Tres notas técnicas combinan texto MDX con laboratorios de sincronización, búsqueda y pipeline, además de una visualización Rive.",
       },
       contact: {
         title: "Contacto",
@@ -332,7 +366,7 @@ const es: V2InteractionCopy = {
     },
   },
   note: {
-    badge: "Disponible en MDX",
+    badge: "Nota interactiva",
     open: "Abrir nota interactiva",
     close: "Cerrar nota",
     dialogLabel: "Nota técnica interactiva",
@@ -413,6 +447,74 @@ const es: V2InteractionCopy = {
     valuesLabel: "Variaciones de ejemplo",
     staticTitle: "Resumen estático del escenario",
     sampleNote: "Simulación con datos de ejemplo; no representa métricas del proyecto.",
+  },
+  searchLab: {
+    kicker: "Laboratorio de recuperación",
+    title: "Léxico, vectorial o híbrido",
+    description:
+      "Elegí una consulta y compará qué recupera cada estrategia antes de que el modelo responda.",
+    queryLabel: "Consulta",
+    queries: [
+      "factura duplicada del gimnasio en marzo",
+      "cómo se resuelve un conflicto de sincronización",
+      "error al importar un CSV con montos en euros",
+    ],
+    strategyLabel: "Estrategia",
+    strategies: {
+      lexical: "Léxico · BM25",
+      semantic: "Vectorial · pgvector",
+      hybrid: "Híbrido + filtros",
+    },
+    results: [
+      {
+        lexical: "Acierta 'factura' y 'marzo'; pierde la paráfrasis del comercio.",
+        semantic: "Encuentra cargos parecidos, pero puede mezclar otro comercio.",
+        hybrid: "Filtra comercio y fecha, y conserva la coincidencia exacta.",
+      },
+      {
+        lexical: "Encuentra 'conflicto' y 'sincronización' si están en el texto.",
+        semantic: "Relaciona ideas parecidas aunque cambien las palabras.",
+        hybrid: "Combina ambas señales y prioriza la nota de sync.",
+      },
+      {
+        lexical: "Detecta 'CSV' y 'error', pero no distingue el formato del monto.",
+        semantic: "Agrupa casos de importación por intención.",
+        hybrid: "Aplica el filtro de importación y ordena por relevancia.",
+      },
+    ],
+    note: "Simulación didáctica de ranking; no ejecuta el modelo ni usa datos reales.",
+  },
+  pipelineLab: {
+    kicker: "Laboratorio de pipeline",
+    title: "Del EPUB al audiolibro sin nube",
+    description:
+      "Recorré las etapas que comparten Aurea Studio en escritorio y Áurea en Android.",
+    stageLabel: "Etapas del pipeline",
+    stages: [
+      {
+        name: "Importar",
+        detail: "Aurea Studio abre EPUB o PDF y conserva capítulos y estructura del texto.",
+      },
+      {
+        name: "OCR opcional",
+        detail: "Si el PDF es escaneado, Poppler + Tesseract extraen el texto; si no, se saltea.",
+      },
+      {
+        name: "Voces Piper",
+        detail: "La síntesis corre en el equipo con voces locales y se puede dividir por voz.",
+      },
+      {
+        name: "Bundle + marcas",
+        detail: "El audio, los capítulos y las marcas por frase se exportan como un bundle portable.",
+      },
+      {
+        name: "Áurea offline",
+        detail: "Android importa el bundle, guarda en Room y reproduce sin red con read-along.",
+      },
+    ],
+    previous: "Etapa anterior",
+    next: "Etapa siguiente",
+    note: "Simulación del handoff; los tiempos reales dependen del equipo y del libro.",
   },
 };
 
@@ -623,12 +725,12 @@ const en: V2InteractionCopy = {
       demos: {
         title: "Demos",
         description:
-          "Compare problem, features and stack choices; open the simulated demo whenever you want to try the application.",
+          "Compare problem, features, stack choices and release captures; there is no separate demo page anymore.",
       },
       note: {
-        title: "Interactive MDX note",
+        title: "Interactive MDX notes",
         description:
-          "The first technical note combines MDX prose, a Motion sync lab and a Rive visualization.",
+          "Three technical notes combine MDX prose with sync, retrieval and pipeline labs, plus a Rive visualization.",
       },
       contact: {
         title: "Contact",
@@ -638,7 +740,7 @@ const en: V2InteractionCopy = {
     },
   },
   note: {
-    badge: "Available in MDX",
+    badge: "Interactive note",
     open: "Open interactive note",
     close: "Close note",
     dialogLabel: "Interactive technical note",
@@ -719,6 +821,74 @@ const en: V2InteractionCopy = {
     valuesLabel: "Sample variations",
     staticTitle: "Static scenario summary",
     sampleNote: "Simulation with sample data; it does not represent project metrics.",
+  },
+  searchLab: {
+    kicker: "Retrieval lab",
+    title: "Lexical, vector or hybrid",
+    description:
+      "Pick a query and compare what each strategy retrieves before the model answers.",
+    queryLabel: "Query",
+    queries: [
+      "duplicate gym invoice in March",
+      "how is a sync conflict resolved",
+      "error importing a CSV with euro amounts",
+    ],
+    strategyLabel: "Strategy",
+    strategies: {
+      lexical: "Lexical · BM25",
+      semantic: "Vector · pgvector",
+      hybrid: "Hybrid + filters",
+    },
+    results: [
+      {
+        lexical: "Matches 'invoice' and 'March'; misses the merchant paraphrase.",
+        semantic: "Finds similar charges, but may mix in another merchant.",
+        hybrid: "Filters by merchant and date, keeping the exact match.",
+      },
+      {
+        lexical: "Finds 'conflict' and 'sync' when those words appear.",
+        semantic: "Links similar ideas even when the vocabulary changes.",
+        hybrid: "Combines both signals and boosts the sync note.",
+      },
+      {
+        lexical: "Spots 'CSV' and 'error' but ignores the amount format.",
+        semantic: "Groups import cases by intent.",
+        hybrid: "Applies the import filter and ranks by relevance.",
+      },
+    ],
+    note: "Didactic ranking simulation; it does not run the model or use real data.",
+  },
+  pipelineLab: {
+    kicker: "Pipeline lab",
+    title: "From EPUB to audiobook without a cloud",
+    description:
+      "Walk through the stages shared by Aurea Studio on desktop and Áurea on Android.",
+    stageLabel: "Pipeline stages",
+    stages: [
+      {
+        name: "Import",
+        detail: "Aurea Studio opens an EPUB or PDF and keeps chapters and text structure.",
+      },
+      {
+        name: "Optional OCR",
+        detail: "For scanned PDFs, Poppler + Tesseract extract the text; otherwise this stage is skipped.",
+      },
+      {
+        name: "Piper voices",
+        detail: "Synthesis runs on the machine with local voices and can be split per speaker.",
+      },
+      {
+        name: "Bundle + marks",
+        detail: "Audio, chapters and sentence marks are exported as a portable bundle.",
+      },
+      {
+        name: "Áurea offline",
+        detail: "Android imports the bundle, stores it in Room and plays with read-along without a network.",
+      },
+    ],
+    previous: "Previous stage",
+    next: "Next stage",
+    note: "Simulated handoff; real timings depend on the machine and the book.",
   },
 };
 
@@ -929,12 +1099,12 @@ const de: V2InteractionCopy = {
       demos: {
         title: "Demos",
         description:
-          "Vergleiche Problem, Funktionen und Stack-Entscheidungen; öffne die simulierte Demo, um die Anwendung auszuprobieren.",
+          "Vergleiche Problem, Funktionen, Stack-Entscheidungen und Release-Aufnahmen; eine separate Demo-Seite gibt es nicht mehr.",
       },
       note: {
-        title: "Interaktive MDX-Notiz",
+        title: "Interaktive MDX-Notizen",
         description:
-          "Die erste technische Notiz verbindet MDX-Text, ein Motion-Sync-Labor und eine Rive-Visualisierung.",
+          "Drei technische Notizen verbinden MDX-Text mit Sync-, Retrieval- und Pipeline-Labor sowie einer Rive-Visualisierung.",
       },
       contact: {
         title: "Kontakt",
@@ -944,7 +1114,7 @@ const de: V2InteractionCopy = {
     },
   },
   note: {
-    badge: "In MDX verfügbar",
+    badge: "Interaktive Notiz",
     open: "Interaktive Notiz öffnen",
     close: "Notiz schließen",
     dialogLabel: "Interaktive technische Notiz",
@@ -1025,6 +1195,74 @@ const de: V2InteractionCopy = {
     valuesLabel: "Beispielhafte Variationen",
     staticTitle: "Statische Szenario-Zusammenfassung",
     sampleNote: "Simulation mit Beispieldaten; sie stellt keine Projektkennzahlen dar.",
+  },
+  searchLab: {
+    kicker: "Retrieval-Labor",
+    title: "Lexikalisch, vektoriell oder hybrid",
+    description:
+      "Wähle eine Anfrage und vergleiche, was jede Strategie abruft, bevor das Modell antwortet.",
+    queryLabel: "Anfrage",
+    queries: [
+      "doppelte Fitnessstudio-Rechnung im März",
+      "wie wird ein Synchronisierungskonflikt gelöst",
+      "Fehler beim Import einer CSV mit Euro-Beträgen",
+    ],
+    strategyLabel: "Strategie",
+    strategies: {
+      lexical: "Lexikalisch · BM25",
+      semantic: "Vektoriell · pgvector",
+      hybrid: "Hybrid + Filter",
+    },
+    results: [
+      {
+        lexical: "Trifft 'Rechnung' und 'März'; verliert die Umschreibung des Händlers.",
+        semantic: "Findet ähnliche Buchungen, kann aber einen anderen Händler mischen.",
+        hybrid: "Filtert nach Händler und Datum und behält den exakten Treffer.",
+      },
+      {
+        lexical: "Findet 'Konflikt' und 'Synchronisierung', wenn die Wörter vorkommen.",
+        semantic: "Verbindet ähnliche Ideen auch bei anderer Wortwahl.",
+        hybrid: "Kombiniert beide Signale und priorisiert die Sync-Notiz.",
+      },
+      {
+        lexical: "Erkennt 'CSV' und 'Fehler', ignoriert aber das Betragsformat.",
+        semantic: "Gruppiert Importfälle nach Absicht.",
+        hybrid: "Wendet den Importfilter an und sortiert nach Relevanz.",
+      },
+    ],
+    note: "Didaktische Ranking-Simulation; sie führt das Modell nicht aus und nutzt keine echten Daten.",
+  },
+  pipelineLab: {
+    kicker: "Pipeline-Labor",
+    title: "Vom EPUB zum Hörbuch ohne Cloud",
+    description:
+      "Gehe die Schritte durch, die Aurea Studio am Desktop und Áurea auf Android teilen.",
+    stageLabel: "Pipeline-Schritte",
+    stages: [
+      {
+        name: "Import",
+        detail: "Aurea Studio öffnet EPUB oder PDF und erhält Kapitel und Textstruktur.",
+      },
+      {
+        name: "Optionales OCR",
+        detail: "Bei gescannten PDFs extrahieren Poppler + Tesseract den Text; sonst wird der Schritt übersprungen.",
+      },
+      {
+        name: "Piper-Stimmen",
+        detail: "Die Synthese läuft lokal mit Stimmen auf dem Gerät und kann pro Sprecher getrennt werden.",
+      },
+      {
+        name: "Bundle + Marken",
+        detail: "Audio, Kapitel und Satzmarken werden als portables Bundle exportiert.",
+      },
+      {
+        name: "Áurea offline",
+        detail: "Android importiert das Bundle, speichert in Room und spielt ohne Netz mit Read-Along.",
+      },
+    ],
+    previous: "Vorheriger Schritt",
+    next: "Nächster Schritt",
+    note: "Simulierte Übergabe; echte Zeiten hängen von Gerät und Buch ab.",
   },
 };
 

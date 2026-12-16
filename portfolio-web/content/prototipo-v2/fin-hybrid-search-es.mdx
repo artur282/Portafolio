@@ -1,0 +1,19 @@
+import { HybridSearchLab } from "@/components/prototipo-v2/HybridSearchLab";
+
+## El problema
+
+Una búsqueda puramente léxica encuentra palabras exactas, pero pierde paráfrasis. Una búsqueda solo vectorial entiende intención, pero puede acercar documentos parecidos y dejar afuera el término exacto que el usuario necesita.
+
+## La decisión
+
+Fin combina señales léxicas y vectoriales antes de llamar al modelo. El recuperador aplica filtros de dominio —cuenta, fecha, tipo de movimiento— y recién después entrega un conjunto acotado de fragmentos. El modelo no busca: solo explica y responde sobre evidencia recuperada.
+
+<HybridSearchLab locale="es" />
+
+## Cómo se evalúa
+
+La evaluación no se fía de una respuesta que suena bien. Se preparan consultas con el fragmento correcto identificado, se comparan recuperadores y se mide si el pasaje necesario aparece antes de generar. Si cambia el ranking, se vuelve a correr el mismo conjunto.
+
+## Límite honesto
+
+Esta nota explica el criterio de diseño y muestra una simulación de ranking. No publica puntajes inventados ni ejecuta el modelo; el código y las pruebas viven en el repositorio de Fin.

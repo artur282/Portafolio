@@ -1,0 +1,19 @@
+import { BundlePipelineLab } from "@/components/prototipo-v2/BundlePipelineLab";
+
+## The problem
+
+Turning a book into an audiobook often depends on cloud services: upload the EPUB, wait, download a flat MP3, and lose the link between each sentence and its audio. Offline devices cannot rely on that.
+
+## The decision
+
+The pipeline splits into two pieces that share a portable format. Aurea Studio prepares content on the desktop: imports EPUB or PDF, runs OCR only when needed, synthesizes with Piper, and exports audio, chapters and sentence marks. Áurea receives that bundle on Android, stores it in Room, and plays it without a network.
+
+<BundlePipelineLab locale="en" />
+
+## Why this boundary
+
+The shared format makes conversion expensive only once and playback cheap on the phone. Sentence marks also highlight the text during read-along without re-analyzing the audio.
+
+## Honest limit
+
+This note describes the architecture and simulates the stages. Conversion time depends on the book and the machine; tests and code live in the Aurea Studio and Áurea repositories.

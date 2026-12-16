@@ -217,6 +217,8 @@ export interface ExperienceItem {
 
 export type BlogStatus = "planned" | "published";
 
+export type NoteId = "fin-sync" | "fin-hybrid-search" | "aurea-audiobooks";
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -224,6 +226,7 @@ export interface BlogPost {
   status: BlogStatus;
   date: string;
   href?: string;
+  noteId?: NoteId;
   tags: string[];
 }
 

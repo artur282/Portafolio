@@ -75,7 +75,7 @@ portfolio-web/
 - **Regla:** ninguna métrica inventada; placeholder marcado y no publicado como número.
 
 ### T2.3 Trayectoria y contacto
-- Alcaraván · CEDTEC · CANTV · Siembra TV; contacto: LinkedIn, GitHub, email, CV (ES público; EN/DE pendientes).
+- Alcaraván · CEDTEC · CANTV; contacto: LinkedIn, GitHub, email, CV (ES/EN/DE públicos).
 
 ### T2.4 Test de integridad
 - Test que verifica que todos los enlaces del data layer responden (o están marcados como pendientes) y que no hay `TODO(metrics)` presentado como número.

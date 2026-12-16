@@ -1,0 +1,19 @@
+import { HybridSearchLab } from "@/components/prototipo-v2/HybridSearchLab";
+
+## Das Problem
+
+Rein lexikalische Suche findet exakte Wörter, verfehlt aber Umschreibungen. Rein vektorielle Suche versteht die Absicht, kann jedoch ähnliche Dokumente liefern und den exakt gesuchten Begriff übersehen.
+
+## Die Entscheidung
+
+Fin kombiniert lexikalische und vektorielle Signale, bevor das Modell aufgerufen wird. Der Retriever setzt Domänenfilter — Konto, Datum, Buchungsart — und übergibt erst danach eine begrenzte Auswahl an Textstellen. Das Modell sucht nicht; es erklärt und antwortet auf Basis der abgerufenen Evidenz.
+
+<HybridSearchLab locale="de" />
+
+## Wie evaluiert wird
+
+Die Evaluation verlässt sich nicht auf eine plausibel klingende Antwort. Anfragen werden mit der korrekten Textstelle vorbereitet, Retriever verglichen und geprüft, ob die nötige Evidenz vor der Generierung erscheint. Ändert sich das Ranking, läuft derselbe Satz erneut.
+
+## Ehrliche Grenze
+
+Diese Notiz erklärt das Designkriterium und zeigt eine Ranking-Simulation. Sie veröffentlicht keine erfundenen Werte und führt das Modell nicht aus; Code und Tests liegen im Fin-Repository.

@@ -22,7 +22,7 @@ export const en: SiteContent = {
       "Open to backend / backend-AI roles in Spain from February 2027, and to remote roles across the EU.",
     email: CONTACT.email,
     quote:
-      "I'd rather ship a measured, boring system than a brilliant demo that can't survive an audit.",
+      "If I can't reproduce a failure, I can't claim it's fixed.",
     summary: [
       "I build backend APIs and data systems with Python (FastAPI, SQLAlchemy, PostgreSQL), and native tools with Rust and Kotlin/Android.",
       "Four shipped projects: Fin (multi-platform personal finance with its own sync), Aurea Studio (Rust desktop audiobook workshop), Áurea (100% offline Android audiobooks) and OxideZap (native WhatsApp Web client in Rust + GPUI).",
@@ -506,17 +506,6 @@ export const en: SiteContent = {
         "Diagnosed connectivity and service incidents; supported end users, configured equipment and documented cases.",
       ],
     },
-    {
-      id: "siembra",
-      company: "Siembra TV",
-      role: "Master Control Technician",
-      period: "2020",
-      location: "Venezuela",
-      current: false,
-      bullets: [
-        "Operated broadcast master control: continuity and signal control.",
-      ],
-    },
   ],
   posts: [
     {
@@ -524,17 +513,29 @@ export const en: SiteContent = {
       title: "Server-authoritative sync: outbox, idempotency and conflicts",
       summary:
         "How Fin keeps offline clients honest with a change log, mutation_id idempotency and explicit conflict resolution instead of CRDTs.",
-      status: "planned",
-      date: "January 2027",
+      status: "published",
+      noteId: "fin-sync",
+      date: "December 2026",
       tags: ["FastAPI", "sync", "PostgreSQL"],
+    },
+    {
+      id: "fin-hybrid-search",
+      title: "Hybrid retrieval for RAG: retrieve before you generate",
+      summary:
+        "Why Fin combines lexical matching, vectors and filters before calling the model, and how it evaluates retrieval with reproducible cases.",
+      status: "published",
+      noteId: "fin-hybrid-search",
+      date: "December 2026",
+      tags: ["RAG", "pgvector", "PostgreSQL"],
     },
     {
       id: "aurea-audiobooks",
       title: "Offline audiobooks end to end: Áurea + Aurea Studio",
       summary:
         "How Áurea synthesizes audiobooks on Android with Piper and how Aurea Studio prepares the same bundle on the desktop, with sentence marks and no cloud.",
-      status: "planned",
-      date: "January 2027",
+      status: "published",
+      noteId: "aurea-audiobooks",
+      date: "December 2026",
       tags: ["Rust", "Android", "TTS"],
     },
   ],
@@ -599,7 +600,7 @@ export const en: SiteContent = {
     experience: {
       title: "Experience",
       description:
-        "Backend work at CEDTEC, technical support at CANTV, and broadcast master control at Siembra TV.",
+        "Backend work at CEDTEC and technical support at CANTV, focused on APIs, data and reliable systems.",
     },
     contact: {
       title: "Contact",
@@ -609,7 +610,7 @@ export const en: SiteContent = {
     blog: {
       title: "Blog",
       description:
-        "Two technical posts on Fin's sync protocol and the offline audiobook pipeline, planned for January 2027.",
+        "Three interactive technical notes on sync, hybrid retrieval and the offline audiobook pipeline.",
     },
   },
   ui: {
@@ -709,11 +710,11 @@ export const en: SiteContent = {
       cvAvailable: "available",
       download: "download",
       cvNote:
-        "Public Spanish PDF available (public version without ID, address, phone or annexes). English and German versions are pending.",
+        "Public PDFs in Spanish, English and German (public version without ID, address, phone or annexes).",
       copyEmail: "Copy email",
     },
     blog: {
-      note: "No placeholder posts: a title appears here when the article is written, and the link appears when it is published. Both are planned for January 2027.",
+      note: "No placeholder posts: each note appears once the article and its interactive walkthrough are finished.",
       planned: "planned",
     },
     notFound: {

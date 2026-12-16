@@ -35,6 +35,10 @@ export interface PrototypeV2Copy {
     ctaCv: string;
     scrollCue: string;
   };
+  media: {
+    expand: string;
+    close: string;
+  };
   map: {
     title: string;
     figure: string;
@@ -79,6 +83,7 @@ export interface PrototypeV2Copy {
   stack: {
     kicker: string;
     title: string;
+    hint: string;
     note: string;
   };
   experience: {
@@ -146,6 +151,10 @@ const es: PrototypeV2Copy = {
     ctaCv: "Descargar CV",
     scrollCue: "Bajá para recorrer el sistema",
   },
+  media: {
+    expand: "Ampliar imagen",
+    close: "Cerrar imagen",
+  },
   map: {
     title: "Mapa del sistema",
     figure: "Fig. 00",
@@ -157,7 +166,7 @@ const es: PrototypeV2Copy = {
       demos: "Medios de release y decisiones de producto de las aplicaciones publicadas.",
       stack: "Herramientas agrupadas por su lugar en el sistema.",
       experience: "Trabajo, responsabilidades y decisiones técnicas.",
-      blog: "Notas técnicas en preparación.",
+      blog: "Tres notas técnicas interactivas para recorrer decisiones de arquitectura.",
       contact: "Email directo, enlaces y CV.",
     },
   },
@@ -166,8 +175,7 @@ const es: PrototypeV2Copy = {
     sheetTitle: "Ficha profesional",
     focusLabel: "Enfoque",
     backgroundLabel: "Contexto",
-    cvNote:
-      "PDF público en español disponible. Las versiones en inglés y alemán están pendientes.",
+    cvNote: "PDFs públicos en español, inglés y alemán.",
   },
   projects: {
     kicker: "02 / Proyectos",
@@ -199,6 +207,7 @@ const es: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Herramientas por su lugar en el sistema.",
+    hint: "Elegí una tecnología para ver cómo trabaja dentro del sistema.",
     note: "Una tecnología entra acá cuando construí algo con ella. Sin porcentajes ni barras de progreso.",
   },
   experience: {
@@ -211,9 +220,9 @@ const es: PrototypeV2Copy = {
     kicker: "06 / Notas",
     title: "Notas para explicar decisiones.",
     description:
-      "Una nota técnica ya se puede recorrer en formato interactivo; el resto aparece cuando el texto está terminado.",
+      "Tres notas técnicas interactivas explican decisiones reales de sincronización, búsqueda híbrida y audiolibros offline.",
     planned: "En preparación",
-    note: "Sin artículos de relleno: una entrada aparece cuando el artículo está terminado.",
+    note: "Cada nota abre un recorrido con simulaciones acotadas; no hay artículos de relleno.",
     read: "Leer nota",
   },
   contact: {
@@ -226,8 +235,7 @@ const es: PrototypeV2Copy = {
     copyFailed: "No se pudo copiar",
     linksTitle: "Redes y enlaces",
     cvTitle: "Currículum",
-    cvNote:
-      "PDF público en español disponible. Las versiones en inglés y alemán están pendientes.",
+    cvNote: "PDFs públicos en español, inglés y alemán.",
     download: "Descargar",
     pending: "Pendiente",
   },
@@ -262,6 +270,10 @@ const en: PrototypeV2Copy = {
     ctaCv: "Download résumé",
     scrollCue: "Scroll to explore the system",
   },
+  media: {
+    expand: "Enlarge image",
+    close: "Close image",
+  },
   map: {
     title: "System map",
     figure: "Fig. 00",
@@ -273,7 +285,7 @@ const en: PrototypeV2Copy = {
       demos: "Release media and product decisions for the shipped applications.",
       stack: "Tools grouped by their role in the system.",
       experience: "Work, responsibilities and technical decisions.",
-      blog: "Technical notes in progress.",
+      blog: "Three interactive technical notes walking through architecture decisions.",
       contact: "Direct email, links and résumé.",
     },
   },
@@ -282,7 +294,7 @@ const en: PrototypeV2Copy = {
     sheetTitle: "Professional sheet",
     focusLabel: "Focus",
     backgroundLabel: "Background",
-    cvNote: "Public PDF available in Spanish. English and German versions are pending.",
+    cvNote: "Public PDFs in Spanish, English and German.",
   },
   projects: {
     kicker: "02 / Projects",
@@ -314,6 +326,7 @@ const en: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Tools by their role in the system.",
+    hint: "Pick a technology to see how it works inside the system.",
     note: "A technology belongs here when I built something with it. No percentages or progress bars.",
   },
   experience: {
@@ -326,9 +339,9 @@ const en: PrototypeV2Copy = {
     kicker: "06 / Notes",
     title: "Notes that explain decisions.",
     description:
-      "One technical note is already available as an interactive walkthrough; the rest appear once the text is finished.",
+      "Three interactive technical notes explain real decisions in sync, hybrid retrieval and offline audiobooks.",
     planned: "In progress",
-    note: "No filler posts: an entry appears once the article is finished.",
+    note: "Each note opens an interactive walkthrough with bounded simulations; no filler articles.",
     read: "Read note",
   },
   contact: {
@@ -341,7 +354,7 @@ const en: PrototypeV2Copy = {
     copyFailed: "Could not copy",
     linksTitle: "Links",
     cvTitle: "Résumé",
-    cvNote: "Public PDF available in Spanish. English and German versions are pending.",
+    cvNote: "Public PDFs in Spanish, English and German.",
     download: "Download",
     pending: "Pending",
   },
@@ -376,6 +389,10 @@ const de: PrototypeV2Copy = {
     ctaCv: "Lebenslauf herunterladen",
     scrollCue: "Scrollen, um das System zu erkunden",
   },
+  media: {
+    expand: "Bild vergrößern",
+    close: "Bild schließen",
+  },
   map: {
     title: "Systemkarte",
     figure: "Fig. 00",
@@ -387,7 +404,7 @@ const de: PrototypeV2Copy = {
       demos: "Release-Medien und Produktentscheidungen der veröffentlichten Anwendungen.",
       stack: "Werkzeuge nach ihrer Rolle im System gruppiert.",
       experience: "Stationen, Verantwortung und technische Entscheidungen.",
-      blog: "Technische Notizen in Vorbereitung.",
+      blog: "Drei interaktive technische Notizen zu Architekturentscheidungen.",
       contact: "Direkte E-Mail, Links und Lebenslauf.",
     },
   },
@@ -396,7 +413,7 @@ const de: PrototypeV2Copy = {
     sheetTitle: "Berufliches Profil",
     focusLabel: "Fokus",
     backgroundLabel: "Kontext",
-    cvNote: "Öffentliches PDF auf Spanisch verfügbar. Englische und deutsche Versionen folgen.",
+    cvNote: "Öffentliche PDFs auf Spanisch, Englisch und Deutsch.",
   },
   projects: {
     kicker: "02 / Projekte",
@@ -429,6 +446,7 @@ const de: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Werkzeuge nach ihrer Rolle im System.",
+    hint: "Wähle eine Technologie, um zu sehen, wie sie im System arbeitet.",
     note: "Eine Technologie steht hier, wenn ich damit etwas gebaut habe. Ohne Prozentwerte oder Fortschrittsbalken.",
   },
   experience: {
@@ -441,9 +459,9 @@ const de: PrototypeV2Copy = {
     kicker: "06 / Notizen",
     title: "Notizen, die Entscheidungen erklären.",
     description:
-      "Eine technische Notiz ist bereits als interaktiver Rundgang verfügbar; weitere folgen, sobald der Text fertig ist.",
+      "Drei interaktive technische Notizen erklären reale Entscheidungen zu Synchronisierung, hybridem Retrieval und Offline-Hörbüchern.",
     planned: "In Vorbereitung",
-    note: "Keine Füllbeiträge: Ein Eintrag erscheint, sobald der Artikel fertig ist.",
+    note: "Jede Notiz öffnet einen Rundgang mit klar begrenzten Simulationen; keine Füllartikel.",
     read: "Notiz lesen",
   },
   contact: {
@@ -456,7 +474,7 @@ const de: PrototypeV2Copy = {
     copyFailed: "Kopieren fehlgeschlagen",
     linksTitle: "Links",
     cvTitle: "Lebenslauf",
-    cvNote: "Öffentliches PDF auf Spanisch verfügbar. Englische und deutsche Versionen folgen.",
+    cvNote: "Öffentliche PDFs auf Spanisch, Englisch und Deutsch.",
     download: "Herunterladen",
     pending: "Ausstehend",
   },

@@ -12,7 +12,9 @@ import { CopyButton } from "./CopyButton";
 import { DossierIcon } from "./DossierIcon";
 import type { PrototypeV2ProjectId } from "@/lib/prototipo-v2-interactions";
 import { DemoBench } from "./DemoBench";
+import { ExpandableImage } from "./ImageLightbox";
 import { InteractiveNoteReader } from "./InteractiveNoteReader";
+import { StackLab } from "./StackLab";
 import { SystemMap } from "./SystemMap";
 import { V2Line, V2Reveal } from "./PrototypeV2Motion";
 import { PrototypeV2Tour } from "./PrototypeV2Tour";
@@ -80,7 +82,9 @@ export function HeroSection({
   const words = site.profile.name.trim().split(/\s+/);
   const first = words[0] ?? site.profile.name;
   const rest = words.slice(1).join(" ");
-  const availableCv = site.profile.cv.find((cv) => cv.href);
+  const availableCvs = site.profile.cv.flatMap((cv) =>
+    cv.href ? [{ language: cv.language, href: cv.href }] : [],
+  );
 
   const handleNavigate = (event: ReactMouseEvent<HTMLAnchorElement>, section: PrototypeV2SectionKey) => {
     event.preventDefault();
@@ -127,14 +131,19 @@ export function HeroSection({
             >
               {copy.hero.ctaContact}
             </a>
-            {availableCv?.href ? (
-              <a
-                className="p2-text-link p2-hero-cv"
-                href={publicPath(availableCv.href)}
-                download
-              >
-                <DossierIcon name="download" size={15} /> {copy.hero.ctaCv} ({availableCv.language})
-              </a>
+            {availableCvs.length > 0 ? (
+              <span className="p2-hero-cvs">
+                {availableCvs.map((cv) => (
+                  <a
+                    key={cv.language}
+                    className="p2-text-link p2-hero-cv"
+                    href={publicPath(cv.href)}
+                    download
+                  >
+                    <DossierIcon name="download" size={15} /> CV {cv.language}
+                  </a>
+                ))}
+              </span>
             ) : null}
           </div>
 
@@ -457,27 +466,19 @@ export function ProjectsSection({
 
                   <aside className="p2-case-side">
                     {media ? (
-                      <V2Reveal
-                        as="figure"
-                        className={`p2-case-figure${media.portrait ? " is-portrait" : ""}`}
-                        variant="scale"
-                        delay={80}
-                      >
-                        <div className="p2-case-figure-frame">
-                          <Image
-                            src={publicPath(media.src)}
-                            alt={media.alt}
-                            width={media.width}
-                            height={media.height}
-                            sizes="(max-width: 900px) 92vw, 440px"
-                          />
-                        </div>
-                        <figcaption>
-                          <span className="p2-mono">
-                            FIG. {String(index + 1).padStart(2, "0")}
-                          </span>{" "}
-                          {media.caption}
-                        </figcaption>
+                      <V2Reveal className="p2-case-figure-wrap" variant="scale" delay={80}>
+                        <ExpandableImage
+                          src={media.src}
+                          alt={media.alt}
+                          width={media.width}
+                          height={media.height}
+                          caption={media.caption}
+                          meta={`FIG. ${String(index + 1).padStart(2, "0")}`}
+                          portrait={media.portrait}
+                          sizes="(max-width: 900px) 92vw, 440px"
+                          labels={copy.media}
+                          figureClassName={`p2-case-figure${media.portrait ? " is-portrait" : ""}`}
+                        />
                       </V2Reveal>
                     ) : (
                       <V2Reveal as="div" className="p2-case-plate" variant="fade" delay={80}>
@@ -556,26 +557,7 @@ export function StackSection({
             description={site.sections.skills.description}
           />
         </div>
-        <div className="p2-stack-rows">
-          {site.skillGroups.map((group, index) => (
-            <V2Reveal
-              as="article"
-              className="p2-stack-row"
-              key={group.id}
-              delay={index * 35}
-            >
-              <span className="p2-stack-num p2-mono">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="p2-stack-category">{group.category}</h3>
-              <ul className="p2-tag-list p2-stack-items">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </V2Reveal>
-          ))}
-        </div>
+        <StackLab site={site} copy={copy} />
         <p className="p2-section-note">{copy.stack.note}</p>
       </div>
     </section>
@@ -651,8 +633,8 @@ export function BlogSection({
   copy: PrototypeV2Copy;
   locale: Locale;
 }) {
-  const featured = site.posts[0];
-  const plannedPosts = site.posts.filter((post) => post.id !== featured?.id);
+  const notePosts = site.posts.filter((post) => post.noteId !== undefined);
+  const plannedPosts = site.posts.filter((post) => post.noteId === undefined);
 
   return (
     <section
@@ -669,13 +651,20 @@ export function BlogSection({
             description={copy.blog.description}
           />
         </div>
-        {featured ? (
-          <InteractiveNoteReader
-            locale={locale}
-            title={featured.title}
-            summary={featured.summary}
-          />
-        ) : null}
+        <div className="p2-notes-grid">
+          {notePosts.map((post) =>
+            post.noteId ? (
+              <InteractiveNoteReader
+                key={post.id}
+                locale={locale}
+                noteId={post.noteId}
+                title={post.title}
+                summary={post.summary}
+                stackLabel={`MDX · ${post.tags.join(" · ")}`}
+              />
+            ) : null,
+          )}
+        </div>
         <div className="p2-posts">
           {plannedPosts.map((post, plannedIndex) => (
             <V2Reveal as="article" className="p2-post" key={post.id} delay={plannedIndex * 80}>

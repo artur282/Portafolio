@@ -29,8 +29,8 @@ import type { PrototypeV2Copy } from "@/lib/prototipo-v2-copy";
 import { DossierIcon } from "./DossierIcon";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 
-const NODE_WIDTH = 156;
-const NODE_HEIGHT = 78;
+const NODE_WIDTH = 228;
+const NODE_HEIGHT = 96;
 
 interface ArchNodeData extends Record<string, unknown> {
   index: number;
@@ -43,18 +43,31 @@ interface ArchNodeData extends Record<string, unknown> {
 type ArchNode = Node<ArchNodeData, "dossier">;
 
 const DESKTOP_POSITIONS: Array<[number, number]> = [
-  [0, 120],
-  [200, 24],
-  [400, 142],
-  [600, 38],
+  [0, 32],
+  [390, 32],
+  [0, 232],
+  [390, 232],
 ];
 
 const MOBILE_POSITIONS: Array<[number, number]> = [
-  [0, 6],
-  [224, 6],
+  [0, 0],
   [0, 158],
-  [224, 158],
+  [0, 316],
+  [0, 474],
 ];
+
+const EDGE_HANDLES: Record<"desktop" | "mobile", Array<[string, string]>> = {
+  desktop: [
+    ["right", "left"],
+    ["bottom", "top"],
+    ["right", "left"],
+  ],
+  mobile: [
+    ["bottom", "top"],
+    ["bottom", "top"],
+    ["bottom", "top"],
+  ],
+};
 
 const PROJECT_EDGES: Record<PrototypeV2ProjectId, Array<[number, number]>> = {
   fin: [
@@ -108,6 +121,14 @@ function ArchitectureNode({ data }: NodeProps<ArchNode>) {
       <Handle
         type="target"
         position={Position.Left}
+        id="left"
+        className="p2-arch-handle"
+        isConnectable={false}
+      />
+      <Handle
+        type="target"
+        position={Position.Top}
+        id="top"
         className="p2-arch-handle"
         isConnectable={false}
       />
@@ -133,6 +154,14 @@ function ArchitectureNode({ data }: NodeProps<ArchNode>) {
       <Handle
         type="source"
         position={Position.Right}
+        id="right"
+        className="p2-arch-handle"
+        isConnectable={false}
+      />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="bottom"
         className="p2-arch-handle"
         isConnectable={false}
       />
@@ -160,9 +189,9 @@ function ArchitectureFlow({
 
   useEffect(() => {
     if (!nodesInitialized) return;
-    const padding = mobileLayout ? "8%" : "6%";
+    const padding = mobileLayout ? "10%" : "8%";
     const frame = window.requestAnimationFrame(() => {
-      fitView({ padding, maxZoom: 1.02, duration: 0 });
+      fitView({ padding, maxZoom: 1.18, duration: 0 });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [fitView, mobileLayout, nodesInitialized]);
@@ -173,7 +202,7 @@ function ArchitectureFlow({
       edges={edges}
       nodeTypes={NODE_TYPES}
       fitView
-      fitViewOptions={{ padding: mobileLayout ? "8%" : "6%", maxZoom: 1.02 }}
+      fitViewOptions={{ padding: mobileLayout ? "10%" : "8%", maxZoom: 1.18 }}
       minZoom={0.4}
       maxZoom={1.6}
       nodesDraggable={false}
@@ -272,15 +301,20 @@ export function ArchitectureExplorer({
   }, [mobileLayout, projectCopy.nodes, selectNode, selected, stepNodes]);
 
   const edges = useMemo<Edge[]>(
-    () =>
-      projectEdges.map(([source, target], index) => {
+    () => {
+      const handleLayout = EDGE_HANDLES[mobileLayout ? "mobile" : "desktop"];
+      return projectEdges.map(([source, target], index) => {
         const active = activeEdges.includes(index);
+        const [sourceHandle, targetHandle] = handleLayout[index] ?? [
+          "right",
+          "left",
+        ];
         return {
           id: `edge-${index}`,
           source: `node-${source}`,
           target: `node-${target}`,
-          sourceHandle: null,
-          targetHandle: null,
+          sourceHandle,
+          targetHandle,
           type: "bezier",
           animated: active,
           label: projectCopy.edges[index] ?? "",
@@ -308,8 +342,9 @@ export function ArchitectureExplorer({
           labelBgPadding: [5, 3] as [number, number],
           labelBgBorderRadius: 2,
         };
-      }),
-    [activeEdges, projectCopy.edges, projectEdges],
+      });
+    },
+    [activeEdges, mobileLayout, projectCopy.edges, projectEdges],
   );
 
   const selectedNode = projectCopy.nodes[selected] ?? projectCopy.nodes[0];

@@ -113,6 +113,9 @@ describe("prototype v2 interactive copy", () => {
       expect(copy.rive.scenarios).toHaveLength(3);
       expect(copy.syncLab.steps).toHaveLength(3);
       expect(copy.syncLab.scenario).toHaveLength(3);
+      expect(copy.searchLab.queries).toHaveLength(3);
+      expect(copy.searchLab.results).toHaveLength(3);
+      expect(copy.pipelineLab.stages).toHaveLength(5);
     }
   });
 
@@ -126,16 +129,22 @@ describe("prototype v2 interactive copy", () => {
     }
   });
 
-  it("ships localized interactive MDX notes without personal data", () => {
+  it("ships three localized interactive MDX notes without personal data", () => {
+    const expected: Record<string, string> = {
+      "fin-sync": "<SyncPlayground",
+      "fin-hybrid-search": "<HybridSearchLab",
+      "aurea-audiobooks": "<BundlePipelineLab",
+    };
     for (const locale of ["es", "en", "de"] as const) {
-      const note = readFileSync(
-        join(process.cwd(), "content", "prototipo-v2", `note-${locale}.mdx`),
-        "utf8",
-      );
-      expect(note.length).toBeGreaterThan(600);
-      expect(note).toContain("<SyncPlayground");
-      expect(note).toContain("<RiveExplainer");
-      expect(personalDataPattern.test(note), locale).toBe(false);
+      for (const [noteId, marker] of Object.entries(expected)) {
+        const note = readFileSync(
+          join(process.cwd(), "content", "prototipo-v2", `${noteId}-${locale}.mdx`),
+          "utf8",
+        );
+        expect(note.length, `${noteId}-${locale}`).toBeGreaterThan(600);
+        expect(note, noteId).toContain(marker);
+        expect(personalDataPattern.test(note), `${noteId}-${locale}`).toBe(false);
+      }
     }
   });
 });

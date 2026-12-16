@@ -22,7 +22,7 @@ export const es: SiteContent = {
       "Abierto a roles backend / backend-IA en España desde febrero de 2027, y a roles remotos en la UE.",
     email: CONTACT.email,
     quote:
-      "Prefiero un sistema medido y aburrido a una demo brillante que no sobrevive a una auditoría.",
+      "Si no puedo reproducir una falla, no puedo prometer que esté corregida.",
     summary: [
       "Construyo APIs backend y sistemas de datos con Python (FastAPI, SQLAlchemy, PostgreSQL), y herramientas nativas con Rust y Kotlin/Android.",
       "Cuatro proyectos publicados: Fin (finanzas personales multiplataforma con sincronización propia), Aurea Studio (taller de audiolibros en escritorio con Rust), Áurea (audiolibros 100 % offline en Android) y OxideZap (cliente nativo de WhatsApp Web en Rust + GPUI).",
@@ -506,17 +506,6 @@ export const es: SiteContent = {
         "Diagnostiqué incidencias de conectividad y servicio; di soporte a usuarios finales, configuré equipos y documenté casos.",
       ],
     },
-    {
-      id: "siembra",
-      company: "Siembra TV",
-      role: "Técnico de master",
-      period: "2020",
-      location: "Venezuela",
-      current: false,
-      bullets: [
-        "Operé el master de emisión: control de continuidad y de la señal.",
-      ],
-    },
   ],
   posts: [
     {
@@ -524,17 +513,29 @@ export const es: SiteContent = {
       title: "Sincronización autoritativa: outbox, idempotencia y conflictos",
       summary:
         "Cómo Fin mantiene honestos a los clientes offline con un change log, idempotencia por mutation_id y resolución explícita de conflictos en lugar de CRDT.",
-      status: "planned",
-      date: "Enero 2027",
+      status: "published",
+      noteId: "fin-sync",
+      date: "Diciembre 2026",
       tags: ["FastAPI", "sync", "PostgreSQL"],
+    },
+    {
+      id: "fin-hybrid-search",
+      title: "Búsqueda híbrida para RAG: recuperar antes de generar",
+      summary:
+        "Por qué Fin combina coincidencia léxica, vectores y filtros antes de llamar al modelo, y cómo evalúa el recuperador con casos reproducibles.",
+      status: "published",
+      noteId: "fin-hybrid-search",
+      date: "Diciembre 2026",
+      tags: ["RAG", "pgvector", "PostgreSQL"],
     },
     {
       id: "aurea-audiobooks",
       title: "Audiolibros offline de extremo a extremo: Áurea + Aurea Studio",
       summary:
         "Cómo Áurea sintetiza audiolibros en Android con Piper y cómo Aurea Studio prepara el mismo bundle en escritorio, con marcas por frase y sin nube.",
-      status: "planned",
-      date: "Enero 2027",
+      status: "published",
+      noteId: "aurea-audiobooks",
+      date: "Diciembre 2026",
       tags: ["Rust", "Android", "TTS"],
     },
   ],
@@ -600,7 +601,7 @@ export const es: SiteContent = {
     experience: {
       title: "Experiencia",
       description:
-        "Trabajo backend en CEDTEC, soporte técnico en CANTV y control de master en Siembra TV.",
+        "Trabajo backend en CEDTEC y soporte técnico en CANTV, con foco en APIs, datos y sistemas confiables.",
     },
     contact: {
       title: "Contacto",
@@ -610,7 +611,7 @@ export const es: SiteContent = {
     blog: {
       title: "Blog",
       description:
-        "Dos posts técnicos sobre la sincronización de Fin y el pipeline de audiolibros offline, previstos para enero de 2027.",
+        "Tres notas técnicas interactivas sobre sincronización, búsqueda híbrida y el pipeline de audiolibros offline.",
     },
   },
   ui: {
@@ -710,11 +711,11 @@ export const es: SiteContent = {
       cvAvailable: "disponible",
       download: "descargar",
       cvNote:
-        "PDF público en español disponible (versión pública sin cédula, dirección, teléfono ni anexos). Las versiones en inglés y alemán están pendientes.",
+        "PDFs públicos en español, inglés y alemán (versión pública sin cédula, dirección, teléfono ni anexos).",
       copyEmail: "Copiar email",
     },
     blog: {
-      note: "Sin posts de relleno: un título aparece cuando el artículo está escrito, y el enlace cuando se publica. Ambos están previstos para enero de 2027.",
+      note: "Sin posts de relleno: cada nota aparece cuando el artículo y su recorrido interactivo están terminados.",
       planned: "planificado",
     },
     notFound: {

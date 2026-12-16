@@ -111,7 +111,7 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
 
   it("only links planned posts when the post exists", () => {
     for (const post of site.posts) {
-      if (post.status === "planned") {
+      if (post.noteId || post.status === "planned") {
         expect(post.href).toBeUndefined();
       } else {
         expect(post.href).toBeTruthy();

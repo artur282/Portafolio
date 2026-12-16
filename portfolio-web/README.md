@@ -32,11 +32,13 @@ npm run dev          # http://localhost:3000/
 
 ## What is on the page
 
-- **Hero / system map:** editorial introduction with a guided Driver.js tour and an interactive system map whose connections draw and pulse; clicking a module scrolls to its section.
-- **Profile:** working principles, focus and a professional sheet with status, email, languages, links and CV.
-- **Projects:** four case studies (Fin, Aurea Studio, Áurea and OxideZap) with real release media, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer (selectable nodes, connections, three guided steps per project).
+- **Hero / system map:** editorial introduction with a guided Driver.js tour, CV downloads in ES/EN/DE and an interactive system map whose connections draw and pulse; clicking a module scrolls to its section.
+- **Profile:** working principles, focus, an evidence-oriented quote and a professional sheet with status, email, languages, links and all three CV PDFs.
+- **Projects:** four case studies (Fin, Aurea Studio, Áurea and OxideZap) with release media in consistent 16:10 expandable frames, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer with standardized dimensions (470px desktop / 640px mobile) and three guided steps per project.
+- **Media lightbox:** every project and demo image opens in an accessible native dialog with caption, Escape/backdrop close and scroll lock.
 - **Demos:** keyboard-accessible tabbed gallery with release captures/video and product decisions for each project; no separate demo routes or mocks are shipped.
-- **Stack / Experience / Notes / Contact:** grouped tools, editorial timeline, interactive MDX technical note (Motion sync lab + lazy Rive visualization) and a dark contact panel.
+- **Stack:** interactive lab with one animated SVG/CSS scene per category and clickable technology chips; selecting a technology restarts its animation and updates the stage.
+- **Experience / Notes / Contact:** editorial timeline (Siembra TV removed), three interactive MDX technical notes (sync, hybrid retrieval and offline audiobook pipeline) and a dark contact panel.
 - **Languages:** the page contains its own ES/EN/DE copy switcher; it does not generate localized routes.
 
 ## Structure
@@ -51,22 +53,24 @@ app/
   not-found.tsx         404 pointing back to /
   robots.ts · sitemap.ts
 components/prototipo-v2/ Motion shell, system map, React Flow explorer, Driver.js tour,
-                         Rive panel, MDX reader, sync lab, demo bench, sections, icons
+                         ImageLightbox, StackLab, Rive panel, MDX reader, sync/search/pipeline labs,
+                         demo bench, sections, icons
 content/
-  site/{es,en,de}.ts     localized profile, projects, projects media, skills, experience, posts
-  shared.ts              shared facts (links, stacks, CV, skill items)
-  prototipo-v2/note-{es,en,de}.mdx  localized interactive technical notes
+  site/{es,en,de}.ts     localized profile, projects, media, skills, experience, published notes
+  shared.ts              shared facts (links, stacks, CV ES/EN/DE, skill items)
+  prototipo-v2/{fin-sync,fin-hybrid-search,aurea-audiobooks}-{es,en,de}.mdx
   types.ts               typed content contract
 lib/
   paths.ts               basePath/publicPath helper
   prototipo-v2-copy.ts   dossier UI copy in ES/EN/DE
   prototipo-v2-interactions.ts  architecture, tour, Rive and sync-lab copy
 public/
-  cv/                    downloadable public CV (ES)
+  cv/                    downloadable public CV PDFs (ES, EN, DE)
+cv/                      HTML sources for the three public CV PDFs
   demos/                 release screenshots, videos and logos used by case studies and demo bench
   rive/                  local Rive runtime, stocks.riv and license notices
 tests/
-  prototipo-v2.test.ts   copy parity, personal-data guard, interaction structure, MDX notes
+  prototipo-v2.test.ts   copy parity, personal-data guard, interaction structure, 3 MDX notes
   content.test.ts        link, media, metric, CV and post integrity across ES/EN/DE
 ```
 
@@ -75,7 +79,8 @@ tests/
 - **No invented metrics.** `Metric.value` is `string | null`; `null` renders as pending, never as a number.
 - **Professional-only copy:** the v2 copy test blocks personal relocation/location terms and profile details; no profile photo is shipped.
 - **No broken links or media.** `tests/content.test.ts` validates external links, existing demo media and CV files across all three languages.
-- **No placeholder articles.** Only the completed interactive Fin note is featured; planned posts carry no `href`.
+- **No placeholder articles.** Three completed interactive MDX notes are available for `fin-sync`, `fin-hybrid-search` and `aurea-audiobooks`; planned posts carry no `href`.
+- **Public CVs available in ES/EN/DE.** The three PDFs live under `public/cv/` and are tested for existence and local links.
 - **No separate demo pages.** Project links point to repositories, releases and the media gallery on the same page.
 
 ## Verification
@@ -89,7 +94,7 @@ Measured on **2026-12-16**:
 | `npm test` | 43 tests in 2 files, all passing |
 | `NEXT_PUBLIC_BASE_PATH=/Portafolio NEXT_PUBLIC_SITE_URL=https://artur282.github.io npm run build` | static export succeeds |
 | Static export | only root `/` plus `404`, `icon.svg`, `robots.txt` and `sitemap.xml`; legacy localized/demo/prototype routes are absent |
-| Browser check | desktop and mobile: scroll, system map, React Flow steps, Driver.js tour, MDX dialog, Rive scenario switch, demo tabs, language switch, reduced-motion fallback |
+| Browser check | desktop and mobile: scroll, system map, standardized React Flow dimensions, all Stack category scenes/tech chips, Driver.js tour, image lightbox, three MDX note dialogs with search/pipeline labs, Rive scenario switch, demo tabs, ES/EN/DE language switch, CV PDFs and reduced-motion fallback |
 
 ## Deployment
 
@@ -102,6 +107,6 @@ GitHub Pages workflow: `.github/workflows/portfolio-web-pages.yml`.
 ## Limitations
 
 - Fin is Phase 1 (v0.1.4), Aurea Studio v1.12.0, Áurea v1.5.5 and OxideZap v0.1.8; each repository documents its own limitations.
-- The blog has two planned posts for January 2027; only the interactive Fin note is currently available.
-- English and German CV PDFs are pending; the Spanish public CV is available.
+- The Notes section now has three interactive notes; any future planned post appears only after its content is finished.
+- Public CVs are available in Spanish, English and German.
 - No backend, live product or account is connected to the page.

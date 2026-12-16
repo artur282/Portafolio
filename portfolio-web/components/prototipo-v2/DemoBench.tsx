@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 import type { SiteContent } from "@/content/types";
 import { publicPath } from "@/lib/paths";
 import type { PrototypeV2Copy } from "@/lib/prototipo-v2-copy";
 import { DossierIcon } from "./DossierIcon";
+import { ExpandableImage } from "./ImageLightbox";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 
 const EASE_OUT: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
@@ -180,23 +180,20 @@ export function DemoBench({
                       <figcaption>{item.caption}</figcaption>
                     </figure>
                   ) : (
-                    <figure
-                      className={`p2-demo-shot${
+                    <ExpandableImage
+                      key={item.src}
+                      src={item.src}
+                      alt={item.alt}
+                      width={item.width ?? 900}
+                      height={item.height ?? 600}
+                      caption={item.caption}
+                      portrait={(item.height ?? 0) > (item.width ?? 0)}
+                      sizes="(max-width: 900px) 90vw, 340px"
+                      labels={copy.media}
+                      figureClassName={`p2-demo-shot${
                         (item.height ?? 0) > (item.width ?? 0) ? " is-portrait" : ""
                       }`}
-                      key={item.src}
-                    >
-                      <div className="p2-demo-shot-frame">
-                        <Image
-                          src={publicPath(item.src)}
-                          alt={item.alt}
-                          width={item.width ?? 900}
-                          height={item.height ?? 600}
-                          sizes="(max-width: 900px) 90vw, 340px"
-                        />
-                      </div>
-                      <figcaption>{item.caption}</figcaption>
-                    </figure>
+                    />
                   ),
                 )}
               </div>

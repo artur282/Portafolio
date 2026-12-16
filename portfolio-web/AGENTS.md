@@ -14,11 +14,11 @@ Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust). Es un 
 
 - `app/page.tsx` — única página: monta `PrototypeV2App` con contenido ES/EN/DE.
 - `app/layout.tsx`, `app/globals.css`, `app/prototipo-v2.css` — metadata, base mínima y sistema visual `.p2-*` con fuentes self-hosted.
-- `components/prototipo-v2/` — shell cliente, mapa del sistema, explorador de arquitectura React Flow, tour Driver.js, panel Rive, lector MDX, laboratorio de sync, bench de demos, secciones e íconos.
+- `components/prototipo-v2/` — shell cliente, mapa del sistema, explorador de arquitectura React Flow estandarizado, tour Driver.js, lightbox de imágenes, StackLab animado, panel Rive, lector MDX con labs de sync/búsqueda/pipeline, bench de demos, secciones e íconos.
 - `content/site/{es,en,de}.ts` + `content/shared.ts` — contenido localizado y hechos compartidos.
-- `content/prototipo-v2/note-{es,en,de}.mdx` — notas técnicas interactivas.
+- `content/prototipo-v2/{fin-sync,fin-hybrid-search,aurea-audiobooks}-{es,en,de}.mdx` — tres notas técnicas interactivas.
 - `lib/prototipo-v2-copy.ts`, `lib/prototipo-v2-interactions.ts` — copys de UI e interacciones en ES/EN/DE.
-- `public/cv/`, `public/demos/`, `public/rive/` — CV, media de releases y runtime Rive con licencias; fuentes en `app/fonts/`.
+- `public/cv/`, `public/demos/`, `public/rive/`, `cv/` — CV públicos ES/EN/DE y sus fuentes HTML, media de releases y runtime Rive con licencias; fuentes en `app/fonts/`.
 
 ## Reglas de oro
 
