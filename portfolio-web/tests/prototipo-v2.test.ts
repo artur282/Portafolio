@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { TECH_SCENE_NAMES } from "@/components/prototipo-v2/TechScenes";
+import { SKILL_ITEMS } from "@/content/shared";
 import {
   PROTOTYPE_V2_COPY,
   PROTOTYPE_V2_SECTIONS,
@@ -76,6 +78,14 @@ describe("v2-only site structure", () => {
     for (const removed of ["[locale]", "prototipo", "prototipo-v2"]) {
       expect(existsSync(join(appRoot, removed)), removed).toBe(false);
     }
+  });
+});
+
+describe("v2 Stack scenes", () => {
+  it("has a dedicated animation scene for every technology", () => {
+    const technologies = [...new Set(Object.values(SKILL_ITEMS).flat())];
+    expect(technologies.filter((tech) => !TECH_SCENE_NAMES.includes(tech))).toEqual([]);
+    expect(TECH_SCENE_NAMES.sort()).toEqual([...technologies].sort());
   });
 });
 

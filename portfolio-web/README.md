@@ -28,7 +28,7 @@ npm run dev          # http://localhost:3000/
 | `npm run build` | Production static export |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest (43 tests in 2 files) |
+| `npm test` | Vitest (44 tests in 2 files) |
 
 ## What is on the page
 
@@ -37,7 +37,7 @@ npm run dev          # http://localhost:3000/
 - **Projects:** four case studies (Fin, Aurea Studio, Áurea and OxideZap) with release media in consistent 16:10 expandable frames, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer with standardized dimensions (470px desktop / 640px mobile) and three guided steps per project.
 - **Media lightbox:** every project and demo image opens in an accessible native dialog with caption, Escape/backdrop close and scroll lock.
 - **Demos:** keyboard-accessible tabbed gallery with release captures/video and product decisions for each project; no separate demo routes or mocks are shipped.
-- **Stack:** interactive lab with one animated SVG/CSS scene per category and clickable technology chips; selecting a technology restarts its animation and updates the stage.
+- **Stack:** interactive lab with a dedicated animated scene for every technology (47 unique technologies across 8 categories, including Python, Rust, Kotlin, FastAPI, PostgreSQL, RAG, Docker and Git) and clickable chips; selecting a technology swaps to its own scene and restarts the animation.
 - **Experience / Notes / Contact:** editorial timeline (Siembra TV removed), three interactive MDX technical notes (sync, hybrid retrieval and offline audiobook pipeline) and a dark contact panel.
 - **Languages:** the page contains its own ES/EN/DE copy switcher; it does not generate localized routes.
 
@@ -53,7 +53,7 @@ app/
   not-found.tsx         404 pointing back to /
   robots.ts · sitemap.ts
 components/prototipo-v2/ Motion shell, system map, React Flow explorer, Driver.js tour,
-                         ImageLightbox, StackLab, Rive panel, MDX reader, sync/search/pipeline labs,
+                         ImageLightbox, StackLab + TechScenes (one scene per technology), Rive panel, MDX reader, sync/search/pipeline labs,
                          demo bench, sections, icons
 content/
   site/{es,en,de}.ts     localized profile, projects, media, skills, experience, published notes
@@ -91,7 +91,7 @@ Measured on **2026-12-16**:
 |---|---|
 | `npm run lint` | clean |
 | `npm run typecheck` | clean |
-| `npm test` | 43 tests in 2 files, all passing |
+| `npm test` | 44 tests in 2 files, all passing |
 | `NEXT_PUBLIC_BASE_PATH=/Portafolio NEXT_PUBLIC_SITE_URL=https://artur282.github.io npm run build` | static export succeeds |
 | Static export | only root `/` plus `404`, `icon.svg`, `robots.txt` and `sitemap.xml`; legacy localized/demo/prototype routes are absent |
 | Browser check | desktop and mobile: scroll, system map, standardized React Flow dimensions, all Stack category scenes/tech chips, Driver.js tour, image lightbox, three MDX note dialogs with search/pipeline labs, Rive scenario switch, demo tabs, ES/EN/DE language switch, CV PDFs and reduced-motion fallback |

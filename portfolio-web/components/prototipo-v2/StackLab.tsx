@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import type { SiteContent } from "@/content/types";
 import type { PrototypeV2Copy } from "@/lib/prototipo-v2-copy";
 import { DossierIcon } from "./DossierIcon";
+import { TechScene } from "./TechScenes";
 
 function Scene({ groupId }: { groupId: string }) {
   switch (groupId) {
@@ -159,7 +160,7 @@ export function StackLab({
           </span>
         </div>
         <div className="p2-stack-scene" key={`${group.id}-${tech}`}>
-          <Scene groupId={group.id} />
+          <TechScene tech={tech} fallback={<Scene groupId={group.id} />} />
           <span className="p2-stack-scene-tech">{tech}</span>
         </div>
         <p className="p2-stack-stage-hint">{copy.stack.hint}</p>

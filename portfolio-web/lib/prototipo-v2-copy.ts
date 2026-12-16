@@ -207,7 +207,7 @@ const es: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Herramientas por su lugar en el sistema.",
-    hint: "Elegí una tecnología para ver cómo trabaja dentro del sistema.",
+    hint: "Elegí una tecnología para ver su animación y cómo trabaja dentro del sistema.",
     note: "Una tecnología entra acá cuando construí algo con ella. Sin porcentajes ni barras de progreso.",
   },
   experience: {
@@ -326,7 +326,7 @@ const en: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Tools by their role in the system.",
-    hint: "Pick a technology to see how it works inside the system.",
+    hint: "Pick a technology to see its own animation and how it works inside the system.",
     note: "A technology belongs here when I built something with it. No percentages or progress bars.",
   },
   experience: {
@@ -446,7 +446,7 @@ const de: PrototypeV2Copy = {
   stack: {
     kicker: "04 / Stack",
     title: "Werkzeuge nach ihrer Rolle im System.",
-    hint: "Wähle eine Technologie, um zu sehen, wie sie im System arbeitet.",
+    hint: "Wähle eine Technologie, um ihre eigene Animation und ihre Rolle im System zu sehen.",
     note: "Eine Technologie steht hier, wenn ich damit etwas gebaut habe. Ohne Prozentwerte oder Fortschrittsbalken.",
   },
   experience: {
