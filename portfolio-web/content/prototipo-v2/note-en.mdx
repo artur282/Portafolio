@@ -1,0 +1,31 @@
+import { SyncPlayground } from "@/components/prototipo-v2/SyncPlayground";
+import { RiveExplainer } from "@/components/prototipo-v2/RiveExplainer";
+
+## The problem
+
+Two clients can edit the same expense while offline. If the server applies both changes as new, you get a duplicate; if the last one to arrive wins, a decision is silently lost.
+
+## The design decision
+
+Fin uses an **authoritative change log** on the server. Each client keeps a local **outbox** and a cursor to request only new changes. Every mutation carries a `mutation_id`; retrying a push with the same identifier never repeats the effect.
+
+When two edits start from the same `base_version`, the server returns an **explicit conflict**. The client shows both values and the user decides how to proceed. No CRDT and no silent last-write-wins.
+
+<SyncPlayground locale="en" />
+
+## Why it works this way
+
+- **Outbox:** separates the user's action from the network response.
+- **Idempotency:** makes retries safe.
+- **Monotonic cursor:** fetches only new changes without duplicating history.
+- **Visible conflict:** turns a business decision into an explicit choice.
+
+## From ledger to panel
+
+The same care for explaining state appears in the interactive Fin panel. Values are sample data updated through Rive data binding:
+
+<RiveExplainer locale="en" />
+
+## Honest limit
+
+This note is a didactic simulation of the Phase 1 sync flow. It does not run the real application or use account data; code and setup instructions live in the repository.

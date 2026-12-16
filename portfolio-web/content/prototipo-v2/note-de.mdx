@@ -1,0 +1,31 @@
+import { SyncPlayground } from "@/components/prototipo-v2/SyncPlayground";
+import { RiveExplainer } from "@/components/prototipo-v2/RiveExplainer";
+
+## Das Problem
+
+Zwei Clients können dieselbe Ausgabe offline bearbeiten. Wendet der Server beide Änderungen als neu an, entsteht ein Duplikat; gewinnt einfach die letzte Ankunft, geht eine Entscheidung still verloren.
+
+## Die Entscheidung
+
+Fin nutzt ein **autoritatives Change Log** auf dem Server. Jeder Client hält eine lokale **Outbox** und einen Cursor, um nur neue Änderungen abzurufen. Jede Mutation trägt eine `mutation_id`; ein erneuter Push mit derselben Kennung wiederholt die Wirkung nicht.
+
+Starten zwei Änderungen auf derselben `base_version`, antwortet der Server mit einem **sichtbaren Konflikt**. Der Client zeigt beide Werte und der Nutzer entscheidet. Kein CRDT und kein stilles Last-Write-Wins.
+
+<SyncPlayground locale="de" />
+
+## Warum es so verständlich ist
+
+- **Outbox:** trennt die Nutzeraktion von der Netzwerkantwort.
+- **Idempotenz:** macht Wiederholungen sicher.
+- **Monotoner Cursor:** holt nur neue Änderungen ohne doppelte Historie.
+- **Sichtbarer Konflikt:** macht aus einer Geschäftsentscheidung eine bewusste Wahl.
+
+## Vom Buch zum Panel
+
+Dieselbe Sorgfalt beim Erklären von Zustand zeigt das interaktive Fin-Panel. Die Werte sind Beispieldaten und werden per Rive-Datenbindung aktualisiert:
+
+<RiveExplainer locale="de" />
+
+## Ehrliche Grenze
+
+Diese Notiz ist eine didaktische Simulation des Sync-Ablaufs aus Phase 1. Sie führt nicht die echte Anwendung aus und nutzt keine Kontodaten; Code und Anleitung liegen im Repository.

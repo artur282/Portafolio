@@ -10,7 +10,8 @@ Personal site of **Luis Cruz**, built as a terminal you can actually use: real c
 - Tailwind CSS v4, design tokens from `docs/DESIGN.md`
 - **Motion for React** (`motion`, the successor of Framer Motion) for the typewriter, expandable skill panels, project-card hover and copy feedback. Terminal output and route changes stay instant, like a real shell.
 - Trilingual routing: English (`/en`), Spanish (`/es`) and German (`/de`)
-- `driver.js` for the guided, step-by-step tours inside each interactive demo
+- `driver.js` for the guided, step-by-step tours inside each interactive demo and the v2 prototype
+- `@xyflow/react`, `@rive-app/react-canvas` and `@next/mdx` for the interactive v2 prototype (architecture diagrams, Rive visualization and MDX note)
 - Vitest for the pure logic (parser, registry, commands, i18n parity, content integrity, demo tour parity)
 - GitHub Pages (static export) for deployment
 
@@ -30,7 +31,25 @@ npm run dev          # http://localhost:3000 → redirects to /en
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest (92 assertions) |
+| `npm test` | Vitest (114 assertions) |
+
+### Redesign prototype (`/prototipo`)
+
+A local, non-production prototype explores a retro-OS redesign inspired by the desktop/CRT aesthetic of `eddy-naboulet.dev`. It reuses the existing `content/` data layer in ES/EN/DE, keeps every section (projects, demos, about, stack, experience, blog, contact and CV), and deliberately omits the profile photo. The current site at `/[locale]` is unchanged.
+
+```bash
+npm run dev
+# open http://localhost:3000/prototipo/
+```
+
+The first prototype lives at `/prototipo`. It includes a staged boot screen, desktop shortcuts, OS-style windows with hash routes (`#projects/fin`, `#demos/aurea-studio`, …), keyboard shortcuts `1`–`7`, `ESC`, a command-style contact window, an optional CRT effect (off by default) and three palettes. It recreates the reference motion with a canvas particle field on the home desktop, particle-assembled profile title and pointer repulsion, character/line reveals on scroll, an orbiting 3D project carousel, an animated git-log career timeline and window/contact entrance transitions; reduced-motion falls back to static layouts. It is marked `noindex` and not linked from the production pages.
+
+The second iteration lives at `/prototipo-v2` and deliberately departs from the retro-OS reference with its own concept: a **technical dossier / living architecture**. It uses a light paper/ink/cobalt/coral palette, Fraunces + Space Grotesk + IBM Plex Mono, a custom geometric LC mark and line icons, and no boot screen, CRT effect, pixel fonts, terminal chrome or OS windows. The hero is an editorial introduction with a guided Driver.js tour and an interactive system map whose connections draw and pulse; clicking a module scrolls to its section. Projects are case-study spreads with real screenshots, verified metrics and a React Flow architecture explorer for each of the four projects: selectable nodes, live connections, step-by-step explanations and zoom/center controls that never trap page scroll. Demos use a Motion-animated tabbed bench with real release media and keyboard-accessible tabs; the career section is an editorial timeline; contact is a simple dark closing panel. The first MDX technical note opens in an accessible dialog with a Motion sync lab and a lazy-loaded Rive visualization driven by data binding. Motion owns scroll reveals and panel transitions, with a full `prefers-reduced-motion` fallback (including a static Rive summary).
+
+```bash
+# second iteration
+open http://localhost:3000/prototipo-v2/
+```
 
 ## Structure
 
@@ -38,6 +57,8 @@ npm run dev          # http://localhost:3000 → redirects to /en
 app/
   [locale]/             localized routes: /en · /es · /de and their eight sections
   [locale]/demos/[project]/ static interactive demo pages for fin, aurea-studio, aurea, oxidezap
+  prototipo/            local redesign prototype v1 route + scoped stylesheet
+  prototipo-v2/         local technical-dossier prototype v2 route + fonts and stylesheet (MDX enabled via next.config.ts)
   icon.svg              favicon
   sitemap.ts            every locale × section + every demo detail page, with language alternates
 components/
@@ -46,17 +67,21 @@ components/
   sections/             one rich component per section + InteractiveDemo + Typewriter + SkillGrid
   demos/                client mock apps for Fin, Aurea Studio, Áurea and OxideZap
   ui/                   CopyButton
+  prototipo/            client prototype v1 shell, window sections and pixel icons
+  prototipo-v2/         client prototype v2 shell, system map, React Flow explorer, Driver.js tour, Rive panel, MDX reader, sync lab, demo bench, sections and line icons
 content/
   demo-experience/{en,es,de}.ts localized mock UI labels + Driver.js tour steps/actions
+  prototipo-v2/note-{es,en,de}.mdx localized interactive MDX technical notes
   shared.ts             facts shared by all locales (links, stacks, CV, skill items)
   site/{en,es,de}.ts    translated profile, projects, skills, experience, posts, UI copy
   terminal/{en,es,de}.ts translated command help, errors and file contents
   types.ts              the typed contract for every locale
-lib/                    pure logic: i18n routing, metadata, section registry, parser, commands
-tests/                  parser, registry, commands, completion, i18n parity, content integrity
+lib/                    pure logic: i18n routing, metadata, section registry, parser, commands, prototype v1/v2 routing + copy
+tests/                  parser, registry, commands, completion, i18n parity, content integrity, prototype routing/copy
 docs/                   PLAN · STANDARDS · DESIGN · decisions/ · learning/ · odd/
 public/cv/              downloadable public CV (ES)
 public/demos/           project screenshots, videos and logos used as reference captures
+public/prototipo-v2/rive/ local Rive runtime, stocks.riv (MIT, attributed) and license notices
 ```
 
 ## How it works
@@ -89,14 +114,14 @@ Commands: `help`, `ls`, `cd <section>`, `cat <file>`, `whoami`, `pwd`, `date`, `
 
 ## Verification
 
-Measured on **2026-12-15** against the content revision 4 build:
+Measured on **2026-12-16** against the content revision 5 build:
 
 | Check | Result |
 |---|---|
 | `npm run lint` | clean |
 | `npm run typecheck` | clean |
-| `npm test` | 92 assertions in 6 files, all passing |
-| `npm run build` | 42 static pages: 36 localized routes (8 sections + 4 interactive demo detail pages per locale) + root, 404, icon, robots and sitemap |
+| `npm test` | 114 assertions in 8 files, all passing (adds prototype v1 routing/motion helpers, v2 copy/interaction parity, MDX profile guard and Rive scenario checks) |
+| `npm run build` | 44 static pages: 36 localized routes (8 sections + 4 interactive demo detail pages per locale) + `/prototipo` + `/prototipo-v2` + root, 404, icon, robots and sitemap |
 | Static export | `out/` contains the localized site, 12 interactive demo pages, CV and `.nojekyll`; `/Portafolio` base path prefixes assets, links, media and CV |
 | Built output | `/en/projects`, `/es/projects` and `/de/projects` render Fin, Aurea Studio, Áurea and OxideZap; `/<locale>/demos` lists the four interactive demos; `/<locale>/demos/fin`, `/aurea-studio`, `/aurea` and `/oxidezap` render the Driver.js guided simulations; no Caliber/Continuum links remain |
 | Browser check | Local Pages-style preview under `/Portafolio/`: hub cards link to all four interactive demos; Driver.js tour auto-starts with localized progress/buttons; tour actions switch filters, load books, start conversion/import and toggle OxideZap lock/performance states; console errors: 0 |

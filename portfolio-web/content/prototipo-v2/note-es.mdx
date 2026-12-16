@@ -1,0 +1,31 @@
+import { SyncPlayground } from "@/components/prototipo-v2/SyncPlayground";
+import { RiveExplainer } from "@/components/prototipo-v2/RiveExplainer";
+
+## El problema
+
+Dos clientes pueden editar el mismo gasto sin conexión. Si el servidor aplica ambos cambios como si fueran nuevos, aparece un duplicado; si gana el último que llega, se pierde una decisión sin aviso.
+
+## La decisión
+
+Fin usa un **change log autoritativo** en el servidor. Cada cliente guarda una **outbox** local y un cursor para pedir solo los cambios nuevos. Cada mutación lleva un `mutation_id`; reintentar el push con el mismo identificador no repite el efecto.
+
+Cuando dos ediciones parten de la misma `base_version`, el servidor responde con un **conflicto explícito**. El cliente muestra los dos valores y el usuario decide cómo continuar. No hay CRDT ni last-write-wins silencioso.
+
+<SyncPlayground locale="es" />
+
+## Por qué se entiende así
+
+- **Outbox:** separa la acción del usuario de la respuesta de red.
+- **Idempotencia:** hace que reintentar sea seguro.
+- **Cursor monótono:** permite pedir solo cambios nuevos sin duplicar historia.
+- **Conflicto visible:** convierte una decisión de negocio en una elección explícita.
+
+## Del libro al panel
+
+El mismo cuidado por explicar el estado aparece en el panel interactivo de Fin. Los valores son de ejemplo y se actualizan con data binding de Rive:
+
+<RiveExplainer locale="es" />
+
+## Límite honesto
+
+Esta nota es una simulación didáctica del flujo de sincronización de la Fase 1. No ejecuta la aplicación real ni usa datos de una cuenta; el código y las instrucciones para levantarlo están en el repositorio.

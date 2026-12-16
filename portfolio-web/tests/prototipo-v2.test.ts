@@ -1,0 +1,131 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import {
+  PROTOTYPE_V2_COPY,
+  PROTOTYPE_V2_SECTIONS,
+} from "@/lib/prototipo-v2-copy";
+import {
+  V2_INTERACTION_COPY,
+  V2_SCENARIO_VALUES,
+  type V2InteractionCopy,
+} from "@/lib/prototipo-v2-interactions";
+
+function leaves(value: unknown, path = ""): Array<[string, string]> {
+  if (typeof value === "string") return [[path, value]];
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => leaves(item, `${path}[${index}]`));
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) =>
+      leaves(item, path ? `${path}.${key}` : key),
+    );
+  }
+  return [];
+}
+
+const personalDataPattern =
+  /2027|febrero|february|februar|españa|spain|spanien|valencia|mudanza|relocation|umzug|remoto|remote/i;
+
+describe("prototype v2 copy", () => {
+  it("keeps the same keys and arrays across es/en/de", () => {
+    const reference = leaves(PROTOTYPE_V2_COPY.es).map(([path]) => path);
+    for (const locale of ["en", "de"] as const) {
+      expect(leaves(PROTOTYPE_V2_COPY[locale]).map(([path]) => path)).toEqual(reference);
+    }
+  });
+
+  it("has no empty strings", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      for (const [path, value] of leaves(PROTOTYPE_V2_COPY[locale])) {
+        expect(value.trim(), `${locale}:${path}`).not.toBe("");
+      }
+    }
+  });
+
+  it("keeps the copy professional-only", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      for (const [path, value] of leaves(PROTOTYPE_V2_COPY[locale])) {
+        expect(personalDataPattern.test(value), `${locale}:${path} -> ${value}`).toBe(false);
+      }
+      expect(personalDataPattern.test(PROTOTYPE_V2_SECTIONS[locale].join(" "))).toBe(false);
+    }
+  });
+
+  it("lists all seven sections in order", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      expect(PROTOTYPE_V2_SECTIONS[locale]).toEqual([
+        "profile",
+        "projects",
+        "demos",
+        "stack",
+        "experience",
+        "blog",
+        "contact",
+      ]);
+    }
+  });
+});
+
+describe("prototype v2 interactive copy", () => {
+  it("keeps the same keys across es/en/de", () => {
+    const reference = leaves(V2_INTERACTION_COPY.es).map(([path]) => path);
+    for (const locale of ["en", "de"] as const) {
+      expect(leaves(V2_INTERACTION_COPY[locale]).map(([path]) => path)).toEqual(reference);
+    }
+  });
+
+  it("has no empty strings and stays professional-only", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      for (const [path, value] of leaves(V2_INTERACTION_COPY[locale])) {
+        expect(value.trim(), `${locale}:${path}`).not.toBe("");
+        expect(personalDataPattern.test(value), `${locale}:${path} -> ${value}`).toBe(false);
+      }
+    }
+  });
+
+  it("provides complete architecture walkthroughs for the four projects", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      const copy: V2InteractionCopy = V2_INTERACTION_COPY[locale];
+      expect(Object.keys(copy.projects)).toEqual([
+        "fin",
+        "aurea-studio",
+        "aurea",
+        "oxidezap",
+      ]);
+      for (const project of Object.values(copy.projects)) {
+        expect(project.nodes).toHaveLength(4);
+        expect(project.edges).toHaveLength(3);
+        expect(project.steps).toHaveLength(3);
+      }
+      expect(copy.rive.scenarios).toHaveLength(3);
+      expect(copy.syncLab.steps).toHaveLength(3);
+      expect(copy.syncLab.scenario).toHaveLength(3);
+    }
+  });
+
+  it("keeps three numeric Rive scenarios with three values each", () => {
+    expect(V2_SCENARIO_VALUES).toHaveLength(3);
+    for (const scenario of V2_SCENARIO_VALUES) {
+      expect(scenario).toHaveLength(3);
+      expect(scenario.every((value) => typeof value === "number" && Number.isFinite(value))).toBe(
+        true,
+      );
+    }
+  });
+
+  it("ships localized interactive MDX notes without personal data", () => {
+    for (const locale of ["es", "en", "de"] as const) {
+      const note = readFileSync(
+        join(process.cwd(), "content", "prototipo-v2", `note-${locale}.mdx`),
+        "utf8",
+      );
+      expect(note.length).toBeGreaterThan(600);
+      expect(note).toContain("<SyncPlayground");
+      expect(note).toContain("<RiveExplainer");
+      expect(personalDataPattern.test(note), locale).toBe(false);
+    }
+  });
+});
