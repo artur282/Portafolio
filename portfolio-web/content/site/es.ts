@@ -21,7 +21,6 @@ export const es: SiteContent = {
     availability:
       "Abierto a roles backend / backend-IA en España desde febrero de 2027, y a roles remotos en la UE.",
     email: CONTACT.email,
-    photo: "/images/luis-cruz.jpg",
     quote:
       "Prefiero un sistema medido y aburrido a una demo brillante que no sobrevive a una auditoría.",
     summary: [

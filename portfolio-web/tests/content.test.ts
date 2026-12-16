@@ -4,16 +4,14 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { getDemoExperience, getSiteContent, getTerminalCopy } from "@/content";
-import { COMMANDS } from "@/lib/terminal";
-import { LOCALES } from "@/lib/i18n";
+import { getSiteContent } from "@/content";
 
+const LOCALES = ["en", "es", "de"] as const;
 const WEB_PROTOCOLS = ["https://", "mailto:"];
 const publicRoot = join(fileURLToPath(new URL("..", import.meta.url)), "public");
 
 describe.each(LOCALES)("content integrity (%s)", (locale) => {
   const site = getSiteContent(locale);
-  const terminal = getTerminalCopy(locale);
 
   it("uses a valid contact email", () => {
     expect(site.profile.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
@@ -89,36 +87,7 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
       for (const media of demo.media) {
         expect(existsSync(join(publicRoot, media.src)), media.src).toBe(true);
         if (media.poster) {
-          expect(
-            existsSync(join(publicRoot, media.poster)),
-            media.poster,
-          ).toBe(true);
-        }
-      }
-    }
-  });
-
-  it("ships a multi-step guided tour for every interactive demo", () => {
-    const experience = getDemoExperience(locale);
-    const demoIds = site.demos.map((demo) => demo.id);
-
-    expect(Object.keys(experience.tours)).toEqual(demoIds);
-
-    for (const demoId of demoIds) {
-      const steps = experience.tours[demoId];
-      expect(steps.length, demoId).toBeGreaterThanOrEqual(7);
-
-      const selectors = steps.map((step) => step.element);
-      expect(selectors, demoId).toContain('[data-tour="demo-intro"]');
-      expect(selectors, demoId).toContain('[data-tour="demo-stack"]');
-      expect(selectors, demoId).toContain('[data-tour="demo-links"]');
-
-      for (const step of steps) {
-        expect(step.element).toMatch(/^\[data-tour="[a-z-]+"\]$/);
-        expect(step.title.trim().length).toBeGreaterThan(0);
-        expect(step.description.trim().length).toBeGreaterThan(0);
-        if (step.action) {
-          expect(step.action).toMatch(/^[a-z-]+$/);
+          expect(existsSync(join(publicRoot, media.poster)), media.poster).toBe(true);
         }
       }
     }
@@ -167,15 +136,6 @@ describe.each(LOCALES)("content integrity (%s)", (locale) => {
       expect(existsSync(join(publicRoot, file.href as string)), file.href as string).toBe(
         true,
       );
-    }
-  });
-
-  it("documents every command in the terminal help", () => {
-    const documented = terminal.help.commands.map((command) => command.command);
-
-    expect(new Set(documented).size).toBe(documented.length);
-    for (const command of COMMANDS) {
-      expect(documented, `${locale}/${command}`).toContain(command);
     }
   });
 });

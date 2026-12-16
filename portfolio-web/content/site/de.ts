@@ -21,7 +21,6 @@ export const de: SiteContent = {
     availability:
       "Offen für Backend-/Backend-KI-Rollen in Spanien ab Februar 2027 und für Remote-Rollen in der EU.",
     email: CONTACT.email,
-    photo: "/images/luis-cruz.jpg",
     quote:
       "Lieber ein gemessenes, langweiliges System als eine glänzende Demo, die kein Audit übersteht.",
     summary: [

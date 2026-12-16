@@ -280,7 +280,7 @@ export function PrototypeV2App({
         <HeroSection site={site} copy={copy} locale={locale} onNavigate={navigateTo} />
         <ProfileSection site={site} copy={copy} />
         <ProjectsSection site={site} copy={copy} locale={locale} />
-        <DemosSection site={site} copy={copy} locale={locale} />
+        <DemosSection site={site} copy={copy} />
         <StackSection site={site} copy={copy} />
         <ExperienceSection site={site} copy={copy} />
         <BlogSection site={site} copy={copy} locale={locale} />

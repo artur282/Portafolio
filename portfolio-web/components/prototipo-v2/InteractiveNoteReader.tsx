@@ -8,9 +8,6 @@ import NoteEn from "@/content/prototipo-v2/note-en.mdx";
 import NoteEs from "@/content/prototipo-v2/note-es.mdx";
 import type { Locale } from "@/content/types";
 import { V2_INTERACTION_COPY } from "@/lib/prototipo-v2-interactions";
-import type { PrototypeV2Copy } from "@/lib/prototipo-v2-copy";
-import { localizePath } from "@/lib/i18n";
-import { publicPath } from "@/lib/paths";
 import { DossierIcon } from "./DossierIcon";
 import { useV2ReducedMotion } from "./PrototypeV2Motion";
 
@@ -18,12 +15,10 @@ export function InteractiveNoteReader({
   locale,
   title,
   summary,
-  copy,
 }: {
   locale: Locale;
   title: string;
   summary: string;
-  copy: PrototypeV2Copy;
 }) {
   const interaction = V2_INTERACTION_COPY[locale];
   const noteCopy = interaction.note;
@@ -143,14 +138,6 @@ export function InteractiveNoteReader({
                   rel="noreferrer"
                 >
                   {noteCopy.sourceLabel}: GitHub <DossierIcon name="external" size={12} />
-                </a>
-                <a
-                  className="p2-text-link"
-                  href={publicPath(localizePath(locale, "/demos/fin"))}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {copy.projects.demo} <DossierIcon name="external" size={12} />
                 </a>
               </div>
             </footer>

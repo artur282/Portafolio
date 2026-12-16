@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 
 import type { Locale, SiteContent } from "@/content/types";
-import { localizePath } from "@/lib/i18n";
 import { publicPath } from "@/lib/paths";
 import type { PrototypeV2Copy, PrototypeV2SectionKey } from "@/lib/prototipo-v2-copy";
 import { BrandMark } from "./BrandMark";
@@ -440,14 +439,6 @@ export function ProjectsSection({
                             <DossierIcon name="external" size={12} />
                           </a>
                         ))}
-                        <a
-                          className="p2-btn p2-btn--primary"
-                          href={publicPath(localizePath(locale, `/demos/${project.id}`))}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {copy.projects.demo} <DossierIcon name="external" size={15} />
-                        </a>
                       </div>
 
                       {clone ? (
@@ -518,11 +509,9 @@ export function ProjectsSection({
 export function DemosSection({
   site,
   copy,
-  locale,
 }: {
   site: SiteContent;
   copy: PrototypeV2Copy;
-  locale: Locale;
 }) {
   return (
     <section
@@ -539,7 +528,7 @@ export function DemosSection({
             description={site.sections.demos.description}
           />
         </div>
-        <DemoBench site={site} copy={copy} locale={locale} />
+        <DemoBench site={site} copy={copy} />
       </div>
     </section>
   );
@@ -685,7 +674,6 @@ export function BlogSection({
             locale={locale}
             title={featured.title}
             summary={featured.summary}
-            copy={copy}
           />
         ) : null}
         <div className="p2-posts">

@@ -1,56 +1,5 @@
-@font-face {
-  font-family: "Fraunces Dossier";
-  src: url("/prototipo-v2/fonts/fraunces-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Fraunces Dossier";
-  src: url("/prototipo-v2/fonts/fraunces-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 300 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk Dossier";
-  src: url("/prototipo-v2/fonts/space-grotesk.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono Dossier";
-  src: url("/prototipo-v2/fonts/plex-mono-400.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono Dossier";
-  src: url("/prototipo-v2/fonts/plex-mono-500.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-/* The base app locks html/body for the terminal shell; the dossier uses
-   normal document scrolling instead. */
-html:has(.p2-root) {
-  height: auto;
-  min-height: 100%;
-}
-
-body:has(.p2-root) {
-  height: auto;
-  min-height: 100dvh;
-  overflow: visible;
-}
-
+/* Local fonts are loaded with next/font/local in app/layout.tsx so they
+   respect the GitHub Pages base path. */
 .p2-root {
   --p2-paper: #f2eee4;
   --p2-paper-elev: #faf7ef;
@@ -68,9 +17,9 @@ body:has(.p2-root) {
   --p2-line: rgba(19, 32, 43, 0.15);
   --p2-line-strong: rgba(19, 32, 43, 0.34);
   --p2-grid: rgba(19, 32, 43, 0.055);
-  --p2-font-display: "Fraunces Dossier", Georgia, "Times New Roman", serif;
-  --p2-font-sans: "Space Grotesk Dossier", "Helvetica Neue", Arial, sans-serif;
-  --p2-font-mono: "IBM Plex Mono Dossier", ui-monospace, "Courier New", monospace;
+  --p2-font-display: var(--font-fraunces-dossier), Georgia, "Times New Roman", serif;
+  --p2-font-sans: var(--font-space-grotesk-dossier), "Helvetica Neue", Arial, sans-serif;
+  --p2-font-mono: var(--font-plex-mono-dossier), ui-monospace, "Courier New", monospace;
   --p2-header-h: 72px;
   --p2-progress: 0;
   position: relative;
@@ -4496,3 +4445,28 @@ body:has(.p2-root) {
   }
 }
 
+
+/* ── 404 ───────────────────────────────────────────────────────────── */
+
+.p2-notfound {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 100dvh;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.p2-notfound h1 {
+  max-width: 16ch;
+  font-family: var(--p2-font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.p2-notfound p {
+  max-width: 42ch;
+  color: var(--p2-ink-soft);
+}

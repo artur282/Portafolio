@@ -59,7 +59,6 @@ export interface PrototypeV2Copy {
     metricsLabel: string;
     repo: string;
     releases: string;
-    demo: string;
     cloneLabel: string;
     copied: string;
     copyFailed: string;
@@ -73,7 +72,6 @@ export interface PrototypeV2Copy {
     features: string;
     stackWhy: string;
     media: string;
-    openDemo: string;
     repository: string;
     releases: string;
     noMedia: string;
@@ -156,7 +154,7 @@ const es: PrototypeV2Copy = {
     descriptions: {
       profile: "Principios de trabajo, enfoque y ficha profesional.",
       projects: "Cuatro sistemas publicados con arquitectura y métricas verificables.",
-      demos: "Recorridos interactivos sobre las aplicaciones publicadas.",
+      demos: "Medios de release y decisiones de producto de las aplicaciones publicadas.",
       stack: "Herramientas agrupadas por su lugar en el sistema.",
       experience: "Trabajo, responsabilidades y decisiones técnicas.",
       blog: "Notas técnicas en preparación.",
@@ -181,11 +179,10 @@ const es: PrototypeV2Copy = {
     metricsLabel: "Métricas verificadas",
     repo: "Repositorio",
     releases: "Última release",
-    demo: "Abrir demo interactiva",
     cloneLabel: "Clonar",
     copied: "Comando copiado",
     copyFailed: "No se pudo copiar",
-    noMedia: "Sin captura publicada; la demo interactiva recorre la app.",
+    noMedia: "Sin captura publicada todavía.",
   },
   demos: {
     kicker: "03 / Demos",
@@ -195,11 +192,9 @@ const es: PrototypeV2Copy = {
     features: "Funcionalidades clave",
     stackWhy: "Stack y por qué",
     media: "Media de la release",
-    openDemo: "Abrir demo interactiva",
     repository: "Repositorio",
     releases: "Última release",
-    noMedia:
-      "Esta demo no publica capturas; el recorrido interactivo muestra la app simulada.",
+    noMedia: "Esta demo no publica capturas todavía.",
   },
   stack: {
     kicker: "04 / Stack",
@@ -238,7 +233,7 @@ const es: PrototypeV2Copy = {
   },
   footer: {
     role: "Backend, datos y apps nativas.",
-    note: "Dossier técnico · Prototipo local v2",
+    note: "Dossier técnico · Portafolio interactivo",
     backTop: "Volver arriba",
   },
 };
@@ -275,7 +270,7 @@ const en: PrototypeV2Copy = {
     descriptions: {
       profile: "Working principles, focus and professional sheet.",
       projects: "Four published systems with architecture and verifiable metrics.",
-      demos: "Interactive walkthroughs of the published applications.",
+      demos: "Release media and product decisions for the shipped applications.",
       stack: "Tools grouped by their role in the system.",
       experience: "Work, responsibilities and technical decisions.",
       blog: "Technical notes in progress.",
@@ -299,11 +294,10 @@ const en: PrototypeV2Copy = {
     metricsLabel: "Verified metrics",
     repo: "Repository",
     releases: "Latest release",
-    demo: "Open interactive demo",
     cloneLabel: "Clone",
     copied: "Command copied",
     copyFailed: "Could not copy",
-    noMedia: "No published screenshot; the interactive demo walks through the app.",
+    noMedia: "No published screenshot yet.",
   },
   demos: {
     kicker: "03 / Demos",
@@ -313,11 +307,9 @@ const en: PrototypeV2Copy = {
     features: "Key features",
     stackWhy: "Stack and why",
     media: "Release media",
-    openDemo: "Open interactive demo",
     repository: "Repository",
     releases: "Latest release",
-    noMedia:
-      "This demo has no published screenshots; the interactive walkthrough shows the simulated app.",
+    noMedia: "This demo has no published screenshots yet.",
   },
   stack: {
     kicker: "04 / Stack",
@@ -355,7 +347,7 @@ const en: PrototypeV2Copy = {
   },
   footer: {
     role: "Backend, data and native apps.",
-    note: "Technical dossier · Local prototype v2",
+    note: "Technical dossier · Interactive portfolio",
     backTop: "Back to top",
   },
 };
@@ -392,7 +384,7 @@ const de: PrototypeV2Copy = {
     descriptions: {
       profile: "Arbeitsprinzipien, Fokus und berufliches Profil.",
       projects: "Vier veröffentlichte Systeme mit Architektur und überprüfbaren Kennzahlen.",
-      demos: "Interaktive Rundgänge durch die veröffentlichten Anwendungen.",
+      demos: "Release-Medien und Produktentscheidungen der veröffentlichten Anwendungen.",
       stack: "Werkzeuge nach ihrer Rolle im System gruppiert.",
       experience: "Stationen, Verantwortung und technische Entscheidungen.",
       blog: "Technische Notizen in Vorbereitung.",
@@ -417,11 +409,10 @@ const de: PrototypeV2Copy = {
     metricsLabel: "Überprüfte Kennzahlen",
     repo: "Repository",
     releases: "Letztes Release",
-    demo: "Interaktive Demo öffnen",
     cloneLabel: "Klonen",
     copied: "Befehl kopiert",
     copyFailed: "Kopieren fehlgeschlagen",
-    noMedia: "Kein veröffentlichter Screenshot; die interaktive Demo führt durch die App.",
+    noMedia: "Noch kein veröffentlichter Screenshot.",
   },
   demos: {
     kicker: "03 / Demos",
@@ -431,11 +422,9 @@ const de: PrototypeV2Copy = {
     features: "Kernfunktionen",
     stackWhy: "Stack und Begründung",
     media: "Release-Medien",
-    openDemo: "Interaktive Demo öffnen",
     repository: "Repository",
     releases: "Letztes Release",
-    noMedia:
-      "Diese Demo veröffentlicht keine Screenshots; der interaktive Rundgang zeigt die simulierte App.",
+    noMedia: "Diese Demo veröffentlicht noch keine Screenshots.",
   },
   stack: {
     kicker: "04 / Stack",
@@ -473,7 +462,7 @@ const de: PrototypeV2Copy = {
   },
   footer: {
     role: "Backend, Daten und native Apps.",
-    note: "Technisches Dossier · Lokaler Prototyp v2",
+    note: "Technisches Dossier · Interaktives Portfolio",
     backTop: "Nach oben",
   },
 };

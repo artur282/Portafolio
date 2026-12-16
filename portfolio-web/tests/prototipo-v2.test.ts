@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -65,6 +65,16 @@ describe("prototype v2 copy", () => {
         "blog",
         "contact",
       ]);
+    }
+  });
+});
+
+describe("v2-only site structure", () => {
+  it("serves the dossier from the root and keeps legacy route folders removed", () => {
+    const appRoot = join(process.cwd(), "app");
+    expect(readFileSync(join(appRoot, "page.tsx"), "utf8")).toContain("PrototypeV2App");
+    for (const removed of ["[locale]", "prototipo", "prototipo-v2"]) {
+      expect(existsSync(join(appRoot, removed)), removed).toBe(false);
     }
   });
 });

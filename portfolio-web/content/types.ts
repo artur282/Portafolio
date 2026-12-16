@@ -240,7 +240,6 @@ export interface Profile {
   location: string;
   availability: string;
   email: string;
-  photo: string;
   quote: string;
   summary: string[];
   workingStyle: string[];

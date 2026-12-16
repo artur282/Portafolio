@@ -21,7 +21,6 @@ export const en: SiteContent = {
     availability:
       "Open to backend / backend-AI roles in Spain from February 2027, and to remote roles across the EU.",
     email: CONTACT.email,
-    photo: "/images/luis-cruz.jpg",
     quote:
       "I'd rather ship a measured, boring system than a brilliant demo that can't survive an audit.",
     summary: [

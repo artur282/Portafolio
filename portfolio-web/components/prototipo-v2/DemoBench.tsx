@@ -4,8 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
-import type { Locale, SiteContent } from "@/content/types";
-import { localizePath } from "@/lib/i18n";
+import type { SiteContent } from "@/content/types";
 import { publicPath } from "@/lib/paths";
 import type { PrototypeV2Copy } from "@/lib/prototipo-v2-copy";
 import { DossierIcon } from "./DossierIcon";
@@ -16,11 +15,9 @@ const EASE_OUT: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 export function DemoBench({
   site,
   copy,
-  locale,
 }: {
   site: SiteContent;
   copy: PrototypeV2Copy;
-  locale: Locale;
 }) {
   const demos = site.demos;
   const [activeId, setActiveId] = useState(demos[0]?.id ?? "");
@@ -206,15 +203,6 @@ export function DemoBench({
             )}
 
             <div className="p2-demo-links">
-              <a
-                className="p2-btn p2-btn--primary p2-btn--wide"
-                href={publicPath(localizePath(locale, `/demos/${active.id}`))}
-                target="_blank"
-                rel="noreferrer"
-                title={copy.demos.openDemo}
-              >
-                {copy.demos.openDemo} <DossierIcon name="external" size={16} />
-              </a>
               <div className="p2-demo-link-row">
                 <a
                   className="p2-text-link"

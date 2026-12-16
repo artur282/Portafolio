@@ -1,46 +1,50 @@
-# AGENTS.md — Web personal (terminal)
+# AGENTS.md — Portfolio site (technical dossier)
 
 > **Punto de entrada obligatorio.** Léelo completo antes de tocar nada.
 
 ## Qué es
 
-Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust) construida como una **terminal interactiva**: se navega con comandos reales (`help`, `ls`, `cd about`, `cd projects`, `cd demos`…) y cada sección se renderiza como componentes ricos, no texto plano. Presenta los cuatro proyectos publicados (**Fin**, **Aurea Studio**, **Áurea** y **OxideZap**) con sus métricas reales y enlaces a sus releases, una sección **demos** con cuatro sitios interactivos por proyecto (`/<locale>/demos/<project>`) simulados en el navegador con datos de ejemplo y un recorrido guiado paso a paso con **Driver.js** que cubre problema, flujo, funcionalidad, justificación del stack y capturas de referencia, la trayectoria, el CV descargable y el blog. Se despliega como export estático en **GitHub Pages** en `https://artur282.github.io/Portafolio/`.
+Página personal de **Luis Cruz** (Backend & AI Engineer, Python y Rust). Es un **dossier técnico interactivo de una sola página** servido en la raíz del sitio (`/` y `https://artur282.github.io/Portafolio/`). Reemplazó por completo la web terminal anterior, sus rutas localizadas (`/en`, `/es`, `/de`), las páginas de demos (`/<locale>/demos/<project>`) y los prototipos v1/v2 anteriores. No existen rutas separadas por idioma ni páginas de demo.
 
-Concepto propio inspirado en anuppradhan.in; identidad, código y contenido propios. Capturas de referencia en `docs/design-references/anuppradhan/`.
-
-**Stack:** Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind v4 · Motion for React · GitHub Pages.
+**Stack:** Next.js 16.5.2 (App Router, static export) · React 19 · TypeScript · Tailwind v4 · Motion for React · Driver.js · React Flow (`@xyflow/react`) · Rive (`@rive-app/react-canvas`) · MDX (`@next/mdx`) · Vitest · GitHub Pages.
 
 **Presupuesto: 0,00 €.**
 
-## Estado (2026-10-21)
+## Dónde está cada cosa
 
-- **Fase: primera versión funcional + revisión 2.** Código, tests, Motion, rutas trilingües (`/en`, `/es`, `/de`), ADRs y learning docs en el repo. El repo público sigue previsto para **diciembre 2026**.
-- Revisión 2: Motion para transiciones/typewriter/cards, traducciones completas EN/ES/DE, paridad con la referencia analizada con Playwright, foto real, cita personal y CV público en español. Ver `docs/odd/personal-site.md` y `docs/learning/02-motion-i18n-y-paridad.md`.
-- Los planes anteriores de esta carpeta están en `docs/_archive/` (era NexusBoard/Cortex, superada).
-- Fuente de verdad del portafolio: `PLAN.md` (raíz de `portafolio/`).
-
-## Orden de lectura
-
-1. `docs/PLAN.md` ← qué construir
-2. `docs/STANDARDS.md` ← cómo se mide y se presenta
-3. `docs/DESIGN.md` ← tokens, tipografía y componentes
-4. `docs/design-references/` ← capturas de referencia (anuppradhan, raycast, stripe, vercel)
+- `app/page.tsx` — única página: monta `PrototypeV2App` con contenido ES/EN/DE.
+- `app/layout.tsx`, `app/globals.css`, `app/prototipo-v2.css` — metadata, base mínima y sistema visual `.p2-*` con fuentes self-hosted.
+- `components/prototipo-v2/` — shell cliente, mapa del sistema, explorador de arquitectura React Flow, tour Driver.js, panel Rive, lector MDX, laboratorio de sync, bench de demos, secciones e íconos.
+- `content/site/{es,en,de}.ts` + `content/shared.ts` — contenido localizado y hechos compartidos.
+- `content/prototipo-v2/note-{es,en,de}.mdx` — notas técnicas interactivas.
+- `lib/prototipo-v2-copy.ts`, `lib/prototipo-v2-interactions.ts` — copys de UI e interacciones en ES/EN/DE.
+- `public/cv/`, `public/demos/`, `public/rive/` — CV, media de releases y runtime Rive con licencias; fuentes en `app/fonts/`.
 
 ## Reglas de oro
 
-1. **Contenido real, nunca inventado.** Las métricas salen de los README de Fin, Aurea Studio, Áurea y OxideZap; si un dato no existe todavía, se marca `TODO(metrics)` y no se publica un número.
-2. **La terminal es real**: comandos que funcionan, historial y teclado. No es una imagen de una terminal.
-3. **Evidencia primero**: cada proyecto muestra sus números y enlaces vivos (repo, demo, vídeo) con estado honesto.
-4. **Simple y rápido gana**: Lighthouse ≥95 en las cuatro categorías. Una web lenta o con enlaces rotos perjudica más que no tenerla.
-5. **Accesibilidad**: contraste AA, navegación completa por teclado, focus visible, `prefers-reduced-motion` respetado.
-6. **Mobile-first**: la mayoría de quien revisa abre desde el móvil; la sidebar colapsa con elegancia.
-7. **Interfaz trilingüe EN/ES/DE** (el comando de terminal se queda en inglés); documentación de aprendizaje en español; CV en ES/EN/DE.
-8. `content/` (data layer) es la **única fuente de contenido**; ninguna sección hardcodea textos.
-9. `skills/` es material local de apoyo para agentes: **no forma parte del repo público** (queda fuera cuando se cree el repo en diciembre).
+1. **Contenido real, nunca inventado.** Métricas desde READMEs/evidencia de Fin, Aurea Studio, Áurea y OxideZap; lo no medido queda `null` y se muestra pendiente.
+2. **Evidencia primero**: cada proyecto muestra números, links vivos, notas y su explorador de arquitectura interactivo.
+3. **Simple y rápido gana**: sin JS innecesario en el primer render; React Flow, Rive y notas se cargan de forma diferida cuando corresponde.
+4. **Accesibilidad**: contraste AA, navegación por teclado, focus visible, diálogo nativo y `prefers-reduced-motion` respetado en todas las animaciones.
+5. **Mobile-first**: sin overflow horizontal; el menú móvil bloquea y libera el scroll correctamente.
+6. **Interfaz trilingüe ES/EN/DE** dentro de la misma página; no crear rutas de idioma ni de demos.
+7. **Solo información profesional**: nada de foto personal, ubicación personal ni datos de mudanza; el test de copy v2 lo verifica.
+8. **No usar `publicPath` para links externos**; usarlo solo para assets/links estáticos sujetos a `basePath`.
+9. **No reactivar** la terminal, las rutas `/[locale]`, las páginas `/demos/[project]`, ni los prototipos v1/v2.
+
+## Comandos
+
+```bash
+npm run dev          # http://localhost:3000/
+npm run build        # export estático (NEXT_PUBLIC_BASE_PATH=/Portafolio en Pages)
+npm run lint
+npm run typecheck
+npm test
+```
 
 ## Definición de Hecho
 
-Build limpio · CI verde · Lighthouse ≥95 ×4 · terminal navegable con teclado · contenido real sin placeholders · enlaces vivos · CV descargable · desplegada en Vercel · README con decisiones · learning docs · commit hecho.
+Lint, typecheck, tests y build limpios · solo la página raíz interactiva y metadata/404 · enlaces y media verificados · accesible con teclado y movimiento reducido · deploy en GitHub Pages verde.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

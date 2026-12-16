@@ -19,7 +19,7 @@ import {
 } from "@/lib/prototipo-v2-interactions";
 import { publicPath } from "@/lib/paths";
 
-RuntimeLoader.setWasmUrl(publicPath("/prototipo-v2/rive/rive.wasm"));
+RuntimeLoader.setWasmUrl(publicPath("/rive/rive.wasm"));
 
 export function RiveDashboardStage({
   locale,
@@ -30,7 +30,7 @@ export function RiveDashboardStage({
 }) {
   const riveCopy = V2_INTERACTION_COPY[locale].rive;
   const { rive, RiveComponent } = useRive({
-    src: publicPath("/prototipo-v2/rive/stocks.riv"),
+    src: publicPath("/rive/stocks.riv"),
     artboard: "Main",
     stateMachine: "State Machine 1",
     autoplay: true,
