@@ -1,0 +1,11 @@
+Technology logos used as visual references in the interactive Stack panel.
+
+Sources:
+- SVG Logos (gilbarbara/logos), CC0-1.0, via @iconify-json/logos.
+- Devicon, MIT, via @iconify-json/devicon.
+- Simple Icons, CC0-1.0, via @iconify-json/simple-icons.
+- egui / eframe icon from emilk/egui (MIT/Apache-2.0), eframe/data/icon.png.
+- RAGAS logo from vibrantlabsai/ragas docs (Apache-2.0).
+- Cargo logo from rust-lang/cargo (MIT/Apache-2.0).
+
+All trademarks and logos remain property of their respective owners and are used here only to identify the technologies listed in the portfolio.

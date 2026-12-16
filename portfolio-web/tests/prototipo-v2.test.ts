@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { TECH_SCENE_NAMES } from "@/components/prototipo-v2/TechScenes";
+import { TECH_LOGOS } from "@/components/prototipo-v2/techLogosData";
 import { SKILL_ITEMS } from "@/content/shared";
 import {
   PROTOTYPE_V2_COPY,
@@ -86,6 +87,8 @@ describe("v2 Stack scenes", () => {
     const technologies = [...new Set(Object.values(SKILL_ITEMS).flat())];
     expect(technologies.filter((tech) => !TECH_SCENE_NAMES.includes(tech))).toEqual([]);
     expect(TECH_SCENE_NAMES.sort()).toEqual([...technologies].sort());
+    expect(Object.keys(TECH_LOGOS).sort()).toEqual([...technologies].sort());
+    expect(Object.values(TECH_LOGOS).every((logo) => logo.kind === "img" || logo.kind === "multi" || logo.body.length > 100)).toBe(true);
   });
 });
 

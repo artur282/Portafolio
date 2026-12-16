@@ -37,7 +37,7 @@ npm run dev          # http://localhost:3000/
 - **Projects:** four case studies (Fin, Aurea Studio, Áurea and OxideZap) with release media in consistent 16:10 expandable frames, verified metrics, repository/release links, clone command and an interactive React Flow architecture explorer with standardized dimensions (470px desktop / 640px mobile) and three guided steps per project.
 - **Media lightbox:** every project and demo image opens in an accessible native dialog with caption, Escape/backdrop close and scroll lock.
 - **Demos:** keyboard-accessible tabbed gallery with release captures/video and product decisions for each project; no separate demo routes or mocks are shipped.
-- **Stack:** interactive lab with a dedicated animated scene for every technology (47 unique technologies across 8 categories, including Python, Rust, Kotlin, FastAPI, PostgreSQL, RAG, Docker and Git) and clickable chips; selecting a technology swaps to its own scene and restarts the animation.
+- **Stack:** interactive lab with a dedicated animated scene for every technology (47 unique technologies across 8 categories), centered on official logo artwork from SVG Logos, Devicon, Simple Icons and source repositories, with per-technology accent colors, motion and contextual motifs; selecting a chip swaps to its logo scene and restarts the animation.
 - **Experience / Notes / Contact:** editorial timeline (Siembra TV removed), three interactive MDX technical notes (sync, hybrid retrieval and offline audiobook pipeline) and a dark contact panel.
 - **Languages:** the page contains its own ES/EN/DE copy switcher; it does not generate localized routes.
 
@@ -53,7 +53,7 @@ app/
   not-found.tsx         404 pointing back to /
   robots.ts · sitemap.ts
 components/prototipo-v2/ Motion shell, system map, React Flow explorer, Driver.js tour,
-                         ImageLightbox, StackLab + TechScenes (one scene per technology), Rive panel, MDX reader, sync/search/pipeline labs,
+                         ImageLightbox, StackLab + TechScenes (logo-based scene per technology) + techLogosData, Rive panel, MDX reader, sync/search/pipeline labs,
                          demo bench, sections, icons
 content/
   site/{es,en,de}.ts     localized profile, projects, media, skills, experience, published notes
@@ -66,6 +66,7 @@ lib/
   prototipo-v2-interactions.ts  architecture, tour, Rive and sync-lab copy
 public/
   cv/                    downloadable public CV PDFs (ES, EN, DE)
+  tech-logos/            PNG logo assets (eframe, RAGAS, cargo) and attribution NOTICE
 cv/                      HTML sources for the three public CV PDFs
   demos/                 release screenshots, videos and logos used by case studies and demo bench
   rive/                  local Rive runtime, stocks.riv and license notices
