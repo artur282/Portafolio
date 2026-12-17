@@ -79,7 +79,6 @@ export function DemoBench({
             >
               <span className="p2-demo-tab-top">
                 <span className="p2-mono">{String(index + 1).padStart(2, "0")}</span>
-                <DossierIcon name="arrowRight" size={14} />
               </span>
               <span className="p2-demo-tab-name">{demo.name}</span>
               <span className="p2-demo-tab-status">{demo.statusLabel}</span>

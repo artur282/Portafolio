@@ -29,7 +29,6 @@ export interface PrototypeV2Copy {
     contact: string;
   };
   hero: {
-    eyebrow: string;
     ctaProjects: string;
     ctaContact: string;
     ctaCv: string;
@@ -169,7 +168,6 @@ const es: PrototypeV2Copy = {
     contact: "Contacto",
   },
   hero: {
-    eyebrow: "Portafolio técnico · Backend, datos y apps nativas",
     ctaProjects: "Ver proyectos",
     ctaContact: "Hablemos",
     ctaCv: "Descargar CV",
@@ -280,7 +278,7 @@ const es: PrototypeV2Copy = {
   },
   footer: {
     role: "Backend, datos y apps nativas.",
-    note: "Dossier técnico · Portafolio interactivo",
+    note: "Dossier técnico · portafolio interactivo",
     backTop: "Volver arriba",
   },
   search: {
@@ -313,7 +311,6 @@ const en: PrototypeV2Copy = {
     contact: "Contact",
   },
   hero: {
-    eyebrow: "Technical portfolio · Backend, data and native apps",
     ctaProjects: "View projects",
     ctaContact: "Let's talk",
     ctaCv: "Download résumé",
@@ -424,7 +421,7 @@ const en: PrototypeV2Copy = {
   },
   footer: {
     role: "Backend, data and native apps.",
-    note: "Technical dossier · Interactive portfolio",
+    note: "Technical dossier · interactive portfolio",
     backTop: "Back to top",
   },
   search: {
@@ -457,7 +454,6 @@ const de: PrototypeV2Copy = {
     contact: "Kontakt",
   },
   hero: {
-    eyebrow: "Technisches Portfolio · Backend, Daten und native Apps",
     ctaProjects: "Projekte ansehen",
     ctaContact: "Sprechen wir",
     ctaCv: "Lebenslauf herunterladen",

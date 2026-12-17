@@ -14,7 +14,6 @@ export function BundlePipelineLab({ locale }: { locale: Locale }) {
   const [stage, setStage] = useState(0);
   const active = copy.stages[stage] ?? copy.stages[0];
   if (!active) return null;
-  const progress = ((stage + 1) / copy.stages.length) * 100;
 
   return (
     <section className="p2-interactive-lab p2-pipeline-lab" aria-label={copy.title}>
@@ -43,7 +42,7 @@ export function BundlePipelineLab({ locale }: { locale: Locale }) {
       <div className="p2-pipeline-progress" aria-hidden="true">
         <motion.span
           initial={false}
-          animate={{ width: `${progress}%` }}
+          animate={{ scaleX: (stage + 1) / copy.stages.length }}
           transition={reducedMotion ? { duration: 0 } : { duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
         />
       </div>

@@ -55,18 +55,18 @@ export const es: SiteContent = {
       description:
         "API FastAPI + PostgreSQL, PWA web, escritorio Tauri 2, Android Kotlin/Compose con SQLCipher y CLI + proxy MCP. Sync con change log autoritativo del servidor, outbox idempotente y conflictos explícitos; IA opcional con claves cifradas y Docker Compose para autoalojarlo.",
       metrics: [
-        { label: "versión", value: "v0.1.4" },
-        { label: "tests", value: "818" },
-        { label: "rutas API", value: "42" },
+        { label: "Versión", value: "v0.1.4" },
+        { label: "Tests", value: "818" },
+        { label: "Rutas API", value: "42" },
       ],
       links: [
         {
-          label: "repositorio",
+          label: "Repositorio",
           href: `${CONTACT.github}/fin`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/fin/releases/latest`,
           kind: "download",
         },
@@ -82,18 +82,18 @@ export const es: SiteContent = {
       description:
         "Workspace Rust con shell egui/eframe, importación EPUB/PDF con OCR opcional vía Poppler + Tesseract, voces locales Piper, biblioteca SQLite, cola reanudable, marcas por frase y exportación en bundle, M4B, MP3 u Ogg/Opus. CLI, UI y servidor MCP comparten el mismo pipeline en Linux, macOS y Windows.",
       metrics: [
-        { label: "versión", value: "v1.12.0" },
-        { label: "tests", value: "148" },
-        { label: "plataformas", value: "3 SO" },
+        { label: "Versión", value: "v1.12.0" },
+        { label: "Tests", value: "148" },
+        { label: "Plataformas", value: "3 SO" },
       ],
       links: [
         {
-          label: "repositorio",
+          label: "Repositorio",
           href: `${CONTACT.github}/aurea-studio`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/aurea-studio/releases/latest`,
           kind: "download",
         },
@@ -109,18 +109,18 @@ export const es: SiteContent = {
       description:
         "App nativa en Kotlin + Jetpack Compose: importa EPUB/PDF o bundles de Aurea Studio, sintetiza en el dispositivo con voces Piper/sherpa-onnx en español y reproduce Ogg/Opus con marcas por frase. Biblioteca Room, descarga de voces verificada por checksum, exportación M4B y sin red para convertir o reproducir.",
       metrics: [
-        { label: "versión", value: "v1.5.5" },
-        { label: "tests", value: "947" },
-        { label: "tamaño", value: "15.97 MB/h" },
+        { label: "Versión", value: "v1.5.5" },
+        { label: "Tests", value: "947" },
+        { label: "Tamaño", value: "15.97 MB/h" },
       ],
       links: [
         {
-          label: "repositorio",
+          label: "Repositorio",
           href: `${CONTACT.github}/aurea`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/aurea/releases/latest`,
           kind: "download",
         },
@@ -136,18 +136,18 @@ export const es: SiteContent = {
       description:
         "Shell nativo en Rust + GPUI sobre WebKitGTK: ventanas aisladas multicuenta, bandeja, notificaciones, bloqueo de app, atajo global, proxy y actualizaciones firmadas. Sin Chromium ni Node.js embebidos; Linux X11/XWayland con releases Flatpak y AppImage.",
       metrics: [
-        { label: "versión", value: "v0.1.8" },
-        { label: "runtime", value: "Rust + GPUI" },
-        { label: "motor", value: "WebKitGTK" },
+        { label: "Versión", value: "v0.1.8" },
+        { label: "Runtime", value: "Rust + GPUI" },
+        { label: "Motor", value: "WebKitGTK" },
       ],
       links: [
         {
-          label: "repositorio",
+          label: "Repositorio",
           href: `${CONTACT.github}/oxidezap`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/oxidezap/releases/latest`,
           kind: "download",
         },
@@ -519,25 +519,25 @@ export const es: SiteContent = {
   evidence: [
     {
       value: "818",
-      label: "tests automatizados en Fin",
+      label: "Tests automatizados en Fin",
       detail: "API, CLI, web, Android JVM y escritorio; suite documentada en el repositorio.",
       href: "https://github.com/artur282/fin",
     },
     {
       value: "42",
-      label: "rutas OpenAPI en Fin",
+      label: "Rutas OpenAPI en Fin",
       detail: "Contrato versionado y probado contra PostgreSQL real.",
       href: "https://github.com/artur282/fin",
     },
     {
       value: "148 / 947",
-      label: "tests en Aurea Studio y Áurea",
+      label: "Tests en Aurea Studio y Áurea",
       detail: "Rust/egui y Kotlin/Compose; pipeline de audiolibros offline.",
       href: "https://github.com/artur282/aurea-studio",
     },
     {
       value: "4",
-      label: "releases públicas verificables",
+      label: "Releases públicas verificables",
       detail: "Fin v0.1.4 · Aurea Studio v1.12.0 · Áurea v1.5.5 · OxideZap v0.1.8.",
       href: "https://github.com/artur282",
     },
@@ -668,22 +668,22 @@ export const es: SiteContent = {
       short: "España · feb 2027 · remoto UE",
     },
     sidebar: {
-      status: "estado",
-      basedIn: "ubicación",
-      links: "enlaces",
+      status: "Estado",
+      basedIn: "Ubicación",
+      links: "Enlaces",
       roleShort: "Backend e IA",
     },
     common: {
-      pending: "pendiente",
-      planned: "planificado",
-      copy: "copiar",
-      copied: "copiado",
-      repository: "repositorio",
-      roadmap: "hoja de ruta",
-      demo: "demo",
-      email: "email",
-      location: "ubicación",
-      availability: "disponibilidad",
+      pending: "Pendiente",
+      planned: "Planificado",
+      copy: "Copiar",
+      copied: "Copiado",
+      repository: "Repositorio",
+      roadmap: "Hoja de ruta",
+      demo: "Demo",
+      email: "Email",
+      location: "Ubicación",
+      availability: "Disponibilidad",
       cv: "CV",
       language: "idioma",
     },

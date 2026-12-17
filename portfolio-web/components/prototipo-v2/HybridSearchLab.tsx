@@ -66,7 +66,7 @@ export function HybridSearchLab({ locale }: { locale: Locale }) {
               <span className="p2-search-meter" aria-hidden="true">
                 <motion.span
                   initial={false}
-                  animate={{ width: `${width}%` }}
+                  animate={{ scaleX: width / 100 }}
                   transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
                 />
               </span>

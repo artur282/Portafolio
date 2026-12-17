@@ -55,18 +55,18 @@ export const en: SiteContent = {
       description:
         "FastAPI + PostgreSQL API, web PWA, Tauri 2 desktop, Kotlin/Compose Android with SQLCipher and a CLI + MCP proxy. Server-authoritative change-log sync with an idempotent outbox and explicit conflicts; optional AI with encrypted keys and Docker Compose for self-hosting.",
       metrics: [
-        { label: "release", value: "v0.1.4" },
-        { label: "tests", value: "818" },
+        { label: "Release", value: "v0.1.4" },
+        { label: "Tests", value: "818" },
         { label: "API paths", value: "42" },
       ],
       links: [
         {
-          label: "repository",
+          label: "Repository",
           href: `${CONTACT.github}/fin`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/fin/releases/latest`,
           kind: "download",
         },
@@ -82,18 +82,18 @@ export const en: SiteContent = {
       description:
         "Rust workspace with an egui/eframe shell, EPUB/PDF import including optional OCR with Poppler + Tesseract, local Piper voices, SQLite library, resumable queue, per-sentence marks and bundle, M4B, MP3 or Ogg/Opus export. CLI, UI and MCP server share the same pipeline on Linux, macOS and Windows.",
       metrics: [
-        { label: "release", value: "v1.12.0" },
-        { label: "tests", value: "148" },
-        { label: "platforms", value: "3 OS" },
+        { label: "Release", value: "v1.12.0" },
+        { label: "Tests", value: "148" },
+        { label: "Platforms", value: "3 OS" },
       ],
       links: [
         {
-          label: "repository",
+          label: "Repository",
           href: `${CONTACT.github}/aurea-studio`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/aurea-studio/releases/latest`,
           kind: "download",
         },
@@ -109,18 +109,18 @@ export const en: SiteContent = {
       description:
         "Native Kotlin + Jetpack Compose app: imports EPUB/PDF or Aurea Studio bundles, synthesizes on-device with Piper/sherpa-onnx Spanish voices and plays Ogg/Opus with per-sentence marks. Room library, checksum-verified voice downloads, M4B export and no network required for conversion or playback.",
       metrics: [
-        { label: "release", value: "v1.5.5" },
-        { label: "tests", value: "947" },
-        { label: "output", value: "15.97 MB/h" },
+        { label: "Release", value: "v1.5.5" },
+        { label: "Tests", value: "947" },
+        { label: "Output", value: "15.97 MB/h" },
       ],
       links: [
         {
-          label: "repository",
+          label: "Repository",
           href: `${CONTACT.github}/aurea`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/aurea/releases/latest`,
           kind: "download",
         },
@@ -136,18 +136,18 @@ export const en: SiteContent = {
       description:
         "Native Rust + GPUI chrome around WebKitGTK: isolated multi-account windows, tray, notifications, app lock, global shortcut, proxy and signed updates. No bundled Chromium or Node.js runtime; Linux X11/XWayland with Flatpak and AppImage releases.",
       metrics: [
-        { label: "release", value: "v0.1.8" },
-        { label: "runtime", value: "Rust + GPUI" },
-        { label: "engine", value: "WebKitGTK" },
+        { label: "Release", value: "v0.1.8" },
+        { label: "Runtime", value: "Rust + GPUI" },
+        { label: "Engine", value: "WebKitGTK" },
       ],
       links: [
         {
-          label: "repository",
+          label: "Repository",
           href: `${CONTACT.github}/oxidezap`,
           kind: "repository",
         },
         {
-          label: "releases",
+          label: "Releases",
           href: `${CONTACT.github}/oxidezap/releases/latest`,
           kind: "download",
         },
@@ -519,7 +519,7 @@ export const en: SiteContent = {
   evidence: [
     {
       value: "818",
-      label: "automated tests in Fin",
+      label: "Automated tests in Fin",
       detail: "API, CLI, web, Android JVM and desktop; suite documented in the repository.",
       href: "https://github.com/artur282/fin",
     },
@@ -531,13 +531,13 @@ export const en: SiteContent = {
     },
     {
       value: "148 / 947",
-      label: "tests in Aurea Studio and Áurea",
+      label: "Tests in Aurea Studio and Áurea",
       detail: "Rust/egui and Kotlin/Compose; offline audiobook pipeline.",
       href: "https://github.com/artur282/aurea-studio",
     },
     {
       value: "4",
-      label: "verifiable public releases",
+      label: "Verifiable public releases",
       detail: "Fin v0.1.4 · Aurea Studio v1.12.0 · Áurea v1.5.5 · OxideZap v0.1.8.",
       href: "https://github.com/artur282",
     },
@@ -667,22 +667,22 @@ export const en: SiteContent = {
       short: "Spain · Feb 2027 · remote EU",
     },
     sidebar: {
-      status: "status",
-      basedIn: "based in",
-      links: "links",
+      status: "Status",
+      basedIn: "Based in",
+      links: "Links",
       roleShort: "Backend & AI",
     },
     common: {
-      pending: "pending",
-      planned: "planned",
-      copy: "copy",
-      copied: "copied",
-      repository: "repository",
-      roadmap: "roadmap",
-      demo: "demo",
-      email: "email",
-      location: "location",
-      availability: "availability",
+      pending: "Pending",
+      planned: "Planned",
+      copy: "Copy",
+      copied: "Copied",
+      repository: "Repository",
+      roadmap: "Roadmap",
+      demo: "Demo",
+      email: "Email",
+      location: "Location",
+      availability: "Availability",
       cv: "CV",
       language: "language",
     },

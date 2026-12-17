@@ -519,7 +519,7 @@ export const de: SiteContent = {
   evidence: [
     {
       value: "818",
-      label: "automatisierte Tests in Fin",
+      label: "Automatisierte Tests in Fin",
       detail: "API, CLI, Web, Android-JVM und Desktop; Suite im Repository dokumentiert.",
       href: "https://github.com/artur282/fin",
     },
@@ -537,7 +537,7 @@ export const de: SiteContent = {
     },
     {
       value: "4",
-      label: "nachprüfbare öffentliche Releases",
+      label: "Nachprüfbare öffentliche Releases",
       detail: "Fin v0.1.4 · Aurea Studio v1.12.0 · Áurea v1.5.5 · OxideZap v0.1.8.",
       href: "https://github.com/artur282",
     },
@@ -675,10 +675,10 @@ export const de: SiteContent = {
       roleShort: "Backend & KI",
     },
     common: {
-      pending: "ausstehend",
-      planned: "geplant",
-      copy: "kopieren",
-      copied: "kopiert",
+      pending: "Ausstehend",
+      planned: "Geplant",
+      copy: "Kopieren",
+      copied: "Kopiert",
       repository: "Repository",
       roadmap: "Roadmap",
       demo: "Demo",

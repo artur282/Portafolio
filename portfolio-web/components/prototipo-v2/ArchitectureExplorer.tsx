@@ -331,7 +331,7 @@ export function ArchitectureExplorer({
           labelStyle: {
             fill: active ? "var(--p2-coral-deep)" : "var(--p2-ink-soft)",
             fontFamily: "var(--p2-font-mono)",
-            fontSize: 9,
+            fontSize: 11,
             fontWeight: active ? 600 : 400,
             letterSpacing: "0.02em",
           },

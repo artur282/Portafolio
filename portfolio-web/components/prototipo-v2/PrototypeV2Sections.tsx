@@ -96,11 +96,6 @@ export function HeroSection({
     <section className="p2-hero" id="p2-top" aria-labelledby="p2-hero-title">
       <div className="p2-container p2-hero-grid">
         <div className="p2-hero-copy">
-          <p className="p2-eyebrow p2-hero-eyebrow">
-            <span className="p2-eyebrow-rule" aria-hidden="true" />
-            {copy.hero.eyebrow}
-          </p>
-
           <h1 className="p2-hero-name" id="p2-hero-title">
             <span className="p2-hero-line p2-hero-line--first" style={{ "--line": 0 } as CSSProperties}>
               {first}
@@ -122,11 +117,11 @@ export function HeroSection({
               href="#p2-projects"
               onClick={(event) => handleNavigate(event, "projects")}
             >
-              {copy.hero.ctaProjects} <DossierIcon name="arrowRight" size={16} />
+              {copy.hero.ctaProjects}
             </a>
             <PrototypeV2Tour locale={locale} />
             <a
-              className="p2-btn p2-btn--ghost"
+              className="p2-text-link p2-hero-contact-link"
               href="#p2-contact"
               onClick={(event) => handleNavigate(event, "contact")}
             >
@@ -476,7 +471,7 @@ export function ProjectsSection({
                           width={media.width}
                           height={media.height}
                           caption={media.caption}
-                          meta={`FIG. ${String(index + 1).padStart(2, "0")}`}
+                          meta={`Fig. ${String(index + 1).padStart(2, "0")}`}
                           portrait={media.portrait}
                           sizes="(max-width: 900px) 92vw, 440px"
                           labels={copy.media}
@@ -815,7 +810,7 @@ export function ContactSection({
 
           <div className="p2-contact-actions">
             <a className="p2-btn p2-btn--coral" href={`mailto:${profile.email}`}>
-              {copy.contact.emailCta} <DossierIcon name="arrowRight" size={16} />
+              {copy.contact.emailCta}
             </a>
             <CopyButton
               value={profile.email}

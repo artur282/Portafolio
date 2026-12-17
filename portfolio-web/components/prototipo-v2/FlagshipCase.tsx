@@ -119,13 +119,13 @@ export function FlagshipCase({ locale }: { locale: Locale }) {
                 {data.proof.ciLabel} <DossierIcon name="external" size={12} />
               </a>
               <a className="p2-text-link" href="#note-fin-sync">
-                {data.proof.syncNoteLabel} <DossierIcon name="arrowRight" size={12} />
+                {data.proof.syncNoteLabel}
               </a>
               <a className="p2-text-link" href="#note-fin-hybrid-search">
-                {data.proof.hybridNoteLabel} <DossierIcon name="arrowRight" size={12} />
+                {data.proof.hybridNoteLabel}
               </a>
               <a className="p2-text-link" href="#p2-project-fin">
-                {data.proof.architectureLabel} <DossierIcon name="arrowRight" size={12} />
+                {data.proof.architectureLabel}
               </a>
             </div>
           </div>

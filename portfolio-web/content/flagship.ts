@@ -113,25 +113,25 @@ const es: FlagshipCopy = {
     items: [
       {
         value: "818",
-        label: "tests automatizados",
+        label: "Tests automatizados",
         detail: "API, CLI, web, Android JVM y escritorio.",
         href: "https://github.com/artur282/fin",
       },
       {
         value: "42",
-        label: "rutas OpenAPI",
+        label: "Rutas OpenAPI",
         detail: "Contrato versionado y probado contra PostgreSQL.",
         href: "https://github.com/artur282/fin",
       },
       {
         value: "7",
-        label: "jobs de CI",
+        label: "Jobs de CI",
         detail: "Workflow público de GitHub Actions.",
         href: "https://github.com/artur282/fin/actions/workflows/ci.yml",
       },
       {
         value: "v0.1.4",
-        label: "release pública",
+        label: "Release pública",
         detail: "Fase 1 con límites documentados.",
         href: "https://github.com/artur282/fin/releases/latest",
       },
@@ -220,7 +220,7 @@ const en: FlagshipCopy = {
     items: [
       {
         value: "818",
-        label: "automated tests",
+        label: "Automated tests",
         detail: "API, CLI, web, Android JVM and desktop.",
         href: "https://github.com/artur282/fin",
       },
@@ -238,7 +238,7 @@ const en: FlagshipCopy = {
       },
       {
         value: "v0.1.4",
-        label: "public release",
+        label: "Public release",
         detail: "Phase 1 with documented limits.",
         href: "https://github.com/artur282/fin/releases/latest",
       },
@@ -327,7 +327,7 @@ const de: FlagshipCopy = {
     items: [
       {
         value: "818",
-        label: "automatisierte Tests",
+        label: "Automatisierte Tests",
         detail: "API, CLI, Web, Android-JVM und Desktop.",
         href: "https://github.com/artur282/fin",
       },
@@ -345,7 +345,7 @@ const de: FlagshipCopy = {
       },
       {
         value: "v0.1.4",
-        label: "öffentliches Release",
+        label: "Öffentliches Release",
         detail: "Phase 1 mit dokumentierten Grenzen.",
         href: "https://github.com/artur282/fin/releases/latest",
       },

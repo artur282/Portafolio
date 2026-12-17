@@ -153,7 +153,7 @@ export function InteractiveNoteReader({
             className="p2-btn p2-btn--primary"
             onClick={openNote}
           >
-            {noteCopy.open} <DossierIcon name="arrowRight" size={15} />
+            {noteCopy.open}
           </button>
         </div>
       </article>
